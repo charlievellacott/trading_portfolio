@@ -314,7 +314,7 @@ def simulate_pair(
 
     for i in range(len(d) - 2):
         z_t = score[i]
-        beta_fill = beta[i + 1]
+        beta_fill = beta[i]
         fill_date = pd.Timestamp(dates[i + 1])
         if _illiquid_fill(d, i + 1):
             continue
@@ -852,7 +852,7 @@ def _simulate_book_joint(
             adf = float(g["adf_pvalue"].iloc[i]) if "adf_pvalue" in g.columns else float("nan")
             atr = float(g["atr_spread"].iloc[i]) if "atr_spread" in g.columns else float("nan")
             so = float(g["spread_open"].iloc[i + 1]) if "spread_open" in g.columns else float("nan")
-            beta_fill = float(g[cfg.beta_column].iloc[i + 1])
+            beta_fill = float(g[cfg.beta_column].iloc[i])
             scale = pair_scale_from_score(
                 score,
                 adf,
@@ -903,7 +903,8 @@ def _simulate_book_joint(
             if pd.Timestamp(st["entry_date"]) == fill_date and st["entry_idx"] == i + 1:
                 # entered this bar: still accrue first hold open t+1 → t+2
                 pass
-            beta_fill = float(g[cfg.beta_column].iloc[i + 1])
+            beta_fill = float(g[cfg.beta_column].iloc[i])
+            ty, tx = str(g["ticker_y"].iloc[0]), str(g["ticker_x"].iloc[0])
             oy1, oy2 = float(g["open_y"].iloc[i + 1]), float(g["open_y"].iloc[i + 2])
             ox1, ox2 = float(g["open_x"].iloc[i + 1]), float(g["open_x"].iloc[i + 2])
             pos = int(st["side"])
