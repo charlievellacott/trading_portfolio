@@ -17,14 +17,6 @@
       "n_arms": 2
     },
     {
-      "hyp_id": "H-003",
-      "arms": [
-        "1d",
-        "1h"
-      ],
-      "n_arms": 2
-    },
-    {
       "hyp_id": "H-004",
       "arms": [
         "off",
@@ -45,28 +37,60 @@
     {
       "hyp_id": "H-006",
       "arms": [
-        "20",
-        "35",
-        "50"
+        "N20",
+        "N35",
+        "N50"
       ],
       "n_arms": 3
     },
     {
       "hyp_id": "H-007",
       "arms": [
-        "L:252",
-        "L:504",
-        "OLS:252",
-        "OLS:504",
-        "ADF:252",
-        "ADF:504",
-        "EZ:1.5",
-        "EZ:2.0",
-        "Z:60",
-        "Z:90"
+        "L252",
+        "L504",
+        "ols252",
+        "ols504",
+        "adf252",
+        "adf504",
+        "ez1.5",
+        "ez2.0",
+        "zw60",
+        "zw90"
       ],
       "n_arms": 10
+    },
+    {
+      "hyp_id": "H-008",
+      "arms": [
+        "ols",
+        "kalman"
+      ],
+      "n_arms": 2
+    },
+    {
+      "hyp_id": "H-009",
+      "arms": [
+        "allow",
+        "never_allow"
+      ],
+      "n_arms": 2
+    },
+    {
+      "hyp_id": "H-010",
+      "arms": [
+        "off",
+        "5_60"
+      ],
+      "n_arms": 2
+    },
+    {
+      "hyp_id": "H-011",
+      "arms": [
+        "fixed_k",
+        "s1_vt"
+      ],
+      "n_arms": 2
     }
   ],
-  "cumulative_arms": 25
+  "cumulative_arms": 31
 }
