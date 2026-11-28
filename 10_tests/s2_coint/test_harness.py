@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from backtest.s2_coint.harness import ArmSpec, arm_fingerprint, evaluate_arms, identical_arms
+from backtest.s2_coint.harness import ArmSpec, activity_report, arm_fingerprint, evaluate_arms, identical_arms
 from backtest.s2_coint.research import register_hypothesis_arms
 from backtest.s2_coint.walkforward import make_s2_folds
 from strategies.s2_coint.config import S2SimConfig
@@ -107,9 +107,22 @@ def test_constant_zero_returns_give_nan_sharpe_not_a_fake_number(ledger):
     panel["z"] = 0.0
     register_hypothesis_arms("H-006", ["a"], overwrite=True, path=ledger)
     arm = ArmSpec("a", S2SimConfig(), pair_ids=("AAA|BBB",))
-    fold_df, full_df, _ = evaluate_arms(panel, [arm], _folds(panel), hyp_id="H-006", ledger_path=ledger)
+    fold_df, full_df, fps = evaluate_arms(panel, [arm], _folds(panel), hyp_id="H-006", ledger_path=ledger)
     assert fold_df["ann_sharpe"].isna().all() and full_df["full_is_sharpe"].isna().all()
-    assert (fold_df["max_drawdown"] == 0.0).all()
+    assert fold_df["max_drawdown"].isna().all()
+    rep = activity_report(fold_df, full_df, fps)
+    assert int(rep.loc[0, "n_active_folds"]) == 0 and not bool(rep.loc[0, "sufficient"])
+
+
+def test_activity_report_flags_an_arm_that_traded_in_too_few_folds():
+    fold_df = pd.DataFrame(
+        {"arm": ["a"] * 3, "fold_id": [1, 2, 3], "n_entries": [0, 0, 7]}
+    )
+    fp = {"a": {"n_obs": 2402, "n_nonzero": 219, "n_trades": 7}}
+    rep = activity_report(fold_df, pd.DataFrame(), fp)
+    assert int(rep.loc[0, "n_active_folds"]) == 1
+    assert not bool(rep.loc[0, "sufficient"])
+    assert rep.loc[0, "active_bar_share"] == pytest.approx(219 / 2402)
 
 
 def test_annualisation_is_slice_independent(ledger):

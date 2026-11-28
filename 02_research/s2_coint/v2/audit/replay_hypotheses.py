@@ -148,11 +148,16 @@ def run(derived: str, protocol: str, ledger_path: str, root: str) -> dict:
         out["H-005"] = _table(f5, a5)
         return out
 
-    from backtest.s2_coint.harness import ArmSpec, evaluate_arms, identical_arms
+    from backtest.s2_coint.harness import ArmSpec, activity_report, evaluate_arms, identical_arms
 
     def score(arms, hyp):
         f, a, fp = evaluate_arms(panel, arms, folds, hyp_id=hyp, ledger_path=ledger_path)
-        return {"table": _table(f, a), "fingerprints": fp, "identical": identical_arms(fp)}
+        return {
+            "table": _table(f, a),
+            "activity": activity_report(f, a, fp).to_dict("records"),
+            "fingerprints": fp,
+            "identical": identical_arms(fp),
+        }
 
     def present(ids):
         return tuple(p for p in ids if p in panel_ids)

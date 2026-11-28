@@ -162,12 +162,13 @@ def evaluate_arms(
             sim = _simulate(a, val, check_pairs=False)
             m = _metrics(sim["returns"], a.cfg, n_loc, n_stk)
             stats = _fold_val_panel_stats(base, f.val_dates, bar=str(a.cfg.bar), score_column="z")
+            n_entries_fold = 0 if sim["trades"].empty else int(len(sim["trades"]))
             fold_rows.append(
                 {
                     "arm": a.name,
                     "fold_id": f.fold_id,
                     "ann_sharpe": m["ann_sharpe"],
-                    "max_drawdown": m["max_drawdown"],
+                    "max_drawdown": m["max_drawdown"] if n_entries_fold > 0 else float("nan"),
                     "corr_to_s1": float("nan"),
                     "psr": m["psr"],
                     "dsr_local": m["dsr_local"],
@@ -175,13 +176,52 @@ def evaluate_arms(
                     "n_trials_local": n_loc,
                     "n_trials_stack": n_stk,
                     "n_days": m["n_days"],
-                    "n_entries": 0 if sim["trades"].empty else int(len(sim["trades"])),
+                    "n_entries": n_entries_fold,
                     "pct_z_finite": stats["pct_z_finite"],
                     "median_hl_bars": stats["median_hl_bars"],
                     "median_hl_sessions": stats["median_hl_sessions"],
                 }
             )
     return pd.DataFrame(fold_rows), pd.DataFrame(full_rows), prints
+
+
+MIN_ACTIVE_FOLDS = 2
+MIN_TOTAL_ENTRIES = 30
+
+
+def activity_report(
+    fold_df: pd.DataFrame,
+    full_is_df: pd.DataFrame,
+    fingerprints: dict[str, dict],
+    *,
+    min_active_folds: int = MIN_ACTIVE_FOLDS,
+    min_total_entries: int = MIN_TOTAL_ENTRIES,
+) -> pd.DataFrame:
+    """How much of each arm's Sharpe rests on actual trading.
+
+    A median over folds silently skips folds with no entries (Sharpe NaN), and a
+    full-IS Sharpe over a mostly-flat return series is scaled by sqrt(active share).
+    ``sufficient`` is False when fewer than ``min_active_folds`` folds traded or the
+    arm has fewer than ``min_total_entries`` entries over the full IS; such an arm
+    must not be selected as a STAR on its Sharpe.
+    """
+    rows = []
+    for arm, g in fold_df.groupby("arm", sort=True):
+        fp = fingerprints[str(arm)]
+        active = int((g["n_entries"] > 0).sum())
+        n_obs = max(int(fp["n_obs"]), 1)
+        rows.append(
+            {
+                "arm": arm,
+                "n_folds": int(len(g)),
+                "n_active_folds": active,
+                "fold_entries": int(g["n_entries"].sum()),
+                "full_is_entries": int(fp["n_trades"]),
+                "active_bar_share": float(fp["n_nonzero"]) / n_obs,
+                "sufficient": bool(active >= min_active_folds and fp["n_trades"] >= min_total_entries),
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def identical_arms(fingerprints: dict[str, dict]) -> list[tuple[str, str]]:
