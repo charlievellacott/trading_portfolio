@@ -115,13 +115,20 @@ def _fold_train_state(
 def _inference_trial_counts(
     hyp_id: str | None,
     configs: dict[str, S2SimConfig],
+    *,
+    ledger_path: str | None = None,
 ) -> tuple[int | None, int | None]:
+    """Local (arms in this call) and stack (ledger-before + local) DSR trial counts.
+
+    ``ledger_path`` must be the ledger the notebook registered its arms in. Omitting it
+    falls back to the legacy v1 ledger, which silently under-counts trials for v2 runs.
+    """
     if hyp_id is None:
         return None, None
     from backtest.s2_coint.research import n_trials_local, n_trials_stack
 
     n_loc = n_trials_local(configs)
-    n_stk = n_trials_stack(hyp_id, configs)
+    n_stk = n_trials_stack(hyp_id, configs, path=ledger_path)
     return n_loc, n_stk
 
 
@@ -133,6 +140,7 @@ def fold_val_metrics(
     hyp_id: str | None = None,
     s1_weekly: pd.Series | None = None,
     score_column: str = "z",
+    ledger_path: str | None = None,
 ) -> pd.DataFrame:
     """Score each named config on each fold's **validation** dates only.
 
@@ -141,7 +149,7 @@ def fold_val_metrics(
     """
     rows = []
     dates = pd.to_datetime(panel["date"])
-    n_loc, n_stk = _inference_trial_counts(hyp_id, configs)
+    n_loc, n_stk = _inference_trial_counts(hyp_id, configs, ledger_path=ledger_path)
     for name, cfg in configs.items():
         for f in folds:
             mean_abs, hmm = _fold_train_state(panel, f, cfg, score_column=score_column)
@@ -189,6 +197,7 @@ def full_is_metrics(
     hyp_id: str | None = None,
     s1_weekly: pd.Series | None = None,
     score_column: str = "z",
+    ledger_path: str | None = None,
 ) -> pd.DataFrame:
     """One backtest per arm on the full research-IS panel (reporting only; not for STAR auto-pick).
 
@@ -196,7 +205,7 @@ def full_is_metrics(
     """
     rows = []
     dates = pd.DatetimeIndex(pd.to_datetime(panel["date"])).sort_values().unique()
-    n_loc, n_stk = _inference_trial_counts(hyp_id, configs)
+    n_loc, n_stk = _inference_trial_counts(hyp_id, configs, ledger_path=ledger_path)
     for name, cfg in configs.items():
         mean_abs = 1.0
         if cfg.size_mode != "equal" and score_column in panel.columns:
