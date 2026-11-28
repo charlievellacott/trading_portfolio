@@ -87,3 +87,18 @@ def test_zero_signal_panel_yields_zero_returns_and_no_nan_drawdown():
     p["z"] = 0.0
     res = simulate_book(p, S2SimConfig())
     assert float(res.returns.abs().sum()) == 0.0
+
+
+def test_annualisation_depends_on_bar_size_only():
+    from backtest.s2_coint.runner import periods_per_year_from_index
+    from strategies.s2_coint.baseline import BARS_PER_SESSION_1H, PERIODS_PER_YEAR
+
+    full = pd.date_range("2025-01-02", "2026-06-30", freq="h")
+    half_year = full[full < "2025-07-01"]
+    one_year_split = full[(full >= "2025-10-01") & (full < "2026-04-01")]
+    expected = PERIODS_PER_YEAR * BARS_PER_SESSION_1H
+    for idx in (full, half_year, one_year_split):
+        assert periods_per_year_from_index(idx, bar="1h") == expected
+    assert periods_per_year_from_index(half_year, bar="1d") == PERIODS_PER_YEAR
+    with pytest.raises(ValueError):
+        periods_per_year_from_index(full, bar="4h")
