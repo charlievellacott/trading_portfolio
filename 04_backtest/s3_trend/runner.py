@@ -14,6 +14,7 @@ from strategies.s3_trend.metrics import (
     cost_bps_per_year,
     metrics_from_returns,
     metrics_from_returns_inference,
+    PERIODS_PER_YEAR_1H,
 )
 
 
@@ -28,15 +29,16 @@ class S3BacktestResult:
 
 
 def periods_per_year_from_index(idx: pd.DatetimeIndex, *, bar: str) -> float:
-    """Annualization from the return index; 1H uses median bars per calendar year."""
-    if bar == "1d" or len(idx) < 2:
+    """Annualisation factor for a bar size; independent of how much history ``idx`` spans.
+
+    Counting bars per calendar year in the slice makes Sharpe depend on the slice's year
+    split, so the factor is a pure function of the bar size.
+    """
+    if bar == "1d":
         return PERIODS_PER_YEAR
-    s = pd.DatetimeIndex(pd.to_datetime(idx)).sort_values()
-    years = s.to_series().dt.year
-    counts = years.value_counts()
-    if counts.empty:
-        return PERIODS_PER_YEAR
-    return float(counts.median())
+    if bar == "1h":
+        return PERIODS_PER_YEAR_1H
+    raise ValueError(f"bar must be '1d' or '1h', got {bar!r}")
 
 
 def _allowed_dates_from_mask(panel: pd.DataFrame, date_mask: pd.Series) -> set:

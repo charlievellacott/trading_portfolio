@@ -10,6 +10,9 @@ import pandas as pd
 from data.repo_paths import repo_root
 
 PERIODS_PER_YEAR = 252.0
+# FX trades ~24h on weekdays: a 17:00-NY trading day holds 24 hourly bars.
+BARS_PER_DAY_1H_FX = 24
+PERIODS_PER_YEAR_1H = PERIODS_PER_YEAR * BARS_PER_DAY_1H_FX
 
 
 def _default_s1_paths() -> list[str]:
