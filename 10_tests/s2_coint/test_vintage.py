@@ -140,3 +140,24 @@ def test_mirror_copies_vintage(tmp_path):
     assert src.mirror_to("v1", dst_root) == 1
     assert src.mirror_to("v1", dst_root) == 0
     assert os.path.isfile(VintageStore(dst_root).ticker_path("v1", "1d", "AAA"))
+
+
+def test_parallel_pair_panel_matches_serial():
+    import numpy as np
+    import pandas as pd
+    from itertools import combinations
+
+    from backtest.s2_coint.vintage_build import build_pair_panel_parallel
+    from data.processing.s2_coint_store import build_pair_panel
+
+    rng = np.random.default_rng(7)
+    idx = pd.bdate_range("2020-01-01", periods=400)
+    ohlc = {}
+    for t in "ABCDEF":
+        c = 50 * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx))))
+        ohlc[t] = pd.DataFrame({"open": c, "high": c * 1.01, "low": c * 0.99, "close": c}, index=idx)
+    pairs = list(combinations(sorted(ohlc), 2))
+    kw = dict(ols_window=60, z_window=20, hl_window=60, include_adf_pvalue=False)
+    a = build_pair_panel(ohlc, pairs, **kw)
+    b = build_pair_panel_parallel(ohlc, pairs, n_jobs=2, **kw)
+    pd.testing.assert_frame_equal(a, b)

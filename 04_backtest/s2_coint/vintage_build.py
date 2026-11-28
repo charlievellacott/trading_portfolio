@@ -14,7 +14,9 @@ Missing names raise; there is no silent ``filter_pairs`` drop.
 from __future__ import annotations
 
 import json
+import multiprocessing as mp
 import os
+from concurrent.futures import ProcessPoolExecutor
 from itertools import combinations
 
 import numpy as np
@@ -53,6 +55,35 @@ LOOKBACKS = (252, 504)
 TOP_K = 50
 N_JOBS = max(1, (os.cpu_count() or 1))
 MIN_PRICED_BARS_1D = 60
+
+_PANEL_CTX: dict = {}
+
+
+def _panel_chunk(idx: tuple[int, int]) -> pd.DataFrame:
+    pairs = _PANEL_CTX["pairs"][idx[0] : idx[1]]
+    return build_pair_panel(_PANEL_CTX["ohlc"], pairs, **_PANEL_CTX["kw"])
+
+
+def build_pair_panel_parallel(ohlc, pairs, *, n_jobs: int = N_JOBS, **kw) -> pd.DataFrame:
+    """``build_pair_panel`` with pairs split across fork workers.
+
+    Pairs are independent and ``build_pair_panel`` ends in a stable
+    (date, pair_id) sort, so the concatenated result is identical to one call.
+    """
+    pairs = list(pairs)
+    if n_jobs <= 1 or len(pairs) < 2 * n_jobs:
+        return build_pair_panel(ohlc, pairs, **kw)
+    _PANEL_CTX.update(ohlc=ohlc, pairs=pairs, kw=kw)
+    step = max(1, -(-len(pairs) // (n_jobs * 4)))
+    spans = [(i, min(i + step, len(pairs))) for i in range(0, len(pairs), step)]
+    with ProcessPoolExecutor(max_workers=n_jobs, mp_context=mp.get_context("fork")) as ex:
+        parts = list(ex.map(_panel_chunk, spans))
+    parts = [f for f in parts if len(f)]
+    if not parts:
+        return build_pair_panel(ohlc, pairs[:0], **kw)
+    out = pd.concat(parts, ignore_index=True)
+    out["date"] = pd.to_datetime(out["date"])
+    return out.sort_values(PANEL_SORT, kind="mergesort").reset_index(drop=True)
 
 
 def panels_record_path(vintage_id: str) -> str:
@@ -169,7 +200,7 @@ def build_pass_a(manifest: dict, store: VintageStore) -> dict:
             seen.add(key)
             union_pairs.append(pair)
 
-    panel = build_pair_panel(
+    panel = build_pair_panel_parallel(
         ohlc,
         union_pairs,
         ols_window=OLS_WINDOW,
@@ -251,7 +282,7 @@ def build_pass_b_1h(
     union_slots.update(p for p in pool_pairs[:PANEL_UNION_BUFFER] if p[0] in ohlc_1h and p[1] in ohlc_1h)
     union_slots.update(zip(reb["ticker_y"].astype(str), reb["ticker_x"].astype(str)))
     union_pairs = sorted(p for p in union_slots if p[0] in ohlc_1h and p[1] in ohlc_1h)
-    panel = build_pair_panel(
+    panel = build_pair_panel_parallel(
         {t: fr[["open", "high", "low", "close"]] for t, fr in ohlc_1h.items()},
         union_pairs,
         ols_window=63 * BARS_PER_SESSION_1H,
