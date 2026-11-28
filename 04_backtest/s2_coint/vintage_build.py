@@ -51,6 +51,7 @@ PANEL_UNION_BUFFER = 80
 COINT_PVALUE_THRESHOLD = 0.05
 LOOKBACKS = (252, 504)
 TOP_K = 50
+N_JOBS = max(1, (os.cpu_count() or 1))
 MIN_PRICED_BARS_1D = 60
 
 
@@ -147,7 +148,8 @@ def build_pass_a(manifest: dict, store: VintageStore) -> dict:
 
     closes = {t: ohlc[t]["close"] for t in eligible}
     screen = screen_pair_cointegration(
-        closes, pairs, is_end=is_end, ols_window=OLS_WINDOW, pvalue_threshold=COINT_PVALUE_THRESHOLD
+        closes, pairs, is_end=is_end, ols_window=OLS_WINDOW,
+        pvalue_threshold=COINT_PVALUE_THRESHOLD, n_jobs=N_JOBS,
     )
     screen["sector_y"] = screen["ticker_y"].map(sector_of)
     screen["sector_x"] = screen["ticker_x"].map(sector_of)
@@ -243,6 +245,7 @@ def build_pass_b_1h(
         min_is_bars=252 * BARS_PER_SESSION_1H,
         pvalue_threshold=COINT_PVALUE_THRESHOLD,
         top_k=TOP_K,
+        n_jobs=N_JOBS,
     )
     union_slots: set[tuple[str, str]] = set(star_pairs)
     union_slots.update(p for p in pool_pairs[:PANEL_UNION_BUFFER] if p[0] in ohlc_1h and p[1] in ohlc_1h)

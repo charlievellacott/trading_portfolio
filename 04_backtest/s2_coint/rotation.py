@@ -238,6 +238,7 @@ def build_v2_rebalance_schedule(
     pvalue_threshold: float = 0.05,
     fdr_alpha: float = 0.05,
     top_k: int = 50,
+    n_jobs: int = 1,
 ) -> pd.DataFrame:
     """v2 Pass B rotate schedules (``s2_rebalance_{bar}.csv``) for any bar size.
 
@@ -267,6 +268,7 @@ def build_v2_rebalance_schedule(
                     min_is_bars=min_is_bars,
                     pvalue_threshold=pvalue_threshold,
                     lookback_bars=int(L) * int(bars_per_session),
+                    n_jobs=n_jobs,
                 )
                 if fdr == "bh_fdr":
                     screen = apply_bh_fdr(screen, alpha=fdr_alpha)

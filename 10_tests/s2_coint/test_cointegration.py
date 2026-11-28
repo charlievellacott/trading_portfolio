@@ -442,3 +442,20 @@ def test_run_cointegration_test_accepts_raw_prices():
     assert store_res.is_cointegrated == math_res.is_cointegrated
     assert store_res.direction == math_res.direction
     assert store_res.pvalue == pytest.approx(math_res.pvalue, rel=1e-10, abs=1e-12)
+
+
+def test_parallel_screen_matches_serial():
+    import numpy as np
+    import pandas as pd
+
+    from data.processing.s2_coint_store import screen_pair_cointegration
+
+    rng = np.random.default_rng(3)
+    idx = pd.bdate_range("2015-01-05", periods=400)
+    names = [f"T{i}" for i in range(8)]
+    prices = {t: pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, 400))), index=idx) for t in names}
+    pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1 :]]
+    kw = dict(is_end=idx[-1], ols_window=60, min_is_bars=100)
+    serial = screen_pair_cointegration(prices, pairs, **kw)
+    par = screen_pair_cointegration(prices, pairs, n_jobs=2, **kw)
+    pd.testing.assert_frame_equal(serial, par)
