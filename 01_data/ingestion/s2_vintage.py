@@ -14,7 +14,7 @@ What is frozen (all of it is an input to a v2 panel or to universe construction)
 - blobs: the S&P membership CSV (mutable upstream file) and the Yahoo GICS table.
 
 Raw bytes go to the data store (outside git); the manifest goes to
-``01_data/data_files/s2_coint/v2/vintages/<vintage_id>.manifest.json`` (in git).
+``01_data/data_files/s2_coint/v2/redundant/<vintage_id>.manifest.json`` (in git).
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ def v2_data_dir() -> str:
 
 
 def manifest_path_for(vintage_id: str) -> str:
-    return os.path.join(v2_data_dir(), "vintages", f"{vintage_id}.manifest.json")
+    return os.path.join(v2_data_dir(), "redundant", f"{vintage_id}.manifest.json")
 
 
 def _git(*args: str) -> str:
