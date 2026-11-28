@@ -4,8 +4,9 @@ Scope of numbers below: S2 v2, 1h bar (BAR_STAR), 3 expanding purged folds, repl
 frozen vintage `s2v2-20261128` (raw bars hash-verified, panels rebuilt deterministically; the
 rebuild reproduced the registered panel hashes). No STAR was changed or re-frozen. All H-001..H-007
 numbers produced before this vintage are superseded because the 1h data they used cannot be
-re-created (Yahoo serves a rolling 730-day window): only 52 of 73 / 58 of 78 / 57 of 88 pairs of the
-three committed 1h rebalance books are re-selected on the fresh vintage.
+re-created (Yahoo serves a rolling 730-day window): the committed 1h rebalance books (94/87/90 pairs
+at the three rebalance dates) share only 52/58/57 pairs with the books re-selected on the fresh vintage
+(73/78/88 pairs).
 
 Raw outputs: `results/s2v2-20261128.*.json`. Driver: `replay_hypotheses.py`.
 
