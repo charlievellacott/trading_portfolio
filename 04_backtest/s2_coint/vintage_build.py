@@ -13,6 +13,7 @@ Missing names raise; there is no silent ``filter_pairs`` drop.
 
 from __future__ import annotations
 
+import io
 import json
 import multiprocessing as mp
 import os
@@ -478,6 +479,8 @@ def verify_panels(vintage_id: str, built: dict[str, pd.DataFrame], *, stage: str
     record = _load_record(vintage_id)["stages"][stage]
     for name, frame in built.items():
         want = record["artifacts"][name]["sha256_quantized"]
+        if not name.startswith("panel_"):
+            frame = pd.read_csv(io.StringIO(frame.to_csv(index=False)))
         sort_by = PANEL_SORT if name.startswith("panel_") else list(frame.columns[:1])
         got = canonical_frame_hash(frame, sort_by=sort_by, quantize=True)
         if got != want:
@@ -508,6 +511,8 @@ def main(argv: list[str] | None = None) -> int:
             "panel_1d_full": a["panel_1d_full"],
         }
         if args.action == "verify-a":
+            built["candidates_1d"].to_csv(os.path.join(out, "s2_candidates_1d.csv"), index=False)
+            built["panel_1d_full"].to_parquet(os.path.join(out, "s2_panel_1d_full.parquet"), index=False)
             verify_panels(args.vintage_id, built)
             print("panels match registered hashes:", args.vintage_id)
             return 0
