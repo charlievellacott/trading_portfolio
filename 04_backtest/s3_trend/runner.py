@@ -126,8 +126,16 @@ def run_s3_backtest(
     m["corr_to_s1"] = corr_to_s1(book.returns_net, s1_weekly)
     m["corr_to_s2"] = corr_to_s2(book.returns_net, s2_daily)
     trades = book.trades if book.trades is not None else pd.DataFrame()
-    m["cost_bps_per_year"] = cost_bps_per_year(
+    # Book-level drag from gross-minus-net. Summing per-trade cost bps overstates it by ~n_instruments
+    # (each trade's bps are on that instrument's own notional, not the book's).
+    m["cost_bps_per_trade_sum_per_year"] = cost_bps_per_year(
         book.returns_net, trades, periods_per_year=ppy
+    )
+    n_obs = int(book.returns_net.shape[0])
+    m["cost_bps_per_year"] = (
+        float((book.returns_gross - book.returns_net).sum()) * 1e4 / (n_obs / float(ppy))
+        if n_obs > 0
+        else float("nan")
     )
     n_entries = int(len(trades)) if trades is not None and not trades.empty else 0
     m["n_entries"] = n_entries
