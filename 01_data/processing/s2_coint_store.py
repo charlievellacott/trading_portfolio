@@ -255,6 +255,19 @@ def run_cointegration_test(
     )
 
 
+_SCREEN_PRICES: Mapping[str, pd.Series] | None = None
+
+
+def _screen_worker_init(prices: Mapping[str, pd.Series]) -> None:
+    global _SCREEN_PRICES
+    _SCREEN_PRICES = prices
+
+
+def _screen_worker(args: tuple) -> pd.DataFrame:
+    chunk, kwargs = args
+    return screen_pair_cointegration(_SCREEN_PRICES, chunk, n_jobs=1, **kwargs)
+
+
 def screen_pair_cointegration(
     prices_by_ticker: Mapping[str, pd.Series],
     candidates: Sequence[tuple[str, str]],
@@ -264,6 +277,7 @@ def screen_pair_cointegration(
     min_is_bars: int | None = None,
     pvalue_threshold: float = COINT_PVALUE,
     lookback_bars: int | None = None,
+    n_jobs: int = 1,
 ) -> pd.DataFrame:
     """Engle-Granger screen on dates through calendar research-IS end ``is_end``.
 
@@ -282,6 +296,29 @@ def screen_pair_cointegration(
     ``min(ols_window, 252)`` equals a 252-bar ``L``, so a rotating candidate must have the
     full trailing window present to be eligible.
     """
+    if n_jobs > 1 and len(candidates) >= 4 * n_jobs:
+        # Pairs are independent, so chunking changes wall time only; row order is kept.
+        from concurrent.futures import ProcessPoolExecutor
+        from multiprocessing import get_context
+
+        cands = list(candidates)
+        step = -(-len(cands) // (n_jobs * 4))
+        kwargs = dict(
+            is_end=is_end,
+            ols_window=ols_window,
+            min_is_bars=min_is_bars,
+            pvalue_threshold=pvalue_threshold,
+            lookback_bars=lookback_bars,
+        )
+        jobs = [(cands[i : i + step], kwargs) for i in range(0, len(cands), step)]
+        with ProcessPoolExecutor(
+            max_workers=n_jobs,
+            mp_context=get_context("fork"),
+            initializer=_screen_worker_init,
+            initargs=(prices_by_ticker,),
+        ) as ex:
+            return pd.concat(list(ex.map(_screen_worker, jobs)), ignore_index=True)
+
     is_end_ts = pd.Timestamp(is_end)
     if lookback_bars is not None and int(lookback_bars) < 2:
         raise ValueError("lookback_bars must be >= 2")

@@ -12,6 +12,7 @@ import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
 
 from data.ingestion.equity_fetcher import fetch_ohlcv
+from performance.metrics import cumulative_log_returns, log_returns
 from strategies.s3_trend.config import S3SimConfig
 from strategies.s3_trend.engine import PERIODS_PER_YEAR, BookSimResult
 from strategies.s3_trend.metrics import (
@@ -895,6 +896,45 @@ def plot_equity_net_gross(
     return fig
 
 
+def plot_log_returns(
+    net: pd.Series,
+    gross: pd.Series | None = None,
+    *,
+    title: str = "Log returns",
+    is_end: pd.Timestamp | str | None = None,
+):
+    """Cumulative log return (net vs gross) over the period log returns of the net book."""
+    fig, axes = plt.subplots(
+        2, 1, figsize=(10, 5.2), facecolor=_BG, sharex=True,
+        gridspec_kw={"height_ratios": [2, 1]},
+    )
+    for ax in axes:
+        ax.set_facecolor(_BG)
+    cn = cumulative_log_returns(net)
+    if gross is not None:
+        cg = cumulative_log_returns(gross)
+        if not cg.empty:
+            axes[0].plot(cg.index, cg.values, color=_STEEL, lw=1.4, label="gross", alpha=0.85)
+    if not cn.empty:
+        axes[0].plot(cn.index, cn.values, color=_NAVY, lw=1.8, label="net")
+    axes[0].axhline(0.0, color="#333333", lw=0.6)
+    axes[0].set_ylabel("Cum. log return")
+    axes[0].set_title(title, color=_NAVY, fontweight="bold")
+    axes[0].legend(frameon=False)
+    lr = log_returns(net)
+    if not lr.empty:
+        axes[1].vlines(lr.index, 0.0, lr.values, color=_NAVY, lw=0.6)
+    axes[1].axhline(0.0, color="#333333", lw=0.6)
+    axes[1].set_ylabel("Log return (net)")
+    if is_end is not None:
+        for ax in axes:
+            ax.axvline(pd.Timestamp(is_end), color="#333333", ls="--", lw=1.0, zorder=5)
+    for ax in axes:
+        ax.grid(True, color=_GRID, lw=0.6)
+    fig.tight_layout()
+    return fig
+
+
 def plot_drawdown(returns: pd.Series, *, title: str = "Drawdown"):
     eq = equity_from_returns(returns)
     fig, ax = plt.subplots(figsize=(10, 2.8), facecolor=_BG)
@@ -1162,6 +1202,10 @@ def write_core_star_tearsheet_pdf(
             axes[1].plot(dd.index, dd.values, color=_RED, lw=1.0)
         _style_pdf_ax(axes[1], "OOS drawdown (net)")
         fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = plot_log_returns(oos_net, oos_gross, title="OOS log returns (net vs gross)")
         pdf.savefig(fig)
         plt.close(fig)
 

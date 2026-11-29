@@ -58,3 +58,16 @@ def test_ann_sharpe_gross_present_in_runner():
     src = inspect.getsource(s3_runner.run_s3_backtest)
     assert "ann_sharpe_gross" in src
     assert "returns_gross" in src
+
+
+def test_s3_annualisation_depends_on_bar_size_only():
+    from backtest.s3_trend.runner import periods_per_year_from_index
+    from strategies.s3_trend.metrics import PERIODS_PER_YEAR, PERIODS_PER_YEAR_1H
+
+    short = pd.date_range("2024-01-01", periods=200, freq="h")
+    long = pd.date_range("2022-01-01", periods=20000, freq="h")
+    assert periods_per_year_from_index(short, bar="1h") == periods_per_year_from_index(long, bar="1h")
+    assert periods_per_year_from_index(short, bar="1h") == PERIODS_PER_YEAR_1H
+    assert periods_per_year_from_index(short, bar="1d") == PERIODS_PER_YEAR
+    with pytest.raises(ValueError):
+        periods_per_year_from_index(short, bar="4h")

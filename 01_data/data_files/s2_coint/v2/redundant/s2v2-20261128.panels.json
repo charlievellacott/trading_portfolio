@@ -1,0 +1,210 @@
+{
+ "raw_snapshot_sha256": {
+  "1d": "814c07b68493b21dc1e285096a1667640f65fefbd8e23a051a07f70948175d24",
+  "1h": "a9e6367f1d9b0e2423e03a673019467c19aed1442b4c6c9d43ec2dde2f2beb39"
+ },
+ "stages": {
+  "pass_a": {
+   "artifacts": {
+    "candidates_1d": {
+     "cols": [
+      "pair_id",
+      "ticker_y",
+      "ticker_x",
+      "pvalue",
+      "tstat",
+      "discovery_half_life",
+      "n_is_bars",
+      "is_end",
+      "eligible",
+      "sector_y",
+      "sector_x",
+      "industry_y",
+      "industry_x",
+      "same_industry",
+      "same_sector",
+      "screen"
+     ],
+     "path": "s2_candidates_1d.csv",
+     "rows": 20751,
+     "sha256_quantized": "668d93f607f82e8cd57bc70ef0a0849ca510ca6d25a8b38783f769b7f9d0b570"
+    },
+    "panel_1d_full": {
+     "cols": [
+      "date",
+      "pair_id",
+      "ticker_y",
+      "ticker_x",
+      "open_y",
+      "high_y",
+      "low_y",
+      "close_y",
+      "open_x",
+      "high_x",
+      "low_x",
+      "close_x",
+      "alpha",
+      "beta",
+      "spread",
+      "z",
+      "half_life",
+      "adf_pvalue"
+     ],
+     "path": "s2_panel_1d_full.parquet",
+     "rows": 3778976,
+     "sha256_quantized": "5ee07d7f3f256efb36bfcd1cceeebb482a3433977fe548f67955d9b8c7642241"
+    },
+    "panel_1d_train": {
+     "cols": [
+      "date",
+      "pair_id",
+      "ticker_y",
+      "ticker_x",
+      "open_y",
+      "high_y",
+      "low_y",
+      "close_y",
+      "open_x",
+      "high_x",
+      "low_x",
+      "close_x",
+      "alpha",
+      "beta",
+      "spread",
+      "z",
+      "half_life",
+      "adf_pvalue"
+     ],
+     "path": "s2_panel_1d_train.parquet",
+     "rows": 2541264,
+     "sha256_quantized": "f2950340689b53d9d435f029f6481c58b8a2ba2b2de7f74d156ae48f58982fb7"
+    }
+   },
+   "built_utc": "2026-11-28T22:28:28Z",
+   "stats": {
+    "n_pass_a_pairs": 514
+   },
+   "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "pyarrow": "26.0.1",
+    "python": "3.12.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "yfinance": "1.8.0"
+   }
+  },
+  "pass_b": {
+   "artifacts": {
+    "candidates_1d": {
+     "cols": [
+      "pair_id",
+      "ticker_y",
+      "ticker_x",
+      "pvalue",
+      "tstat",
+      "discovery_half_life",
+      "n_is_bars",
+      "is_end",
+      "eligible",
+      "sector_y",
+      "sector_x",
+      "industry_y",
+      "industry_x",
+      "same_industry",
+      "same_sector",
+      "screen"
+     ],
+     "path": "s2_candidates_1d.csv",
+     "rows": 20751,
+     "sha256_quantized": "668d93f607f82e8cd57bc70ef0a0849ca510ca6d25a8b38783f769b7f9d0b570"
+    },
+    "panel_1d_full": {
+     "cols": [
+      "date",
+      "pair_id",
+      "ticker_y",
+      "ticker_x",
+      "open_y",
+      "high_y",
+      "low_y",
+      "close_y",
+      "open_x",
+      "high_x",
+      "low_x",
+      "close_x",
+      "alpha",
+      "beta",
+      "spread",
+      "z",
+      "half_life",
+      "adf_pvalue"
+     ],
+     "path": "s2_panel_1d_full.parquet",
+     "rows": 4875893,
+     "sha256_quantized": "75d86761aee57ea281a1b2d935c3dc6acb3991ede73a89ddf254845d9a968966"
+    },
+    "panel_1d_train": {
+     "cols": [
+      "date",
+      "pair_id",
+      "ticker_y",
+      "ticker_x",
+      "open_y",
+      "high_y",
+      "low_y",
+      "close_y",
+      "open_x",
+      "high_x",
+      "low_x",
+      "close_x",
+      "alpha",
+      "beta",
+      "spread",
+      "z",
+      "half_life",
+      "adf_pvalue"
+     ],
+     "path": "s2_panel_1d_train.parquet",
+     "rows": 3293837,
+     "sha256_quantized": "9a4f3fb6ad146ef5f52867c68eabd2e6e13a95b7bb86aabeeb22b4cce61d9fd6"
+    },
+    "rebalance_1d": {
+     "cols": [
+      "rebalance_date",
+      "effective_date",
+      "pair_id",
+      "ticker_y",
+      "ticker_x",
+      "pvalue",
+      "rank",
+      "lookback",
+      "schedule",
+      "pool",
+      "screen"
+     ],
+     "path": "s2_rebalance_1d.csv",
+     "rows": 2296,
+     "sha256_quantized": "7fa6f9ab97a88bd982cecc1b3d71d80deae61ca4f1db48ae41aab9c049a932c3"
+    }
+   },
+   "built_utc": "2026-11-28T22:28:28Z",
+   "stats": {
+    "n_panel_pairs": 657,
+    "n_rotation_rows": 2296
+   },
+   "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "platform": "Linux-6.12.113+-x86_64-with-glibc2.39",
+    "pyarrow": "26.0.1",
+    "python": "3.12.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "yfinance": "1.8.0"
+   }
+  }
+ },
+ "vintage_id": "s2v2-20261128"
+}

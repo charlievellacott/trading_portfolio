@@ -1,0 +1,23 @@
+[
+ {
+  "fold_id": 1,
+  "train_end": "2000-07-18",
+  "val_start": "2000-07-26",
+  "val_end": "2006-02-28",
+  "embargo_bars": 5
+ },
+ {
+  "fold_id": 2,
+  "train_end": "2006-02-21",
+  "val_start": "2006-03-01",
+  "val_end": "2011-09-26",
+  "embargo_bars": 5
+ },
+ {
+  "fold_id": 3,
+  "train_end": "2011-09-19",
+  "val_start": "2011-09-27",
+  "val_end": "2017-04-27",
+  "embargo_bars": 5
+ }
+]

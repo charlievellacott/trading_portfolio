@@ -23,6 +23,8 @@ from models.s1_equities.training_common import (
 )
 from performance.metrics import (
     calmar_ratio,
+    cumulative_log_returns,
+    log_returns,
     max_drawdown,
     rolling_sharpe_ratio,
     sharpe_ratio,
@@ -179,6 +181,40 @@ def plot_equity_overlay(
     ax.set_ylabel("Equity (start=1)")
     ax.set_title(title)
     ax.legend()
+    fig.tight_layout()
+    return fig
+
+
+def plot_log_returns(
+    net: pd.Series,
+    gross: pd.Series | None = None,
+    *,
+    title: str = "Log returns",
+    is_end: pd.Timestamp | None = None,
+):
+    """Cumulative log return (net vs gross) over the period log returns of the net book."""
+    fig, axes = plt.subplots(
+        2, 1, figsize=(10, 5.2), sharex=True, gridspec_kw={"height_ratios": [2, 1]}
+    )
+    cn = cumulative_log_returns(net)
+    if gross is not None:
+        cg = cumulative_log_returns(gross)
+        if not cg.empty:
+            axes[0].plot(cg.index, cg.values, label="gross")
+    if not cn.empty:
+        axes[0].plot(cn.index, cn.values, label="net")
+    axes[0].axhline(0.0, color="gray", lw=0.6)
+    axes[0].set_ylabel("Cum. log return")
+    axes[0].set_title(title)
+    axes[0].legend()
+    lr = log_returns(net)
+    if not lr.empty:
+        axes[1].vlines(lr.index, 0.0, lr.values, lw=0.8)
+    axes[1].axhline(0.0, color="gray", lw=0.6)
+    axes[1].set_ylabel("Log return (net)")
+    if is_end is not None:
+        for ax in axes:
+            ax.axvline(pd.Timestamp(is_end), color="gray", ls="--", lw=1)
     fig.tight_layout()
     return fig
 
@@ -927,6 +963,15 @@ def write_tearsheet_pdf(
         plt.close(fig)
 
         fig = plot_drawdown(result.equity, title=f"{title} — drawdown (net)")
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = plot_log_returns(
+            result.period_returns,
+            result.period_returns_gross,
+            title=f"{title} — log returns",
+            is_end=is_end,
+        )
         pdf.savefig(fig)
         plt.close(fig)
 

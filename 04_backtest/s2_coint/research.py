@@ -18,13 +18,13 @@ from data.processing.s2_universe import (
     RESEARCH_IS_END_BY_UNIVERSE,
     SHELVED_UNIVERSES,
 )
+from strategies.s2_coint.baseline import BARS_PER_SESSION_1H
 from strategies.s2_coint.config import S2SimConfig
 from strategies.s2_coint.metrics import load_s1_period_returns
 
 _HERE = os.path.abspath(__file__)
 _PKG_DIR = os.path.dirname(_HERE)
 
-BARS_PER_SESSION_1H = 6
 DAY_OLS_WINDOW = 252
 DAY_Z_WINDOW = 60
 DAY_HL_WINDOW = 252
@@ -116,7 +116,7 @@ def _day_star(stack: dict, key: str, default: int) -> int:
 def half_life_to_sessions(hl, *, bar: str):
     """Convert OU half-life from bar units into sessions for 1D vs 1H compare.
 
-    1d: one bar is one session. 1h: divide by ``BARS_PER_SESSION_1H`` (6).
+    1d: one bar is one session. 1h: divide by ``BARS_PER_SESSION_1H`` (7).
     """
     if bar == "1h":
         scale = float(BARS_PER_SESSION_1H)
