@@ -1,8 +1,11 @@
-"""Run S3 FX trend backtests for research notebooks (not live Strategy)."""
+"""Run S3 trend backtests for research notebooks (not live Strategy).
+
+``date_mask`` scores a window but never truncates history: the book is simulated on every bar up to
+the window end and the returns / trades are sliced afterwards."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pandas as pd
 
@@ -49,6 +52,36 @@ def _allowed_dates_from_mask(panel: pd.DataFrame, date_mask: pd.Series) -> set:
     return set(pd.DatetimeIndex(pd.to_datetime(date_mask)))
 
 
+_TAIL_BARS = 2
+
+
+def _slice_book(book: BookSimResult, allowed: set) -> BookSimResult:
+    """Restrict a book simulated with full history to the scored dates."""
+    keep = pd.DatetimeIndex(sorted(allowed))
+
+    def _rows(obj):
+        if obj is None or len(obj) == 0:
+            return obj
+        return obj.loc[pd.DatetimeIndex(obj.index).isin(keep)]
+
+    trades = book.trades
+    if trades is not None and not trades.empty and "entry_date" in trades.columns:
+        trades = trades.loc[pd.to_datetime(trades["entry_date"]).isin(keep)].reset_index(drop=True)
+    pair_results = {}
+    for k, pr in book.pair_results.items():
+        pt = pr.trades
+        if pt is not None and not pt.empty and "entry_date" in pt.columns:
+            pt = pt.loc[pd.to_datetime(pt["entry_date"]).isin(keep)].reset_index(drop=True)
+        pair_results[k] = replace(
+            pr, returns_net=_rows(pr.returns_net), returns_gross=_rows(pr.returns_gross),
+            weights=_rows(pr.weights), trades=pt,
+        )
+    return BookSimResult(
+        returns_net=_rows(book.returns_net), returns_gross=_rows(book.returns_gross), trades=trades,
+        weights=_rows(book.weights), pair_results=pair_results, leverage=_rows(book.leverage),
+    )
+
+
 def run_s3_backtest(
     panel: pd.DataFrame,
     cfg: S3SimConfig | None = None,
@@ -65,11 +98,20 @@ def run_s3_backtest(
     cfg = cfg or S3SimConfig()
     d = panel.copy()
     d["date"] = pd.to_datetime(d["date"])
+    allowed = None
     if date_mask is not None:
         allowed = _allowed_dates_from_mask(panel, date_mask)
-        d = d.loc[pd.to_datetime(d["date"]).isin(allowed)].copy()
+        # Simulate with all history up to the end of the scored window (signal lookbacks, spike and
+        # book-vol-target state need their warm-up), then score only the requested dates.
+        # Two extra bars: the return booked on fill date t is open[t] -> open[t+1], so the last scored
+        # bar needs the next open. Decisions on scored bars never use these bars.
+        all_dates = pd.DatetimeIndex(sorted(d["date"].unique()))
+        last = all_dates[min(int(all_dates.searchsorted(max(allowed))) + _TAIL_BARS, len(all_dates) - 1)]
+        d = d.loc[d["date"] <= last].copy()
 
     book = simulate_book(d, cfg, rates_df=rates_df, reer_df=reer_df)
+    if allowed is not None:
+        book = _slice_book(book, allowed)
     ppy = periods_per_year_from_index(
         pd.DatetimeIndex(book.returns_net.index), bar=str(cfg.bar)
     )
