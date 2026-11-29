@@ -343,9 +343,13 @@ def _check_cfg(cfg: S2SimConfig) -> None:
             raise ValueError(f"ladder does not implement {knob}={getattr(cfg, knob)!r}")
 
 
-def simulate_fold(ctx: LadderContext, arm: Arm, fold: S2WalkForwardFold) -> dict:
-    """Simulate one arm on one fold's validation window with that fold's point-in-time book."""
-    key = fold_key(fold.fold_id)
+def simulate_fold(ctx: LadderContext, arm: Arm, fold: S2WalkForwardFold, *, key: str | None = None) -> dict:
+    """Simulate one arm on one fold's validation window with that fold's point-in-time book.
+
+    ``key`` selects the screen the book is drawn from (default: the fold's own screen); the
+    sealed-holdout report passes ``"holdout"``.
+    """
+    key = key or fold_key(fold.fold_id)
     cfg = replace(arm.cfg, overlap_mode="allow")
     if arm.rule.cadence == "freeze":
         ids = freeze_pairs(ctx, arm.rule, key)

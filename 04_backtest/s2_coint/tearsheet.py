@@ -1535,9 +1535,9 @@ def write_star_tearsheet_pdf(
             ]
             show = df[cols].copy()
             for c in show.columns:
-                if np.issubdtype(show[c].dtype, np.datetime64):
+                if pd.api.types.is_datetime64_any_dtype(show[c]):
                     show[c] = pd.to_datetime(show[c]).dt.strftime("%Y-%m-%d")
-                elif np.issubdtype(show[c].dtype, np.number):
+                elif pd.api.types.is_numeric_dtype(show[c]):
                     show[c] = show[c].map(lambda x: f"{x:.2f}" if pd.notna(x) else "")
             ax.table(
                 cellText=show.values,
@@ -1558,7 +1558,7 @@ def write_star_tearsheet_pdf(
             ax.axis("off")
             show = capacity.copy()
             for c in show.columns:
-                if np.issubdtype(show[c].dtype, np.number):
+                if pd.api.types.is_numeric_dtype(show[c]):
                     show[c] = show[c].map(lambda x: f"{x:.2f}" if pd.notna(x) else "")
             ax.table(
                 cellText=show.values,
