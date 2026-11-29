@@ -11,6 +11,7 @@ import sys
 
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
+import numpy as np
 import pandas as pd
 
 # Subroutines
@@ -86,6 +87,26 @@ def as_return_series(data: Any, *, from_equity: bool = False) -> pd.Series:
 def equity_to_returns(equity: pd.Series) -> pd.Series:
     """Convert an equity curve to period returns."""
     return as_return_series(equity, from_equity=True)
+
+
+def log_returns(returns: pd.Series) -> pd.Series:
+    """Period log returns ``log(1 + r)``; NaN -> 0, ruin (``r <= -1``) floored at ``-1 + 1e-12``."""
+    r = pd.to_numeric(returns, errors="coerce").fillna(0.0).astype(float)
+    r.index = pd.to_datetime(r.index)
+    r = r.sort_index()
+    if r.empty:
+        return pd.Series(dtype=float, name="log_return")
+    out = np.log1p(r.clip(lower=-1.0 + 1e-12))
+    out.name = "log_return"
+    return out
+
+
+def cumulative_log_returns(returns: pd.Series) -> pd.Series:
+    """Running sum of period log returns (``log`` of the equity curve started at 1)."""
+    lr = log_returns(returns)
+    out = lr.cumsum()
+    out.name = "cum_log_return"
+    return out
 
 
 def apply_go_live_start(series: pd.Series, go_live: Any) -> pd.Series:
