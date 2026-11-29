@@ -3,14 +3,11 @@
     {
       "hyp_id": "H-001",
       "arms": [
-        "A_12m",
-        "A_3m",
-        "A_1m",
         "B_12m",
         "B_3m",
         "B_1m"
       ],
-      "n_arms": 6
+      "n_arms": 3
     },
     {
       "hyp_id": "H-002",
@@ -92,5 +89,5 @@
       "n_arms": 4
     }
   ],
-  "cumulative_arms": 31
+  "cumulative_arms": 28
 }
