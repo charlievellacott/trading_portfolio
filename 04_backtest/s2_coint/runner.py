@@ -16,7 +16,7 @@ from data.processing.s2_coint_store import (
     compute_ewm_zscore,
     compute_ou_residual_score,
 )
-from strategies.s2_coint.baseline import PERIODS_PER_YEAR
+from strategies.s2_coint.baseline import PERIODS_PER_YEAR, PERIODS_PER_YEAR_1H
 from strategies.s2_coint.config import S2SimConfig
 from strategies.s2_coint.engine import BookSimResult, simulate_book
 from strategies.s2_coint.metrics import corr_to_s1, metrics_from_returns, metrics_from_returns_inference
@@ -54,15 +54,18 @@ def fit_hmm_on_train_dates(
 
 
 def periods_per_year_from_index(idx: pd.DatetimeIndex, *, bar: str) -> float:
-    """Annualization from the return index; 1H uses median bars per calendar year."""
-    if bar == "1d" or len(idx) < 2:
+    """Annualisation factor for a bar size.
+
+    Counting bars per calendar year inside ``idx`` makes a short fold annualise
+    differently from a full sample. The factor is a function of bar size only;
+    ``idx`` is accepted so existing callers keep the same signature.
+    """
+    del idx
+    if bar == "1d":
         return PERIODS_PER_YEAR
-    s = pd.DatetimeIndex(pd.to_datetime(idx)).sort_values()
-    years = s.to_series().dt.year
-    counts = years.value_counts()
-    if counts.empty:
-        return PERIODS_PER_YEAR
-    return float(counts.median())
+    if bar == "1h":
+        return PERIODS_PER_YEAR_1H
+    raise ValueError(f"bar must be '1d' or '1h', got {bar!r}")
 
 
 def _prepare_panel(
@@ -134,13 +137,47 @@ def run_s2_backtest(
     hmm_params: dict[str, GaussianHMM2Params] | None = None,
     n_trials_local: int | None = None,
     n_trials_stack: int | None = None,
+    schedule: pd.DataFrame | None = None,
 ) -> S2BacktestResult:
-    """Simulate the book on ``panel`` (optionally masked to val/OOS dates)."""
+    """Simulate the book on ``panel`` (optionally masked to val/OOS dates).
+
+    ``schedule`` switches the run to the quarterly entry-mask book. Pair returns
+    are already in book-equity units when ``cfg.ruler`` is not ``legacy``.
+    """
     cfg = cfg or S2SimConfig()
     d = _prepare_panel(panel, cfg, hmm_params=hmm_params)
     if date_mask is not None:
         allowed = _allowed_dates_from_mask(panel, date_mask)
         d = d.loc[pd.to_datetime(d["date"]).isin(allowed)].copy()
+    if schedule is not None:
+        from backtest.s2_coint.rotation import simulate_rotating_book
+
+        rotated = simulate_rotating_book(d, schedule, cfg)
+        book = BookSimResult(
+            returns=rotated["returns"],
+            returns_base=rotated["returns"],
+            returns_gross=rotated.get("returns_gross", pd.Series(dtype=float)),
+        )
+        trade_df = rotated["trades"]
+        ppy = periods_per_year_from_index(
+            pd.DatetimeIndex(book.returns.index), bar=cfg.bar
+        )
+        m = metrics_from_returns_inference(
+            book.returns,
+            periods_per_year=ppy,
+            n_trials_local=n_trials_local,
+            n_trials_stack=n_trials_stack,
+        )
+        m["corr_to_s1"] = corr_to_s1(book.returns, s1_weekly)
+        m["n_entries"] = int(rotated.get("n_entries", 0))
+        return S2BacktestResult(
+            config=cfg,
+            returns=book.returns,
+            metrics=m,
+            book=book,
+            pair_trades=trade_df,
+            returns_base=book.returns,
+        )
     book = simulate_book(
         d,
         cfg,

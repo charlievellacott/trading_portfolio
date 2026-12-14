@@ -24,6 +24,10 @@ All Jupyter notebooks must be organized into clear, **numbered** markdown headin
 ## 3. Modeling / Signal Construction
 ## 4. Evaluation (plots, metrics, sanity checks)
 
+Hypothesis / backtest evaluation must show **net Sharpe, Sortino, and Calmar** per arm
+(`arm_selection_table` or equivalent). STAR freeze cells use an explicit literal
+(`STAR_VALUE = "..."`); never assign the stack from `median_sharpe_hint` or argmax on one column.
+
 ## Alphalens tear sheets (factor-test notebooks)
 
 When a notebook runs `al.tears.create_full_tear_sheet` (or an equivalent full tear helper):

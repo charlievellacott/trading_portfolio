@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from backtest.s2_coint.research import (
+    BARS_PER_SESSION_1H,
     DAY_OLS_WINDOW,
     DAY_Z_WINDOW,
     align_panels_to_common_sessions,
@@ -28,9 +29,9 @@ def test_lookbacks_for_bar_defaults_1d():
 
 def test_lookbacks_for_bar_day_overrides_and_1h_scale():
     lb = lookbacks_for_bar("1h", ols_days=63, z_days=40, adf_days=126)
-    assert lb["ols_window"] == 63 * 6
-    assert lb["z_window"] == 40 * 6
-    assert lb["adf_window"] == 126 * 6
+    assert lb["ols_window"] == 63 * BARS_PER_SESSION_1H
+    assert lb["z_window"] == 40 * BARS_PER_SESSION_1H
+    assert lb["adf_window"] == 126 * BARS_PER_SESSION_1H
 
 
 def test_config_from_stack_honors_window_stars():

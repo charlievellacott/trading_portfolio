@@ -32,7 +32,7 @@ def test_calmar_positive_on_upward_path():
     idx = pd.date_range("2018-01-01", periods=252, freq="B")
     # Mostly positive path with a shallow drawdown so Calmar is defined.
     r = pd.Series(0.002, index=idx)
-    r.iloc[100:105] = -0.01
+    r.iloc[100:105] = [-0.01, -0.008, -0.012, -0.009, -0.011]
     m = metrics_from_returns(r)
     assert m["n_days"] == 252
     assert np.isfinite(m["ann_sharpe"])
@@ -40,6 +40,8 @@ def test_calmar_positive_on_upward_path():
     assert m["max_drawdown"] < 0
     assert np.isfinite(m["calmar"])
     assert m["calmar"] > 0
+    assert np.isfinite(m["sortino"])
+    assert m["sortino"] > 0
 
 
 def test_corr_to_s2_sanity():

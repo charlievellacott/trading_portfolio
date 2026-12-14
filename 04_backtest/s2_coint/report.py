@@ -115,14 +115,23 @@ def _fold_train_state(
 def _inference_trial_counts(
     hyp_id: str | None,
     configs: dict[str, S2SimConfig],
+    *,
+    ledger_path: str | None = None,
 ) -> tuple[int | None, int | None]:
     if hyp_id is None:
         return None, None
     from backtest.s2_coint.research import n_trials_local, n_trials_stack
 
     n_loc = n_trials_local(configs)
-    n_stk = n_trials_stack(hyp_id, configs)
+    n_stk = n_trials_stack(hyp_id, configs, path=ledger_path)
     return n_loc, n_stk
+
+
+def _result_n_entries(res) -> int:
+    """Entry count from pair results, or from the rotating-book metric when those are empty."""
+    if res.book.pair_results:
+        return int(sum(pr.n_entries for pr in res.book.pair_results.values()))
+    return int(res.metrics.get("n_entries", 0))
 
 
 def fold_val_metrics(
@@ -133,6 +142,8 @@ def fold_val_metrics(
     hyp_id: str | None = None,
     s1_weekly: pd.Series | None = None,
     score_column: str = "z",
+    ledger_path: str | None = None,
+    schedule: pd.DataFrame | dict[str, pd.DataFrame] | None = None,
 ) -> pd.DataFrame:
     """Score each named config on each fold's **validation** dates only.
 
@@ -141,22 +152,24 @@ def fold_val_metrics(
     """
     rows = []
     dates = pd.to_datetime(panel["date"])
-    n_loc, n_stk = _inference_trial_counts(hyp_id, configs)
+    n_loc, n_stk = _inference_trial_counts(hyp_id, configs, ledger_path=ledger_path)
     for name, cfg in configs.items():
         for f in folds:
             mean_abs, hmm = _fold_train_state(panel, f, cfg, score_column=score_column)
             mask = dates.isin(f.val_dates)
+            arm_schedule = schedule[name] if isinstance(schedule, dict) else schedule
             res = run_s2_backtest(
                 panel,
                 cfg,
                 date_mask=mask,
+                schedule=arm_schedule,
                 s1_weekly=s1_weekly,
                 mean_abs_score=mean_abs,
                 hmm_params=hmm,
                 n_trials_local=n_loc,
                 n_trials_stack=n_stk,
             )
-            n_entries = int(sum(pr.n_entries for pr in res.book.pair_results.values()))
+            n_entries = _result_n_entries(res)
             stats = _fold_val_panel_stats(
                 panel, f.val_dates, bar=str(cfg.bar), score_column=score_column
             )
@@ -165,6 +178,8 @@ def fold_val_metrics(
                     "arm": name,
                     "fold_id": f.fold_id,
                     "ann_sharpe": res.metrics["ann_sharpe"],
+                    "sortino": res.metrics.get("sortino", float("nan")),
+                    "calmar": res.metrics.get("calmar", float("nan")),
                     "max_drawdown": res.metrics["max_drawdown"],
                     "corr_to_s1": res.metrics["corr_to_s1"],
                     "psr": res.metrics.get("psr", float("nan")),
@@ -189,6 +204,8 @@ def full_is_metrics(
     hyp_id: str | None = None,
     s1_weekly: pd.Series | None = None,
     score_column: str = "z",
+    ledger_path: str | None = None,
+    schedule: pd.DataFrame | dict[str, pd.DataFrame] | None = None,
 ) -> pd.DataFrame:
     """One backtest per arm on the full research-IS panel (reporting only; not for STAR auto-pick).
 
@@ -196,7 +213,7 @@ def full_is_metrics(
     """
     rows = []
     dates = pd.DatetimeIndex(pd.to_datetime(panel["date"])).sort_values().unique()
-    n_loc, n_stk = _inference_trial_counts(hyp_id, configs)
+    n_loc, n_stk = _inference_trial_counts(hyp_id, configs, ledger_path=ledger_path)
     for name, cfg in configs.items():
         mean_abs = 1.0
         if cfg.size_mode != "equal" and score_column in panel.columns:
@@ -208,20 +225,24 @@ def full_is_metrics(
             if cfg.entry_mode == "v3_hmm_innov"
             else None
         )
+        arm_schedule = schedule[name] if isinstance(schedule, dict) else schedule
         res = run_s2_backtest(
             panel,
             cfg,
+            schedule=arm_schedule,
             s1_weekly=s1_weekly,
             mean_abs_score=mean_abs,
             hmm_params=hmm,
             n_trials_local=n_loc,
             n_trials_stack=n_stk,
         )
-        n_entries = int(sum(pr.n_entries for pr in res.book.pair_results.values()))
+        n_entries = _result_n_entries(res)
         rows.append(
             {
                 "arm": name,
                 "full_is_sharpe": res.metrics["ann_sharpe"],
+                "full_is_sortino": res.metrics.get("sortino", float("nan")),
+                "full_is_calmar": res.metrics.get("calmar", float("nan")),
                 "full_is_max_drawdown": res.metrics["max_drawdown"],
                 "full_is_corr_to_s1": res.metrics["corr_to_s1"],
                 "full_is_psr": res.metrics.get("psr", float("nan")),
@@ -244,6 +265,10 @@ def arm_selection_table(
             "arm",
             "median_val_sharpe",
             "full_is_sharpe",
+            "median_val_sortino",
+            "full_is_sortino",
+            "median_val_calmar",
+            "full_is_calmar",
             "max_drawdown",
             "corr_to_s1",
             "median_psr",
@@ -261,6 +286,10 @@ def arm_selection_table(
         "corr_to_s1": ("corr_to_s1", "median"),
         "n_folds": ("fold_id", "nunique"),
     }
+    if "sortino" in fold_df.columns:
+        agg_spec["median_val_sortino"] = ("sortino", "median")
+    if "calmar" in fold_df.columns:
+        agg_spec["median_val_calmar"] = ("calmar", "median")
     if "psr" in fold_df.columns:
         agg_spec["median_psr"] = ("psr", "median")
         agg_spec["median_dsr_local"] = ("dsr_local", "median")
@@ -268,7 +297,13 @@ def arm_selection_table(
     val = fold_df.groupby("arm", as_index=False).agg(**agg_spec)
     if full_is_df is not None and not full_is_df.empty:
         merge_cols = ["arm", "full_is_sharpe"]
-        for c in ("full_is_psr", "full_is_dsr_local", "full_is_dsr_stack"):
+        for c in (
+            "full_is_sortino",
+            "full_is_calmar",
+            "full_is_psr",
+            "full_is_dsr_local",
+            "full_is_dsr_stack",
+        ):
             if c in full_is_df.columns:
                 merge_cols.append(c)
         val = val.merge(full_is_df[merge_cols], on="arm", how="left")
@@ -285,6 +320,10 @@ def arm_selection_table(
         "n_folds",
     ]
     for c in (
+        "median_val_sortino",
+        "full_is_sortino",
+        "median_val_calmar",
+        "full_is_calmar",
         "median_psr",
         "median_dsr_local",
         "median_dsr_stack",

@@ -15,7 +15,8 @@ hedging and slot weighting, so the only difference is how the book is chosen:
 
 Weighting is a fixed ``1 / CAP_GLOBAL`` per slot in both arms, cash otherwise, so a one-pair
 quarter cannot run six times the per-pair risk of a six-pair quarter and confound the
-comparison.
+comparison. The v2 ruler path is the exception: those pair returns are already in book-equity
+units, so ``simulate_rotating_book`` sums them with slot weight 1.
 """
 
 from __future__ import annotations
@@ -237,14 +238,19 @@ def build_v2_rebalance_schedule(
     min_is_bars: int | None = None,
     pvalue_threshold: float = 0.05,
     fdr_alpha: float = 0.05,
-    top_k: int = 50,
+    top_k: int | None = 50,
+    hl_min: float | None = None,
+    hl_max: float | None = None,
+    ou_window: int = 63,
 ) -> pd.DataFrame:
     """v2 Pass B rotate schedules (``s2_rebalance_{bar}.csv``) for any bar size.
 
     For each ``schedule -> rebalance dates`` entry and each formation lookback ``L``
     (session units), re-screen ``pool_pairs`` on the trailing ``L * bars_per_session``
-    bars with ``date <= T``, keep FDR / raw passers, rank by p-value (top ``top_k``),
-    and make the set effective at the first bar in ``sessions`` after ``T``.
+    bars with ``date <= T``, keep FDR / raw passers, rank by p-value (top ``top_k``;
+    ``None`` keeps every passer), and make the set effective at the first bar in
+    ``sessions`` after ``T``. Optional ``hl_min`` / ``hl_max`` keep passers whose
+    63-day OU half-life on ``T`` sits in that band.
     ``lookback`` is stored in session units so 1d and 1h schedules share one schema.
     """
     from backtest.s2_coint.research import apply_bh_fdr
@@ -275,7 +281,27 @@ def build_v2_rebalance_schedule(
                     chosen = screen.loc[
                         screen["eligible"] & (screen["pvalue"] < pvalue_threshold)
                     ].copy()
-                chosen = chosen.sort_values("pvalue", kind="mergesort").head(top_k)
+                chosen = chosen.sort_values("pvalue", kind="mergesort")
+                if top_k is not None:
+                    chosen = chosen.head(int(top_k))
+                if hl_min is not None or hl_max is not None:
+                    keep = []
+                    for row in chosen.itertuples(index=False):
+                        hl = _ou_half_life_at(
+                            closes,
+                            str(row.ticker_y),
+                            str(row.ticker_x),
+                            t,
+                            window=int(ou_window),
+                        )
+                        if not np.isfinite(hl):
+                            continue
+                        if hl_min is not None and hl < float(hl_min):
+                            continue
+                        if hl_max is not None and hl > float(hl_max):
+                            continue
+                        keep.append(row.pair_id)
+                    chosen = chosen.loc[chosen["pair_id"].isin(keep)]
                 for rank, row in enumerate(chosen.itertuples(index=False), start=1):
                     rows.append(
                         {
@@ -292,6 +318,29 @@ def build_v2_rebalance_schedule(
                         }
                     )
     return pd.DataFrame(rows, columns=list(V2_REBALANCE_COLS))
+
+
+def _ou_half_life_at(
+    closes: Mapping[str, pd.Series],
+    ticker_y: str,
+    ticker_x: str,
+    asof: pd.Timestamp,
+    *,
+    window: int,
+) -> float:
+    """63-day OU half-life of the log-price window ending at ``asof``."""
+    from data.processing.feature_implementation.cointegration import rolling_ou_level
+
+    if ticker_y not in closes or ticker_x not in closes:
+        return float("nan")
+    y = closes[ticker_y].loc[:asof].tail(window)
+    x = closes[ticker_x].reindex(y.index)
+    if len(y) < window or x.isna().any() or y.isna().any():
+        return float("nan")
+    fit = rolling_ou_level(y, x, window=window)
+    if fit.empty:
+        return float("nan")
+    return float(fit["half_life"].iloc[-1])
 
 
 def schedule_to_masks(
@@ -445,6 +494,7 @@ def simulate_rotating_book(
         return {
             "arm": "rotate",
             "returns": pd.Series(dtype=float, name="ret"),
+            "returns_gross": pd.Series(dtype=float, name="ret_gross"),
             "pair_returns": {},
             "trades": pd.DataFrame(),
             "metrics": metrics_from_returns(pd.Series(dtype=float)),
@@ -455,9 +505,16 @@ def simulate_rotating_book(
         pd.to_datetime(panel["date"]).sort_values().unique()
     )
     masks, log = schedule_to_masks(schedule, dates)
+    book_n_cal = np.zeros(len(dates), dtype=float)
+    for mask in masks.values():
+        book_n_cal += mask.astype(float)
+    use_ruler = cfg.ruler != "legacy"
+    weight = 1.0 if use_ruler else float(slot_weight)
 
     per_pair: dict[str, pd.Series] = {}
+    per_pair_gross: dict[str, pd.Series] = {}
     trades: list[pd.DataFrame] = []
+    n_entries = 0
     for pid, mask in masks.items():
         g = _pair_slice(panel, pid)
         if g.empty:
@@ -465,7 +522,8 @@ def simulate_rotating_book(
         # Panels are unbalanced (each pair starts when both legs have a close), so map the
         # calendar-wide mask onto this pair's own rows.
         pos = dates.searchsorted(pd.DatetimeIndex(pd.to_datetime(g["date"])))
-        pair_mask = mask[np.clip(pos, 0, len(mask) - 1)]
+        clipped = np.clip(pos, 0, len(mask) - 1)
+        pair_mask = mask[clipped]
         if not pair_mask.any():
             continue
         allow_long, allow_short = _combined_masks(
@@ -474,22 +532,90 @@ def simulate_rotating_book(
         res = simulate_pair(
             g,
             cfg,
+            n_pairs=max(int(book_n_cal.max()) if len(book_n_cal) else 1, 1),
+            book_n=book_n_cal[clipped],
             long_entry_allowed=allow_long,
             short_entry_allowed=allow_short,
         )
         per_pair[str(pid)] = res.returns
+        n_entries += int(res.n_entries)
+        if res.returns_gross is not None and not res.returns_gross.empty:
+            per_pair_gross[str(pid)] = res.returns_gross
         if not res.trades.empty:
             trades.append(res.trades)
 
-    ret = _weighted_book(per_pair, slot_weight=slot_weight)
+    ret = _weighted_book(per_pair, slot_weight=weight)
+    ret_gross = _weighted_book(per_pair_gross, slot_weight=weight).rename("ret_gross")
     return {
         "arm": "rotate",
         "returns": ret,
+        "returns_gross": ret_gross,
         "pair_returns": per_pair,
         "trades": pd.concat(trades, ignore_index=True) if trades else pd.DataFrame(),
         "metrics": metrics_from_returns(ret),
         "rebalance_log": log,
+        "n_entries": int(n_entries),
     }
+
+
+def schedule_top_k(schedule: pd.DataFrame, k: int) -> pd.DataFrame:
+    """Keep the ``k`` smallest p-values on each rebalance. A shorter book is unchanged."""
+    if schedule.empty:
+        return schedule.copy()
+    keys = [c for c in ("rebalance_date", "schedule", "lookback") if c in schedule.columns]
+    parts: list[pd.DataFrame] = []
+    for _, group in schedule.groupby(keys, sort=False):
+        parts.append(group.sort_values("pvalue", kind="mergesort").head(int(k)))
+    out = pd.concat(parts, ignore_index=True)
+    rank_keys = [c for c in ("rebalance_date", "schedule", "lookback") if c in out.columns]
+    out["rank"] = out.groupby(rank_keys, sort=False).cumcount() + 1
+    return out
+
+
+def schedule_half_life_band(
+    schedule: pd.DataFrame,
+    panel: pd.DataFrame,
+    *,
+    hl_min: float | None = None,
+    hl_max: float | None = None,
+) -> pd.DataFrame:
+    """Keep rows whose panel half-life on the rebalance date sits in ``[hl_min, hl_max]``.
+
+    The half-life is the panel value on the last session at or before ``rebalance_date``.
+    A missing or non-finite half-life is outside the band.
+    """
+    if schedule.empty or (hl_min is None and hl_max is None):
+        return schedule.copy()
+    hl = panel.loc[:, ["pair_id", "date", "half_life"]].copy()
+    hl["pair_id"] = hl["pair_id"].astype(str)
+    hl["date"] = pd.to_datetime(hl["date"])
+    hl = hl.dropna(subset=["date"]).sort_values(["pair_id", "date"])
+    kept: list[pd.DataFrame] = []
+    for pid, group in schedule.groupby(schedule["pair_id"].astype(str), sort=False):
+        series = hl.loc[hl["pair_id"] == str(pid), ["date", "half_life"]]
+        if series.empty:
+            continue
+        series = series.drop_duplicates("date", keep="last")
+        left = group.copy()
+        left["_asof"] = pd.to_datetime(left["rebalance_date"])
+        left = left.sort_values("_asof")
+        merged = pd.merge_asof(
+            left,
+            series,
+            left_on="_asof",
+            right_on="date",
+            direction="backward",
+        )
+        val = merged["half_life"]
+        ok = val.notna() & np.isfinite(val.to_numpy(dtype=float))
+        if hl_min is not None:
+            ok = ok & (val >= float(hl_min))
+        if hl_max is not None:
+            ok = ok & (val <= float(hl_max))
+        kept.append(merged.loc[ok].drop(columns=["_asof", "date", "half_life"], errors="ignore"))
+    if not kept:
+        return schedule.iloc[0:0].copy()
+    return pd.concat(kept, ignore_index=True)
 
 
 def book_composition(schedule: pd.DataFrame) -> pd.DataFrame:

@@ -16,6 +16,9 @@ EXIT_Z = 0.0
 USE_HEDGE_RATIO_SIZING = True
 BETA_COLUMN = "beta"
 PERIODS_PER_YEAR = 252.0
+# US regular session on Yahoo 1h: 09:30-16:00 ET is seven bars (the last is 30 minutes).
+BARS_PER_SESSION_1H = 7
+PERIODS_PER_YEAR_1H = PERIODS_PER_YEAR * BARS_PER_SESSION_1H
 
 _TRADE_COLS: tuple[str, ...] = (
     "pair_id",
@@ -103,7 +106,8 @@ def simulate_pair_baseline(
 
     for i in range(len(d) - 2):
         z_t = z[i]
-        beta_fill = beta[i + 1]
+        # Hedge is known at the decision close, not the fill bar (beta[i + 1] looks ahead).
+        beta_fill = beta[i]
         fill_date = pd.Timestamp(dates[i + 1])
 
         do_entry = pos == 0 and np.isfinite(z_t) and np.isfinite(beta_fill)

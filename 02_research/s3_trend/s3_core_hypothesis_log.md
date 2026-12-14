@@ -7,8 +7,10 @@ This file is the active ladder. Numbering has no gaps.
 `UNIVERSE_STAR` is frozen in H-001 from a research-IS TSMOM 12M bake-off of A vs B.
 Later notebooks read it and do not re-pick.
 
-Research IS ends **2016-12-31**. Sealed holdout is 2017–2019, once. PSR/DSR use
-the per-period Sharpe.
+**Calendar (amended):** research IS is 2007–01-01 through **`S3_RESEARCH_IS_END` (2019-12-31)**.
+Bars with `date > S3_RESEARCH_IS_END` are forward diagnostic only — not for STAR or kills.
+The ladder below was run and frozen on **2007–2016**; extended IS metrics live in desk notebooks
+and the Extended IS appendix. PSR/DSR use the per-period Sharpe.
 
 | ID | Was | Question | Status |
 |---|---|---|---|
@@ -80,11 +82,11 @@ Notebook: `H-009_overlay_polish.ipynb`.
 No-trade band and weak-signal flat, after the trunk is frozen.
 Notebook: `H-010_rebalance_bands.ipynb`.
 
-## Kill
+## Kill (superseded)
 
-Stop the ETF core if the sealed holdout net Sharpe is ≤ 0, or if correlation
-to SPY in down-markets is above 0.3. This later OOS kill is a post-freeze
-rule, not H-002.
+The former post-freeze rule (sealed holdout net Sharpe ≤ 0 or SPY-down corr > 0.3) is
+**retired** with the calendar amendment. Do not use forward diagnostic (2020+) for kills.
+H-002 STOP gate on the 12M probe still stands for the historical ladder.
 
 ## Run record: ETF_MULTI (B) only, research IS 2007-01-01 to 2016-12-31
 
@@ -111,6 +113,11 @@ Frozen stack, full-IS: net Sharpe 0.496, gross 0.724, max DD -14.0%, skew 0.05, 
 PSR 0.94, 2,391 entries, cost 239 bps/yr. Calendar-year behaviour is regime dependent (fold 1 0.83,
 fold 2 0.61, fold 3 0.23): treat the stack as a candidate for the sealed holdout, not as a validated
 result, because the H-001/H-002 existence gate failed on the 12M probe it is built from.
+
+## Extended IS appendix (desk, 2007–2019, `BOOK_VT_STAR=off`)
+
+After calendar amendment and `01_core_is_diagnosis.ipynb` refresh (frozen STAR, pair VT only):
+net Sharpe **0.581**, gross **0.795**, Sortino **0.815**, Calmar **0.368**, max DD **-6.7%**, **3270** return days, book_vt **False**. STAR keys unchanged.
 
 Engine fixes applied before this run (they change every number above):
 - `date_mask` no longer zeroes the signal warm-up inside each fold-val window (a 12M signal was flat for the

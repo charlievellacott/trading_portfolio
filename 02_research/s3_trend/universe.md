@@ -9,9 +9,12 @@ One research cut for every sleeve:
 
 | Window | Dates |
 |---|---|
-| Research IS | 2007-01-01 through **2016-12-31** (`RESEARCH_IS_END_S3`) |
-| Sealed holdout | 2017-01-01 through 2019-12-31 (open once) |
-| Previously seen regime | 2020-01-01 onward (diagnostic only, never a STAR decision) |
+| Research IS | 2007-01-01 through **2019-12-31** (`S3_RESEARCH_IS_END`) |
+| Forward diagnostic | **`date > S3_RESEARCH_IS_END`** (from 2020-01-01 on daily bars; desk reporting only, never a STAR decision) |
+
+Calendar amendment (2025): the former sealed holdout 2017–2019 was never used for ETF STAR
+decisions and is merged into research IS. STAR keys on the core ladder remain the historical
+2007–2016 run record unless a new sleeve version is opened deliberately.
 
 The joint start is 2007 because that is when the liquid ETF set and the G10
 book are both usable. Earlier single-ETF history is not the book.

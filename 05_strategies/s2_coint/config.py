@@ -8,10 +8,12 @@ from typing import Any
 
 VALID_HEDGE = frozenset({"ols", "kalman"})
 VALID_BAR = frozenset({"1d", "1h"})
-VALID_BREAK = frozenset({"off", "block_05_flat_10", "flat_05"})
+VALID_BREAK = frozenset({"off", "block_05", "block_05_flat_10", "flat_05"})
+VALID_ADF_CADENCE = frozenset({"daily", "weekly_last_session"})
+VALID_RULER = frozenset({"legacy", "frozen_ruler", "refit_ruler"})
 VALID_TREND = frozenset({"off", "adx_veto", "rsi_confirm", "both"})
 VALID_OVERLAP = frozenset({"allow", "never_allow"})
-VALID_SIZE = frozenset({"equal", "score", "score_conf"})
+VALID_SIZE = frozenset({"equal", "score", "score_conf", "budget", "equal_gross"})
 VALID_VOL = frozenset({"fixed_k", "kt", "s1_vt"})
 VALID_Z_WINDOW = frozenset({"fixed", "adaptive", "adaptive_alt"})
 VALID_ENTRY = frozenset(
@@ -43,6 +45,7 @@ class S2SimConfig:
     z_window: int = 60
     hl_window: int = 252
     adf_window: int = 252
+    adf_cadence: str = "daily"
     break_mode: str = "off"
     trend_mode: str = "off"
     hl_gate_min: float | None = None
@@ -66,6 +69,11 @@ class S2SimConfig:
     entry_mode: str = "trad_z"
     hmm_mr_threshold: float = 0.5
     cost_profile: str | None = None
+    ruler: str = "legacy"
+    z_stop: float | None = None
+    budget_z: float = 3.5
+    stop_budget: float = 0.005
+    gross_cap_mult: float = 2.0
 
     def atr_stop_enabled(self) -> bool:
         return self.atr_stop_mult is not None and float(self.atr_stop_mult) > 0.0
@@ -78,6 +86,10 @@ class S2SimConfig:
             raise ValueError(f"hedge must be in {sorted(VALID_HEDGE)}")
         if self.bar not in VALID_BAR:
             raise ValueError(f"bar must be in {sorted(VALID_BAR)} (no 4h for universe C)")
+        if self.adf_cadence not in VALID_ADF_CADENCE:
+            raise ValueError(
+                f"adf_cadence must be in {sorted(VALID_ADF_CADENCE)}"
+            )
         if self.break_mode not in VALID_BREAK:
             raise ValueError(f"break_mode must be in {sorted(VALID_BREAK)}")
         if self.trend_mode not in VALID_TREND:
@@ -96,6 +108,16 @@ class S2SimConfig:
             raise ValueError(f"z_window_mode must be in {sorted(VALID_Z_WINDOW)}")
         if self.entry_mode not in VALID_ENTRY:
             raise ValueError(f"entry_mode must be in {sorted(VALID_ENTRY)}")
+        if self.ruler not in VALID_RULER:
+            raise ValueError(f"ruler must be in {sorted(VALID_RULER)}")
+        if self.ruler == "legacy" and self.size_mode in {"budget", "equal_gross"}:
+            raise ValueError("budget and equal_gross sizing require a non-legacy ruler")
+        if self.z_stop is not None and float(self.z_stop) <= float(self.entry_z):
+            raise ValueError("z_stop must be above entry_z")
+        if float(self.stop_budget) <= 0.0:
+            raise ValueError("stop_budget must be > 0")
+        if float(self.gross_cap_mult) <= 0.0:
+            raise ValueError("gross_cap_mult must be > 0")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

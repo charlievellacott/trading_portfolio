@@ -18,13 +18,13 @@ from data.processing.s2_universe import (
     RESEARCH_IS_END_BY_UNIVERSE,
     SHELVED_UNIVERSES,
 )
+from strategies.s2_coint.baseline import BARS_PER_SESSION_1H
 from strategies.s2_coint.config import S2SimConfig
 from strategies.s2_coint.metrics import load_s1_period_returns
 
 _HERE = os.path.abspath(__file__)
 _PKG_DIR = os.path.dirname(_HERE)
 
-BARS_PER_SESSION_1H = 6
 DAY_OLS_WINDOW = 252
 DAY_Z_WINDOW = 60
 DAY_HL_WINDOW = 252
@@ -116,7 +116,7 @@ def _day_star(stack: dict, key: str, default: int) -> int:
 def half_life_to_sessions(hl, *, bar: str):
     """Convert OU half-life from bar units into sessions for 1D vs 1H compare.
 
-    1d: one bar is one session. 1h: divide by ``BARS_PER_SESSION_1H`` (6).
+    1d: one bar is one session. 1h: divide by ``BARS_PER_SESSION_1H`` (7).
     """
     if bar == "1h":
         scale = float(BARS_PER_SESSION_1H)
@@ -520,6 +520,16 @@ def config_from_stack(stack: dict, **overrides) -> S2SimConfig:
     bar = overrides.pop("bar", None) or stack.get("BAR_STAR") or "1d"
     hl_min, hl_max = _hl_gate(stack.get("HL_GATE_STAR"))
     atr_mult, hl_n = _legacy_exit_stars(stack)
+    ruler = str(overrides.pop("ruler", None) or stack.get("RULER_STAR") or "legacy")
+    exit_default = 0.5 if ruler != "legacy" else 0.0
+    z_stop_raw = stack.get("Z_STOP_STAR", None)
+    if ruler == "legacy" or z_stop_raw in (None, "off", "None", ""):
+        z_stop = None
+    else:
+        z_stop = float(z_stop_raw)
+    size_mode = str(stack.get("SIZE_STAR") or "equal")
+    if ruler == "legacy" and size_mode in {"budget", "equal_gross"}:
+        size_mode = "equal"
     lb = lookbacks_for_bar(
         str(bar),
         ols_days=_day_star(stack, "OLS_WINDOW_STAR", DAY_OLS_WINDOW),
@@ -530,11 +540,14 @@ def config_from_stack(stack: dict, **overrides) -> S2SimConfig:
         "hedge": stack.get("HEDGE_STAR") or "ols",
         "bar": bar,
         "entry_z": float(stack.get("ENTRY_Z_STAR") or 2.0),
-        "exit_z": float(stack.get("EXIT_Z_STAR") or 0.0),
+        "exit_z": float(
+            stack["EXIT_Z_STAR"] if stack.get("EXIT_Z_STAR") is not None else exit_default
+        ),
         "ols_window": lb["ols_window"],
         "z_window": lb["z_window"],
         "hl_window": lb["hl_window"],
         "adf_window": lb["adf_window"],
+        "adf_cadence": stack.get("ADF_CADENCE_STAR") or "daily",
         "sigma_window": lb["sigma_window"],
         "break_mode": stack.get("BREAK_STAR") or "off",
         "trend_mode": stack.get("TREND_STAR") or "off",
@@ -549,7 +562,12 @@ def config_from_stack(stack: dict, **overrides) -> S2SimConfig:
             else -0.10
         ),
         "corr_k": _corr_k(stack.get("CORR_GATE_STAR")),
-        "size_mode": stack.get("SIZE_STAR") or "equal",
+        "size_mode": size_mode,
+        "ruler": ruler,
+        "z_stop": z_stop,
+        "budget_z": float(stack.get("BUDGET_Z_STAR") or 3.5),
+        "stop_budget": float(stack.get("STOP_BUDGET_STAR") or 0.005),
+        "gross_cap_mult": float(stack.get("GROSS_CAP_MULT_STAR") or 2.0),
         "vol_mode": stack.get("VOL_STAR") or "fixed_k",
         "z_window_mode": stack.get("Z_WINDOW_MODE_STAR") or "fixed",
         "entry_mode": stack.get("ENTRY_STAR") or "trad_z",

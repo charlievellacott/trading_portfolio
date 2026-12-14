@@ -7,6 +7,8 @@ from dataclasses import dataclass
 import numpy as np
 import pandas as pd
 
+from strategies.s2_coint.baseline import BARS_PER_SESSION_1H
+
 
 @dataclass(frozen=True)
 class S2WalkForwardFold:
@@ -78,7 +80,7 @@ def make_s2_folds(
 
 
 def embargo_bars_for_config(*, bar: str) -> int:
-    """5 trading days on 1D; one calendar week of 1H bars (≈5 sessions × 6 hours)."""
+    """5 trading days on 1D; the same 5 sessions of 1H bars."""
     if bar == "1h":
-        return 5 * 6
+        return 5 * BARS_PER_SESSION_1H
     return 5

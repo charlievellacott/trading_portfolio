@@ -38,16 +38,33 @@ def book_returns_to_calendar(
     return out
 
 
+def sortino_from_returns(
+    ret: pd.Series,
+    *,
+    periods_per_year: float = PERIODS_PER_YEAR,
+) -> float:
+    """Annualized mean over downside deviation (negative returns only)."""
+    r = pd.to_numeric(ret, errors="coerce").dropna().astype(float)
+    if r.empty:
+        return float("nan")
+    downside = r.loc[r < 0.0]
+    if downside.empty or float(downside.std(ddof=1)) <= 0:
+        return float("nan")
+    return float(np.sqrt(periods_per_year) * r.mean() / downside.std(ddof=1))
+
+
 def metrics_from_returns(
     ret: pd.Series,
     *,
     periods_per_year: float = PERIODS_PER_YEAR,
 ) -> dict:
-    """Ann. Sharpe, max drawdown, and observation count. Empty → NaNs."""
+    """Ann. Sharpe, Sortino, max drawdown, Calmar, and observation count. Empty → NaNs."""
     if ret.empty:
         return {
             "ann_sharpe": float("nan"),
+            "sortino": float("nan"),
             "max_drawdown": float("nan"),
+            "calmar": float("nan"),
             "n_days": 0,
         }
     mu = float(ret.mean())
@@ -55,10 +72,22 @@ def metrics_from_returns(
     sharpe = float(np.sqrt(periods_per_year) * mu / sd) if sd > 0 else float("nan")
     equity = (1.0 + ret).cumprod()
     mdd = float((equity / equity.cummax() - 1.0).min())
+    n = int(ret.shape[0])
+    years = n / float(periods_per_year) if periods_per_year > 0 else float("nan")
+    if years and years > 0 and np.isfinite(years):
+        cagr = float(equity.iloc[-1] ** (1.0 / years) - 1.0)
+    else:
+        cagr = float("nan")
+    if np.isfinite(mdd) and abs(mdd) > 1e-12 and np.isfinite(cagr):
+        calmar = float(cagr / abs(mdd))
+    else:
+        calmar = float("nan")
     return {
         "ann_sharpe": sharpe,
+        "sortino": sortino_from_returns(ret, periods_per_year=periods_per_year),
         "max_drawdown": mdd,
-        "n_days": int(ret.shape[0]),
+        "calmar": calmar,
+        "n_days": n,
     }
 
 

@@ -10,6 +10,7 @@ from typing import Any
 import sys
 
 import matplotlib.pyplot as plt
+import numpy as np
 import matplotlib.ticker as mticker
 import pandas as pd
 
@@ -86,6 +87,72 @@ def as_return_series(data: Any, *, from_equity: bool = False) -> pd.Series:
 def equity_to_returns(equity: pd.Series) -> pd.Series:
     """Convert an equity curve to period returns."""
     return as_return_series(equity, from_equity=True)
+
+
+def log_returns(returns: pd.Series) -> pd.Series:
+    """Period log returns ``log(1 + r)``.
+
+    Non-finite returns are treated as 0. A ruinous ``r <= -1`` is floored just
+    above -1 so the log stays finite.
+    """
+    if returns is None or len(returns) == 0:
+        return pd.Series(dtype=float, name="log_return")
+    r = pd.to_numeric(returns, errors="coerce").fillna(0.0).astype(float)
+    r.index = pd.to_datetime(r.index)
+    r = r.sort_index()
+    if r.empty:
+        return pd.Series(dtype=float, name="log_return")
+    out = np.log1p(r.clip(lower=-1.0 + 1e-12))
+    out.name = "log_return"
+    return out
+
+
+def cumulative_log_returns(returns: pd.Series) -> pd.Series:
+    """Running sum of period log returns (log of an equity curve started at 1)."""
+    out = log_returns(returns).cumsum()
+    out.name = "cum_log_return"
+    return out
+
+
+def plot_log_returns(
+    net: pd.Series,
+    gross: pd.Series | None = None,
+    *,
+    title: str = "Log returns",
+    is_end: pd.Timestamp | str | None = None,
+):
+    """Cumulative log equity (net, and gross when given) plus period log-return bars."""
+    fig, axes = plt.subplots(
+        2,
+        1,
+        figsize=(10, 5.2),
+        sharex=True,
+        gridspec_kw={"height_ratios": [2, 1]},
+    )
+    cn = cumulative_log_returns(net)
+    if gross is not None:
+        cg = cumulative_log_returns(gross)
+        if not cg.empty:
+            axes[0].plot(cg.index, cg.values, color=_REFERENCE_LINE_COLOR, lw=1.4, label="gross")
+    if not cn.empty:
+        axes[0].plot(cn.index, cn.values, color=_RATIO_COLOR, lw=1.8, label="net")
+    axes[0].axhline(0.0, color=_ZERO_LINE_COLOR, lw=0.6)
+    axes[0].set_ylabel("Cum. log return")
+    axes[0].set_title(title, fontsize=11, fontweight="semibold", loc="left", pad=10)
+    if axes[0].get_legend_handles_labels()[0]:
+        axes[0].legend(frameon=False)
+    lr = log_returns(net)
+    if not lr.empty:
+        axes[1].vlines(lr.index, 0.0, lr.values, color=_RATIO_COLOR, lw=0.6)
+    axes[1].axhline(0.0, color=_ZERO_LINE_COLOR, lw=0.6)
+    axes[1].set_ylabel("Log return (net)")
+    if is_end is not None:
+        for ax in axes:
+            ax.axvline(pd.Timestamp(is_end), color="#333333", ls="--", lw=1.0, zorder=5)
+    for ax in axes:
+        _style_axis(ax, ylabel=ax.get_ylabel())
+    fig.tight_layout()
+    return fig
 
 
 def apply_go_live_start(series: pd.Series, go_live: Any) -> pd.Series:

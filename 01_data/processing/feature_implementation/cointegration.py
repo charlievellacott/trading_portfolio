@@ -204,6 +204,114 @@ test_cointegration.__test__ = False
 # ---------------------------------------------------------------------------
 
 
+def ou_equilibrium(resid: np.ndarray) -> tuple[float, float, float, float, float]:
+    """AR(1) equilibrium of one residual window.
+
+    Returns ``(mu, phi, sigma_eq, half_life, z_last)``.
+    ``sigma_eq = std(ε) / sqrt(1 − φ²)``, ``z_last = (s_T − μ) / sigma_eq``.
+    NaNs when φ is outside ``(0, 1)`` or the window is too short to be mean-reverting.
+    """
+    nan = (float("nan"), float("nan"), float("nan"), float("nan"), float("nan"))
+    r = np.asarray(resid, dtype=float)
+    r = r[np.isfinite(r)]
+    if len(r) < 8:
+        return nan
+    lag = r[:-1]
+    nxt = r[1:]
+    design = np.column_stack([np.ones(len(lag)), lag])
+    try:
+        coef, _, rank, _ = np.linalg.lstsq(design, nxt, rcond=None)
+    except np.linalg.LinAlgError:
+        return nan
+    if rank < 2:
+        return nan
+    c = float(coef[0])
+    phi = float(coef[1])
+    if (not np.isfinite(phi)) or phi <= 0.0 or phi >= 1.0 - 1e-12:
+        return nan
+    mu = c / (1.0 - phi)
+    eps = nxt - (c + phi * lag)
+    sig_eps = float(np.std(eps, ddof=1)) if len(eps) > 1 else float("nan")
+    denom = float(np.sqrt(max(0.0, 1.0 - phi * phi)))
+    if (not np.isfinite(sig_eps)) or sig_eps <= 0.0 or denom <= 0.0:
+        return nan
+    sigma_eq = sig_eps / denom
+    hl = float(np.log(2.0) / -np.log(phi))
+    if (not np.isfinite(hl)) or hl <= 0.0 or (not np.isfinite(mu)) or sigma_eq <= 0.0:
+        return nan
+    z_last = (float(r[-1]) - mu) / sigma_eq
+    return mu, phi, sigma_eq, hl, z_last
+
+
+def rolling_ou_level(
+    y_price: pd.Series,
+    x_price: pd.Series,
+    *,
+    window: int = 63,
+) -> pd.DataFrame:
+    """One OLS window on log prices, then OU on that window's residuals.
+
+    At each t the fit uses only ``[t − window + 1, t]``. Columns:
+    ``alpha``, ``beta``, ``spread`` (last residual), ``z``, ``ou_mu``,
+    ``ou_sigma``, ``half_life``. ``z = (spread − μ) / σ_eq``.
+    """
+    if window < 8:
+        raise ValueError(f"window must be >= 8, got {window!r}")
+    if len(y_price) != len(x_price):
+        raise ValueError("y and x must have the same length")
+    if not y_price.index.equals(x_price.index):
+        raise ValueError("y and x must share an identical index")
+
+    y = to_log_price(y_price).to_numpy(dtype=float)
+    x = to_log_price(x_price).to_numpy(dtype=float)
+    n = len(y)
+    alpha = np.full(n, np.nan)
+    beta = np.full(n, np.nan)
+    spread = np.full(n, np.nan)
+    z = np.full(n, np.nan)
+    mu = np.full(n, np.nan)
+    sigma = np.full(n, np.nan)
+    hl = np.full(n, np.nan)
+
+    for i in range(window - 1, n):
+        y_w = y[i - window + 1 : i + 1]
+        x_w = x[i - window + 1 : i + 1]
+        valid = np.isfinite(y_w) & np.isfinite(x_w)
+        if int(valid.sum()) < window:
+            continue
+        y_v = y_w[valid]
+        x_v = x_w[valid]
+        x_demean = x_v - x_v.mean()
+        ss_xx = float(np.sum(x_demean ** 2))
+        if ss_xx == 0.0:
+            continue
+        y_demean = y_v - y_v.mean()
+        b = float(np.sum(x_demean * y_demean) / ss_xx)
+        a = float(y_v.mean() - b * x_v.mean())
+        resid = y_v - a - b * x_v
+        mu_i, _phi, sig_i, hl_i, z_i = ou_equilibrium(resid)
+        alpha[i] = a
+        beta[i] = b
+        spread[i] = float(resid[-1])
+        mu[i] = mu_i
+        sigma[i] = sig_i
+        hl[i] = hl_i
+        z[i] = z_i
+
+    return pd.DataFrame(
+        {
+            "alpha": alpha,
+            "beta": beta,
+            "spread": spread,
+            "z": z,
+            "ou_mu": mu,
+            "ou_sigma": sigma,
+            "half_life": hl,
+        },
+        index=y_price.index,
+    )
+
+
 def rolling_hedge(y: pd.Series, x: pd.Series, *, window: int = 252) -> pd.DataFrame:
     """Rolling OLS hedge; spread ``s_t = y_t - alpha_t - beta_t * x_t`` (window ends at t inclusive)."""
     if window < 1:
@@ -384,20 +492,60 @@ def rolling_ou_half_life(spread: pd.Series, *, window: int = 252) -> pd.Series:
 # ---------------------------------------------------------------------------
 
 
+VALID_ADF_CADENCE = frozenset({"daily", "weekly_last_session"})
+
+
+def _last_session_indices_by_iso_week(index: pd.DatetimeIndex) -> np.ndarray:
+    """Row positions of the last mutual session in each ISO week (pair calendar)."""
+    if len(index) == 0:
+        return np.array([], dtype=int)
+    iso = index.isocalendar()
+    years = np.asarray(iso.year, dtype=np.int64)
+    weeks = np.asarray(iso.week, dtype=np.int64)
+    keys = years * 100 + weeks
+    # Last index of each consecutive key run (index may have gaps; ISO week still groups).
+    change = np.empty(len(keys), dtype=bool)
+    change[0] = True
+    change[1:] = keys[1:] != keys[:-1]
+    starts = np.flatnonzero(change)
+    ends = np.empty_like(starts)
+    ends[:-1] = starts[1:] - 1
+    ends[-1] = len(keys) - 1
+    return ends
+
+
 def rolling_adf_pvalue(
     spread: pd.Series,
     *,
     window: int = 252,
     regression: str = "c",
     autolag: str = "aic",
+    adf_cadence: str = "daily",
 ) -> pd.Series:
-    """Rolling ADF p-value of the spread (lower ⇒ more evidence of stationarity)."""
+    """Rolling ADF p-value of the spread (lower ⇒ more evidence of stationarity).
+
+    ``adf_cadence='daily'`` evaluates ADF at every bar (after warm-up).
+    ``adf_cadence='weekly_last_session'`` evaluates only on the last available
+    session of each ISO week in ``spread.index``, then causally forward-fills
+    that p-value until the next ADF date (no peeking).
+    """
     if window < 1:
         raise ValueError(f"window must be >= 1, got {window!r}")
+    if adf_cadence not in VALID_ADF_CADENCE:
+        raise ValueError(
+            f"adf_cadence must be in {sorted(VALID_ADF_CADENCE)}, got {adf_cadence!r}"
+        )
     s = spread.astype(float).to_numpy()
     n = len(s)
     out = np.full(n, np.nan)
-    for i in range(window - 1, n):
+    if adf_cadence == "daily":
+        eval_idx = range(window - 1, n)
+    else:
+        idx = pd.DatetimeIndex(pd.to_datetime(spread.index))
+        week_ends = _last_session_indices_by_iso_week(idx)
+        eval_idx = (i for i in week_ends if i >= window - 1)
+
+    for i in eval_idx:
         w = s[i - window + 1 : i + 1]
         finite = w[np.isfinite(w)]
         if len(finite) < window:
@@ -406,7 +554,11 @@ def rolling_adf_pvalue(
             out[i] = float(adfuller(finite, regression=regression, autolag=autolag)[1])
         except (ValueError, np.linalg.LinAlgError):
             continue
-    return pd.Series(out, index=spread.index, dtype=float)
+
+    series = pd.Series(out, index=spread.index, dtype=float)
+    if adf_cadence == "weekly_last_session":
+        series = series.ffill()
+    return series
 
 
 def residual_variance_ratio(

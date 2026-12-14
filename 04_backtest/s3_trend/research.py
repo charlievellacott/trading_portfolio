@@ -14,7 +14,7 @@ from backtest.star_stack_io import (
     require_star,
     vt_target_ann_vol_from_stack,
 )
-from data.processing.s3_price_panel import RESEARCH_IS_END_S3, core_universe
+from data.processing.s3_price_panel import S3_RESEARCH_IS_END, core_universe
 from strategies.s3_trend.config import S3SimConfig
 from strategies.s3_trend.costs import ETF_COST_PROFILE, cost_profile_for_universe
 
@@ -124,9 +124,12 @@ def require_stars(stack: dict, keys: Sequence[str]) -> None:
 def split_is_oos(
     panel: pd.DataFrame,
     *,
-    is_end: pd.Timestamp | str = RESEARCH_IS_END_S3,
+    is_end: pd.Timestamp | str = S3_RESEARCH_IS_END,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Split on calendar day: bars on ``is_end`` stay in IS (incl. intraday)."""
+    """Split research IS vs forward diagnostic: ``date <= is_end`` vs ``date > is_end``.
+
+    The diagnostic half is for desk reporting only — not STAR or hypothesis kills.
+    """
     d = pd.to_datetime(panel["date"]).dt.normalize()
     end = pd.Timestamp(is_end).normalize()
     return panel.loc[d <= end].copy(), panel.loc[d > end].copy()

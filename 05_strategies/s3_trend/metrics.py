@@ -10,6 +10,24 @@ import pandas as pd
 from data.repo_paths import repo_root
 
 PERIODS_PER_YEAR = 252.0
+# FX trades about 24 hours on weekdays: a 17:00 New York trading day holds 24 hourly bars.
+BARS_PER_DAY_1H_FX = 24
+PERIODS_PER_YEAR_1H = PERIODS_PER_YEAR * BARS_PER_DAY_1H_FX
+
+
+def sortino_from_returns(
+    ret: pd.Series,
+    *,
+    periods_per_year: float = PERIODS_PER_YEAR,
+) -> float:
+    """Annualized mean over downside deviation (negative returns only)."""
+    r = pd.to_numeric(ret, errors="coerce").dropna().astype(float)
+    if r.empty:
+        return float("nan")
+    downside = r.loc[r < 0.0]
+    if downside.empty or float(downside.std(ddof=1)) <= 0:
+        return float("nan")
+    return float(np.sqrt(periods_per_year) * r.mean() / downside.std(ddof=1))
 
 
 def _default_s1_paths() -> list[str]:
@@ -35,10 +53,11 @@ def metrics_from_returns(
     *,
     periods_per_year: float = PERIODS_PER_YEAR,
 ) -> dict:
-    """Ann. Sharpe, max drawdown, Calmar (CAGR/|MDD|), and observation count."""
+    """Ann. Sharpe, Sortino, max drawdown, Calmar (CAGR/|MDD|), and observation count."""
     if ret is None or ret.empty:
         return {
             "ann_sharpe": float("nan"),
+            "sortino": float("nan"),
             "max_drawdown": float("nan"),
             "calmar": float("nan"),
             "n_days": 0,
@@ -47,6 +66,7 @@ def metrics_from_returns(
     if r.empty:
         return {
             "ann_sharpe": float("nan"),
+            "sortino": float("nan"),
             "max_drawdown": float("nan"),
             "calmar": float("nan"),
             "n_days": 0,
@@ -68,6 +88,7 @@ def metrics_from_returns(
         calmar = float("nan")
     return {
         "ann_sharpe": sharpe,
+        "sortino": sortino_from_returns(r, periods_per_year=periods_per_year),
         "max_drawdown": mdd,
         "calmar": calmar,
         "n_days": n,

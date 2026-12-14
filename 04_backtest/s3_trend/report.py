@@ -34,6 +34,7 @@ __all__ = [
 _METRIC_KEYS = (
     "ann_sharpe",
     "ann_sharpe_gross",
+    "sortino",
     "max_drawdown",
     "calmar",
     "corr_to_s1",
@@ -156,6 +157,8 @@ def full_is_metrics(
         row = _row_from_result(name, res)
         # Full-IS display aliases kept beside raw keys for notebook tables.
         row["full_is_sharpe"] = row["ann_sharpe"]
+        row["full_is_sortino"] = row.get("sortino", float("nan"))
+        row["full_is_calmar"] = row.get("calmar", float("nan"))
         row["full_is_ann_sharpe_gross"] = row["ann_sharpe_gross"]
         row["full_is_max_drawdown"] = row["max_drawdown"]
         row["full_is_corr_to_s1"] = row["corr_to_s1"]
@@ -178,6 +181,7 @@ def arm_selection_table(
             "max_drawdown",
             "corr_to_s1",
             "corr_to_s2",
+            "sortino",
             "calmar",
             "median_psr",
             "median_dsr_local",
@@ -195,8 +199,10 @@ def arm_selection_table(
     }
     if "corr_to_s2" in fold_df.columns:
         agg_spec["corr_to_s2"] = ("corr_to_s2", "median")
+    if "sortino" in fold_df.columns:
+        agg_spec["median_val_sortino"] = ("sortino", "median")
     if "calmar" in fold_df.columns:
-        agg_spec["calmar"] = ("calmar", "median")
+        agg_spec["median_val_calmar"] = ("calmar", "median")
     if "psr" in fold_df.columns:
         agg_spec["median_psr"] = ("psr", "median")
         agg_spec["median_dsr_local"] = ("dsr_local", "median")
@@ -210,6 +216,8 @@ def arm_selection_table(
         )
         merge_cols.append(sharpe_col)
         for c in (
+            "sortino",
+            "calmar",
             "ann_sharpe_gross",
             "full_is_ann_sharpe_gross",
             "full_is_psr",
@@ -239,6 +247,10 @@ def arm_selection_table(
     ]
     for c in (
         "corr_to_s2",
+        "median_val_sortino",
+        "full_is_sortino",
+        "median_val_calmar",
+        "full_is_calmar",
         "calmar",
         "median_psr",
         "median_dsr_local",

@@ -23,7 +23,9 @@ from models.s1_equities.training_common import (
 )
 from performance.metrics import (
     calmar_ratio,
+    equity_to_returns,
     max_drawdown,
+    plot_log_returns,
     rolling_sharpe_ratio,
     sharpe_ratio,
     sortino_ratio,
@@ -921,6 +923,20 @@ def write_tearsheet_pdf(
         fig = plot_equity_overlay(
             {"net": result.equity, "gross": result.equity_gross},
             title=f"{title} — equity",
+            is_end=is_end,
+        )
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        def _equity_returns(equity: pd.Series) -> pd.Series:
+            if equity is None or len(equity) < 2:
+                return pd.Series(dtype=float)
+            return equity_to_returns(equity)
+
+        fig = plot_log_returns(
+            _equity_returns(result.equity),
+            _equity_returns(result.equity_gross),
+            title=f"{title} — log returns",
             is_end=is_end,
         )
         pdf.savefig(fig)

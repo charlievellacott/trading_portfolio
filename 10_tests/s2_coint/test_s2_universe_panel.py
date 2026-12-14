@@ -192,6 +192,81 @@ def test_build_pair_panel_hedge_uses_closes_only():
     assert not np.allclose(panel["open_y"].to_numpy(), panel["close_y"].to_numpy())
 
 
+def test_build_pair_panel_parallel_matches_serial_with_checkpoints(tmp_path):
+    y1, x1 = _make_coint_pair(n=280, seed=21)
+    y2, x2 = _make_coint_pair(n=280, seed=22)
+    y3, x3 = _make_coint_pair(n=280, seed=23)
+    ohlc = {
+        "A": _ohlc_from_close(y1),
+        "B": _ohlc_from_close(x1),
+        "C": _ohlc_from_close(y2),
+        "D": _ohlc_from_close(x2),
+        "E": _ohlc_from_close(y3),
+        "F": _ohlc_from_close(x3),
+    }
+    pairs = [("A", "B"), ("C", "D"), ("E", "F")]
+    kw = dict(
+        ols_window=40,
+        z_window=20,
+        hl_window=60,
+        include_adf_pvalue=True,
+        adf_window=80,
+        adf_cadence="weekly_last_session",
+    )
+    serial_dir = os.path.join(str(tmp_path), "serial")
+    parallel_dir = os.path.join(str(tmp_path), "parallel")
+    serial = build_pair_panel(
+        ohlc, pairs, n_jobs=1, checkpoint_dir=serial_dir, **kw
+    )
+    parallel = build_pair_panel(
+        ohlc, pairs, n_jobs=2, checkpoint_dir=parallel_dir, **kw
+    )
+    pd.testing.assert_frame_equal(serial, parallel)
+
+
+def test_build_pair_panel_checkpoint_resume_skips_existing(tmp_path, monkeypatch):
+    y, x = _make_coint_pair(n=260, seed=31)
+    y2, x2 = _make_coint_pair(n=260, seed=32)
+    ohlc = {
+        "A": _ohlc_from_close(y),
+        "B": _ohlc_from_close(x),
+        "C": _ohlc_from_close(y2),
+        "D": _ohlc_from_close(x2),
+    }
+    pairs = [("A", "B"), ("C", "D")]
+    ck = os.path.join(str(tmp_path), "shards")
+    kw = dict(
+        ols_window=40,
+        z_window=20,
+        hl_window=60,
+        include_adf_pvalue=True,
+        adf_window=80,
+        adf_cadence="weekly_last_session",
+        checkpoint_dir=ck,
+        n_jobs=1,
+    )
+    first = build_pair_panel(ohlc, pairs, **kw)
+    shard_ab = os.path.join(ck, "A__B.parquet")
+    shard_cd = os.path.join(ck, "C__D.parquet")
+    assert os.path.exists(shard_ab) and os.path.exists(shard_cd)
+    mtime_ab = os.path.getmtime(shard_ab)
+
+    calls: list[tuple[str, str]] = []
+    import data.processing.s2_coint_store as store
+
+    real = store._build_one_pair_frame
+
+    def spy(ohlc_by_ticker, ticker_y, ticker_x, **kwargs):
+        calls.append((ticker_y, ticker_x))
+        return real(ohlc_by_ticker, ticker_y, ticker_x, **kwargs)
+
+    monkeypatch.setattr(store, "_build_one_pair_frame", spy)
+    second = build_pair_panel(ohlc, pairs, **kw)
+    assert calls == []
+    assert os.path.getmtime(shard_ab) == mtime_ab
+    pd.testing.assert_frame_equal(first, second)
+
+
 def test_screen_pair_cointegration_is_end_and_pair_id():
     y, x = _make_coint_pair(n=400, seed=11)
     prices = {"AAA": y, "BBB": x}

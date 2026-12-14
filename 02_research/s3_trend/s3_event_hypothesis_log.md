@@ -8,11 +8,14 @@ Deferred relative to the **core** sleeve. Do not run E-* STAR decisions until th
 
 ## Validation protocol
 
-Same institutional hybrid as core / S2: purged expanding walk-forward on **research IS** → fold-val arms → discretionary STAR → full-IS → **one** sealed OOS. Separate **variant ledger** for the event sleeve.
+Same institutional hybrid as core / S2: purged expanding walk-forward on **research IS**
+(`date <= S3_RESEARCH_IS_END`, 2019-12-31) → fold-val arms → **handwritten** STAR → full-IS.
+Forward window `date > S3_RESEARCH_IS_END` is **diagnostic only** (see `04_event_oos_tearsheet.ipynb`).
+Separate **variant ledger** for the event sleeve.
 
 **Inference (secondary):** `psr` = P(true SR > 0); `dsr_local`; `dsr_stack`.
 
-**Primary metrics:** net Sharpe, max DD, corr to S1, corr to S2 (and corr to **frozen core** book when comparing overlays).
+**Arm table metrics:** net Sharpe, Sortino, Calmar, max DD, corr to S1 / S2 (and corr to **frozen core** when comparing overlays). No auto STAR from one column.
 
 **Notebooks:** `02_research/s3_trend/notebooks/event_sleeve/`.
 

@@ -95,3 +95,25 @@ def test_variant_ledger_seeded():
     assert ledger["cumulative_arms"] == 55
     assert cumulative_trials_before("H-009") == 29
     assert n_trials_stack("H-009", {"allow": 1, "never_allow": 2}) == 31
+
+
+def test_inference_trial_counts_follow_ledger_path(tmp_path):
+    import json
+
+    from backtest.s2_coint.report import _inference_trial_counts
+    from strategies.s2_coint.config import S2SimConfig
+
+    def write(name: str, n_arms: int) -> str:
+        path = tmp_path / name
+        payload = {
+            "entries": [{"hyp_id": "H-001", "arms": [f"a{i}" for i in range(n_arms)], "n_arms": n_arms}],
+            "cumulative_arms": n_arms,
+        }
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return str(path)
+
+    configs = {"x": S2SimConfig(), "y": S2SimConfig()}
+    _, n_small = _inference_trial_counts("H-002", configs, ledger_path=write("small.json", 2))
+    _, n_large = _inference_trial_counts("H-002", configs, ledger_path=write("large.json", 9))
+    assert n_small == 4
+    assert n_large == 11

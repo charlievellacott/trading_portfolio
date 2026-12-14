@@ -20,10 +20,9 @@ from data.repo_paths import repo_root
 logger = logging.getLogger(__name__)
 
 # One cut for FX core, ETF core, and the event sleeve.
-# IS 2007-01-01 .. 2016-12-31; sealed holdout 2017-01-01 .. 2019-12-31.
-# 2020+ is a previously seen macro regime, not a decision sample.
-RESEARCH_IS_END_S3 = pd.Timestamp("2016-12-31")
-S3_HOLDOUT_END = pd.Timestamp("2019-12-31")
+# Research IS: 2007-01-01 through S3_RESEARCH_IS_END (2019-12-31).
+# Bars with date > S3_RESEARCH_IS_END are forward diagnostic only (not STAR).
+S3_RESEARCH_IS_END = pd.Timestamp("2019-12-31")
 
 # Core universe B. FX legs stay on OANDA only if financing is measured small;
 # UUP is the liquid USD ETF stand-in inside this book.

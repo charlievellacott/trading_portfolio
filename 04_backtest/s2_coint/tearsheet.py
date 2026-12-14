@@ -15,7 +15,7 @@ from backtest.s2_coint.diagnosis import (
 )
 from data.ingestion.equity_fetcher import fetch_ohlcv
 from data.processing.feature_implementation.cointegration import COINT_PVALUE
-from performance.metrics import calmar_ratio, sortino_ratio
+from performance.metrics import calmar_ratio, plot_log_returns, sortino_ratio
 from strategies.s2_coint.baseline import PERIODS_PER_YEAR
 from strategies.s2_coint.metrics import (
     compound_to_s1_weeks,
@@ -1415,6 +1415,10 @@ def write_star_tearsheet_pdf(
             axes[1].plot(dd.index, dd.values, color=_RED, lw=1.0)
         _style_pdf_ax(axes[1], "OOS drawdown (net)")
         fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = plot_log_returns(oos_net, oos_gross, title="OOS log returns (net vs gross)")
         pdf.savefig(fig)
         plt.close(fig)
 

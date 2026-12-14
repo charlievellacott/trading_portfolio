@@ -12,6 +12,7 @@ import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
 
 from data.ingestion.equity_fetcher import fetch_ohlcv
+from performance.metrics import plot_log_returns
 from strategies.s3_trend.config import S3SimConfig
 from strategies.s3_trend.engine import PERIODS_PER_YEAR, BookSimResult
 from strategies.s3_trend.metrics import (
@@ -112,13 +113,9 @@ def beta_corr_to_benchmark(
 
 
 def _sortino(returns: pd.Series, *, periods_per_year: float = PERIODS_PER_YEAR) -> float:
-    r = pd.to_numeric(returns, errors="coerce").dropna().astype(float)
-    if r.empty:
-        return float("nan")
-    downside = r.loc[r < 0.0]
-    if downside.empty or float(downside.std(ddof=1)) <= 0:
-        return float("nan")
-    return float(np.sqrt(periods_per_year) * r.mean() / downside.std(ddof=1))
+    from strategies.s3_trend.metrics import sortino_from_returns
+
+    return sortino_from_returns(returns, periods_per_year=periods_per_year)
 
 
 def oos_headline_metrics(
@@ -1005,6 +1002,11 @@ def write_tearsheet_pdf(
             pdf.savefig(fig)
             plt.close(fig)
 
+            gross = getattr(result, "returns_gross", None)
+            fig = plot_log_returns(returns, gross, title=f"{title} — log returns")
+            pdf.savefig(fig)
+            plt.close(fig)
+
             fig, ax = plt.subplots(figsize=(8, 4))
             ax.axis("off")
             keys = [
@@ -1162,6 +1164,10 @@ def write_core_star_tearsheet_pdf(
             axes[1].plot(dd.index, dd.values, color=_RED, lw=1.0)
         _style_pdf_ax(axes[1], "OOS drawdown (net)")
         fig.tight_layout()
+        pdf.savefig(fig)
+        plt.close(fig)
+
+        fig = plot_log_returns(oos_net, oos_gross, title="OOS log returns (net vs gross)")
         pdf.savefig(fig)
         plt.close(fig)
 

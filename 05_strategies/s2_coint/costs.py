@@ -67,6 +67,17 @@ COSTS: dict[str, dict] = {
         "third_party_fee_bps": 0.1,
         "slippage_bps_per_leg": 3.2,
     },
+    # v2 stress only. Same execution cost as US_ALPACA plus 100 bp/year on the short leg.
+    "US_ALPACA_BORROW_STRESS": {
+        "model": "percent_commission_plus_min_plus_slippage",
+        "commission_bps": 0.0,
+        "commission_min_local": 0.0,
+        "commission_ccy": "USD",
+        "third_party_fee_bps": 0.1,
+        "slippage_bps_per_leg": 3.2,
+        "borrow_bps_annual": 100.0,
+        "trading_days_per_year": 252.0,
+    },
     # Universe D realistic: tiered slippage on alt share classes + daily borrow on shorts.
     "US_ALPACA_D_REALISTIC": {
         "model": "percent_commission_plus_min_plus_slippage",

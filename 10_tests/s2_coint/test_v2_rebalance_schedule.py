@@ -12,7 +12,7 @@ from backtest.s2_coint.rotation import (
 )
 
 
-def _hourly_index(n_sessions: int, bars_per_session: int = 6) -> pd.DatetimeIndex:
+def _hourly_index(n_sessions: int, bars_per_session: int = 7) -> pd.DatetimeIndex:
     days = pd.bdate_range("2025-01-02", periods=n_sessions)
     stamps = [
         d + pd.Timedelta(hours=14, minutes=30) + pd.Timedelta(hours=h)
@@ -36,7 +36,7 @@ def _coint_closes(idx: pd.DatetimeIndex, seed: int = 0) -> dict[str, pd.Series]:
 
 
 def test_hourly_schedule_schema_effective_next_bar_and_full_window():
-    bps = 6
+    bps = 7
     idx = _hourly_index(140, bps)
     closes = _coint_closes(idx)
     rebals = quarter_end_rebalance_dates(idx)
@@ -68,7 +68,7 @@ def test_hourly_schedule_schema_effective_next_bar_and_full_window():
 
 
 def test_rebalance_without_later_bar_is_dropped_and_empty_keeps_schema():
-    idx = _hourly_index(80, 6)
+    idx = _hourly_index(80, 7)
     closes = _coint_closes(idx, seed=1)
     reb = build_v2_rebalance_schedule(
         closes,
@@ -78,9 +78,9 @@ def test_rebalance_without_later_bar_is_dropped_and_empty_keeps_schema():
         [252],
         pool="sector",
         fdr="bh_fdr",
-        ols_window=252 * 6,
-        bars_per_session=6,
-        min_is_bars=252 * 6,
+        ols_window=252 * 7,
+        bars_per_session=7,
+        min_is_bars=252 * 7,
     )
     assert reb.empty
     assert tuple(reb.columns) == V2_REBALANCE_COLS

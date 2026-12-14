@@ -1,5 +1,22 @@
 # S2 cointegration — algorithm notes
 
+## v2 research book (current)
+
+v2 is not the v1 paper recipe. Paper stays on the v1 star stack (Universe E, 1-day, frozen REIT pairs, Kalman, exit at 0).
+
+v2, before any hypothesis freeze cell runs:
+
+- Point-in-time S&P 500, same Yahoo GICS **industry** (current labels; classification look-ahead). 1-day bars. Split-adjusted, dividend-unadjusted prices.
+- Quarterly Engle-Granger on log prices, 252-day formation, p < 0.05, both legs I(1). Every passer is in the book. A pair that fails the next quarter cannot open a new trade; an open trade runs off.
+- Each day, one 63-day window: OLS with intercept on log prices, then an OU fit on those residuals. Live z = (s − μ) / σ_eq is the entry signal only (`|z| >= 2`).
+- At entry the share counts freeze at that β. The starting ruler is `frozen_ruler`: exit when `|z| < 0.5`, stop when `|z| >= 3.5`, time stop after more than 3 half-lives, all on the entry α, β, μ, and σ_eq. H-004 may switch the ruler to a daily refit that does not resize the shares.
+- Size so a fill exactly at the frozen 3.5 stop loses 50 bp of book equity, gross capped at `2/N` of the book. H-001 may switch this off (`no_z_stop`) or to equal gross `1/N` (`equal_gross`).
+- Weekly ADF (`ADF_CADENCE_STAR=weekly_last_session`), 252-day window, on the 63-day end-of-window residual: recompute on the last available session of each ISO week, hold that p until the next ADF date (causal ffill). Held `p >= 0.05` blocks a new entry and does not flatten (`BREAK_STAR=block_05`).
+- Fill is the next day's open on both legs. Baseline cost is `US_ALPACA` (~13 bp per pair round trip). `US_ALPACA_BORROW_STRESS` adds 100 bp/year borrow on the short leg and is a stress, not the baseline.
+- The sealed holdout stays closed. Research IS ends 2017-04-27.
+
+The notes below this section are the v1 / shared metric glossary. Where they disagree with the v2 list above, v2 research follows the list above.
+
 - S1 returns are computed weekly and so the correlation was calculated using S2's returns resampled weekly. 
 - When `overlap_mode = never_allow` the book simulator makes sure that the days where cash is held flat are still included in the sharpe (such to not over inflate the sharpe by excluding the number of flat days).
 - `psr = P(true_SR > 0 | T, skew, kurt)` — probability the true Sharpe exceeds **zero** given sample length T and return shape (Bailey & Lopez de Prado PSR with benchmark 0). Near 1 is good; near 0 is bad. Optional diagnostic `psr_vs_1` in EV helpers still reports P(true SR > 1.0).
@@ -58,6 +75,11 @@
 - Clock: fill morning of `t+1`. Features from last completed close `t` (drop any `date >= fill_date`). Wait until 09:28 ET, then DAY market deltas. When ATR exit is on, stop is evaluated on **spread close** at `t` (same decision clock; no resting/intrabar H/L stop). `--dry-run` prints orders and does not submit.
 
 - **Score sizing denominator (live, not in the STAR tearsheet):** `mean_abs_score` is the per-pair rolling mean of `|z|` with `window = Z_WINDOW_STAR` (frozen **90**, not the H-001 panel default 60) and `min_periods = window`, through close `t`. The sealed backtest (`01_star_tearsheet.ipynb`) instead freezes the **research-IS mean of `|z|`** via `fit_mean_abs_score` and does not refit on OOS. Rolling live scale was **not** walk-forwarded — backtest it before treating live sizing as research-parity.
+
+## Hypothesis arm tables and STAR
+
+- Every `arm_selection_table` row reports net Sharpe, Sortino, and Calmar (plus max DD and `corr_to_s1`).
+- Freeze STAR keys with a **handwritten literal** in the notebook — never `winner = median_sharpe_hint(...)`.
 
 ## Metric explainations
 - Sortino ratio = the returns over the standard deviation of the downside. So it does not penalise for upside volatility. A Sortino ratio close to or less than the Sharpe ratio suggests heavy or skewed downside risk (Sortino < Sharpe = downside risk).

@@ -56,35 +56,34 @@ NY 17:00 close → next daily open.
 
 Helper: `data.processing.s3_fx_event_panel.map_event_to_next_bar_fill`.
 
-## Research IS / OOS
+## Research IS / diagnostic
 
-- `RESEARCH_IS_END_S3 = 2016-12-31` in `data.processing.s3_price_panel`.
+- `S3_RESEARCH_IS_END = 2019-12-31` in `data.processing.s3_price_panel`.
 - One cut for FX core, ETF core, and the event sleeve.
-- Research IS is `date <= 2016-12-31` (panel from ~2007-01-01).
-- Sealed holdout is `2017-01-01` through `2019-12-31`, opened once.
-- Dates after `2019-12-31` are a previously seen regime diagnostic, not OOS.
-- Do not re-pick the cut after seeing the holdout.
+- Research IS is `date <= S3_RESEARCH_IS_END` (panel from ~2007-01-01).
+- Forward diagnostic is `date > S3_RESEARCH_IS_END` (2020+ on daily bars) — desk only, not STAR.
+- Core STAR ladder was frozen from the 2007–2016 hypothesis run; extended IS is reporting only.
 
 ## Metrics (every hyp notebook)
 
 | Role | Columns |
 |------|---------|
-| Primary (rank) | `ann_sharpe` (**net**), `max_drawdown` |
+| Reported on every arm | `ann_sharpe` (**net**), `sortino`, `calmar`, `max_drawdown` |
 | Cost transparency | `ann_sharpe_gross` (pre-cost; compare to net) |
-| Co-primary (beside, never combined) | `corr_to_s1`, `corr_to_s2`, `calmar` |
+| Beside (never combined into one score) | `corr_to_s1`, `corr_to_s2` |
 | Secondary | `psr`, `dsr_local`, `dsr_stack`, `skew`, `excess_kurtosis`, `cost_bps_per_year` |
 | Context | `n_days`, `n_entries` |
 
-- Rank / STAR hints on **net** Sharpe; report correlations beside it — **no
-  combined score**. Negative corr to S1/S2 beats low positive.
+- **STAR** is a handwritten literal in the notebook freeze cell — **no** programmatic
+  winner from `median_sharpe_hint` or any single-metric `idxmax`.
+- Report Sharpe, Sortino, and Calmar side by side; do not optimize one while ignoring the path.
 - **`psr` = P(true SR > 0)** given sample length and return shape (Bailey &
   López de Prado PSR with benchmark 0). Near 1 is good; near 0 is bad.
 - **`dsr_local`** — deflated Sharpe after `N_local` arms in the current screen.
 - **`dsr_stack`** — same with `N_stack` = cumulative arms in the sleeve variant
   ledger.
-- **Calmar** = CAGR / |max DD|.
-- Do **not** put Sortino / win rate / profit factor / half-Kelly / t-stat in
-  default tables.
+- **Calmar** = CAGR / |max DD|. **Sortino** = ann. mean / ann. downside stdev.
+- Win rate / profit factor / half-Kelly / t-stat stay out of default arm tables.
 
 Canonical math: `09_performance/sharpe_inference.py`.
 S3 wiring: `strategies.s3_trend.metrics`, `backtest.s3_trend.report`.

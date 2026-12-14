@@ -33,16 +33,16 @@ register_hypothesis_arms("H-009", list(configs.keys()), overwrite=True)
 fold_df = fold_val_metrics(panel, folds, configs, hyp_id="H-009", s1_weekly=s1_weekly)
 full_is_df = full_is_metrics(panel, configs, hyp_id="H-009", s1_weekly=s1_weekly)
 display(arm_selection_table(fold_df, full_is_df))
-# STAR selection stays manual; rank hints use median_val_sharpe only
+# STAR: set a handwritten literal in the freeze cell (never winner = median_sharpe_hint(...))
 ```
 
 ## Rules
 
 1. Every arm screen must call `register_hypothesis_arms` before scoring (update ledger when pre-registered arms add/remove).
-2. Use `fold_val_metrics(..., hyp_id=...)` and `full_is_metrics(..., hyp_id=...)` so rows include `ann_sharpe`, `max_drawdown`, `corr_to_s1`, `psr`, `dsr_local`, `dsr_stack`, `n_trials_local`, `n_trials_stack`, `n_days`.
-3. Display `arm_selection_table(fold_df, full_is_df)` — keep `max_drawdown` and `corr_to_s1`; no programmatic winner column.
-4. When extending `04_backtest/` metrics code, use `metrics_from_returns_inference`; do not drop co-primary columns.
-5. STAR / ranking stays on median val `ann_sharpe` (Option 4); PSR/DSR are diagnostic only.
+2. Use `fold_val_metrics(..., hyp_id=...)` and `full_is_metrics(..., hyp_id=...)` so rows include `ann_sharpe`, `sortino`, `calmar`, `max_drawdown`, `corr_to_s1`, `psr`, `dsr_local`, `dsr_stack`, `n_trials_local`, `n_trials_stack`, `n_days`.
+3. Display `arm_selection_table(fold_df, full_is_df)` — no programmatic winner column.
+4. When extending `04_backtest/` metrics code, use `metrics_from_returns_inference`; do not drop path metrics (`sortino`, `calmar`, `max_drawdown`, `corr_to_s1`).
+5. PSR/DSR are diagnostic only; **do not** auto-assign STAR from median validation Sharpe.
 6. Sealed OOS tearsheets: pass trial counts into `write_tearsheet_pdf` when reporting stack DSR.
 
 See also: `.cursor/rules/research-validation-bias.mdc` (validation discipline); `05_strategies/s2_coint/s2_algorithm_notes.md` for metric interpretation.

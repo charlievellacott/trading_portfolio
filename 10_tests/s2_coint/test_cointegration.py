@@ -38,6 +38,7 @@ from data.processing.s2_coint_store import (
     compute_spread_zscore,
     compute_static_hedge_spread,
     run_cointegration_test,
+    screen_pair_cointegration,
 )
 
 
@@ -214,6 +215,48 @@ def test_no_lookahead_rolling_adf_pvalue():
     cut = 280
     pref = rolling_adf_pvalue(spread.iloc[:cut], window=80)
     _assert_prefix_stable(full, pref)
+
+
+def test_weekly_adf_last_session_ffill_no_peek():
+    y, x = _make_coint_pair(n=400, seed=41)
+    spread = rolling_hedge(to_log_price(y), to_log_price(x), window=40)["spread"]
+    window = 60
+    weekly = rolling_adf_pvalue(
+        spread, window=window, adf_cadence="weekly_last_session"
+    )
+    daily = rolling_adf_pvalue(spread, window=window, adf_cadence="daily")
+
+    idx = pd.DatetimeIndex(spread.index)
+    iso = idx.isocalendar()
+    keys = np.asarray(iso.year, dtype=np.int64) * 100 + np.asarray(iso.week, dtype=np.int64)
+    change = np.empty(len(keys), dtype=bool)
+    change[0] = True
+    change[1:] = keys[1:] != keys[:-1]
+    starts = np.flatnonzero(change)
+    ends = np.empty_like(starts)
+    ends[:-1] = starts[1:] - 1
+    ends[-1] = len(keys) - 1
+    week_ends = {int(i) for i in ends if i >= window - 1}
+
+    for i in range(len(weekly)):
+        if i not in week_ends and np.isfinite(weekly.iloc[i]):
+            # Mid-week must equal the prior week-end ADF (causal hold).
+            prev_ends = [e for e in sorted(week_ends) if e <= i]
+            assert prev_ends
+            assert weekly.iloc[i] == pytest.approx(weekly.iloc[prev_ends[-1]])
+        if i in week_ends and np.isfinite(weekly.iloc[i]) and np.isfinite(daily.iloc[i]):
+            assert weekly.iloc[i] == pytest.approx(daily.iloc[i])
+
+    # Prefix stability through the last *complete* week before cut. An incomplete
+    # trailing week in the prefix ends on a different session than the full series.
+    cut = 300
+    pref = rolling_adf_pvalue(
+        spread.iloc[:cut], window=window, adf_cadence="weekly_last_session"
+    )
+    complete_ends = [e for e in sorted(week_ends) if e < cut]
+    assert complete_ends
+    stable_n = complete_ends[-1] + 1
+    _assert_prefix_stable(weekly.iloc[:stable_n], pref.iloc[:stable_n])
 
 
 def test_no_lookahead_residual_variance_ratio():
@@ -433,6 +476,20 @@ def test_validate_pair_inputs_errors():
 
     with pytest.raises(ValueError, match="identical"):
         _validate_pair_inputs(y, x.iloc[:-1])
+
+
+def test_parallel_screen_matches_serial():
+    rng = np.random.default_rng(3)
+    idx = pd.bdate_range("2015-01-05", periods=400)
+    names = [f"T{i}" for i in range(8)]
+    prices = {
+        t: pd.Series(100 * np.exp(np.cumsum(rng.normal(0, 0.01, 400))), index=idx) for t in names
+    }
+    pairs = [(a, b) for i, a in enumerate(names) for b in names[i + 1 :]]
+    kw = dict(is_end=idx[-1], ols_window=60, min_is_bars=100)
+    serial = screen_pair_cointegration(prices, pairs, **kw)
+    parallel = screen_pair_cointegration(prices, pairs, n_jobs=2, **kw)
+    pd.testing.assert_frame_equal(serial, parallel)
 
 
 def test_run_cointegration_test_accepts_raw_prices():

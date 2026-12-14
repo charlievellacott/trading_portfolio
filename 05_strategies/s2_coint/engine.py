@@ -129,10 +129,7 @@ def _k_out(cfg: S2SimConfig) -> float:
 
 
 def _health_blocks_entry(row_adf: float, row_vj: float, row_hl: float, cfg: S2SimConfig) -> bool:
-    if cfg.break_mode == "block_05_flat_10":
-        if np.isfinite(row_adf) and row_adf >= 0.05:
-            return True
-    elif cfg.break_mode == "flat_05":
+    if cfg.break_mode in {"block_05", "block_05_flat_10", "flat_05"}:
         if np.isfinite(row_adf) and row_adf >= 0.05:
             return True
     if cfg.hl_gate_min is not None or cfg.hl_gate_max is not None:
@@ -197,10 +194,13 @@ def _classify_exit_reason(
     hl_timeout: bool = False,
     max_loss: bool = False,
     atr_stop: bool = False,
+    z_stop: bool = False,
 ) -> str:
     """Pick one blotter label; health/break beats mean-revert when both fire."""
     if coint_break:
         return "coint_break"
+    if z_stop:
+        return "z_stop"
     if max_loss:
         return "max_loss"
     if atr_stop:
@@ -212,6 +212,286 @@ def _classify_exit_reason(
     return "other"
 
 
+def _book_n_at(book_n: np.ndarray | None, i: int, n_pairs: int) -> float:
+    if book_n is not None and i < len(book_n):
+        n = float(book_n[i])
+        if np.isfinite(n) and n >= 1.0:
+            return n
+    return float(max(int(n_pairs), 1))
+
+
+def _ruler_dollars(
+    side: int,
+    beta: float,
+    sigma: float,
+    z_entry: float,
+    n_book: float,
+    cfg: S2SimConfig,
+) -> tuple[float, float, bool] | None:
+    """Book-equity dollars of Y and X. None when the room to the budget z is gone."""
+    if not np.isfinite(beta) or n_book < 1.0:
+        return None
+    if cfg.size_mode == "equal_gross":
+        abs_dy = (1.0 / n_book) / (1.0 + abs(float(beta)))
+        cap_hit = False
+    else:
+        room = (float(cfg.budget_z) - abs(float(z_entry))) * float(sigma)
+        if (not np.isfinite(room)) or room <= 0.0 or (not np.isfinite(sigma)) or sigma <= 0.0:
+            return None
+        abs_dy = float(cfg.stop_budget) / room
+        gross = abs_dy * (1.0 + abs(float(beta)))
+        cap = float(cfg.gross_cap_mult) / n_book
+        cap_hit = gross > cap
+        if cap_hit and gross > 0.0:
+            abs_dy *= cap / gross
+    dy = float(side) * abs_dy
+    dx = -float(beta) * dy
+    return dy, dx, cap_hit
+
+
+def _frozen_z(
+    close_y: float,
+    close_x: float,
+    alpha: float,
+    beta: float,
+    mu: float,
+    sigma: float,
+) -> float:
+    if (
+        not np.isfinite(close_y)
+        or not np.isfinite(close_x)
+        or close_y <= 0.0
+        or close_x <= 0.0
+        or not np.isfinite(sigma)
+        or sigma <= 0.0
+    ):
+        return float("nan")
+    spread = float(np.log(close_y) - alpha - beta * np.log(close_x))
+    return (spread - mu) / sigma
+
+
+def _simulate_pair_ruler(
+    df: pd.DataFrame,
+    cfg: S2SimConfig,
+    *,
+    n_pairs: int,
+    book_n: np.ndarray | None,
+    long_entry_allowed: Sequence[bool] | np.ndarray | None,
+    short_entry_allowed: Sequence[bool] | np.ndarray | None,
+) -> PairSimResult:
+    """Share-constant pair sim. Exit and stop use the frozen or refit ruler."""
+    empty_trades = pd.DataFrame(columns=list(_TRADE_COLS) + ["stop_loss_ratio", "cap_hit"])
+    d = df.sort_values("date").reset_index(drop=True)
+    for col in ("ou_mu", "ou_sigma", "alpha", "close_y", "close_x", "open_y", "open_x"):
+        if col not in d.columns:
+            raise ValueError(f"ruler simulation requires column {col!r}")
+    dates = pd.to_datetime(d["date"]).to_list()
+    score = _score_series(d, cfg)
+    beta = d[cfg.beta_column].to_numpy(dtype=float)
+    alpha = d["alpha"].to_numpy(dtype=float)
+    mu = d["ou_mu"].to_numpy(dtype=float)
+    sigma = d["ou_sigma"].to_numpy(dtype=float)
+    oy = d["open_y"].to_numpy(dtype=float)
+    ox = d["open_x"].to_numpy(dtype=float)
+    cy = d["close_y"].to_numpy(dtype=float)
+    cx = d["close_x"].to_numpy(dtype=float)
+    hl = d["half_life"].to_numpy(dtype=float) if "half_life" in d.columns else np.full(len(d), np.nan)
+    adf = (
+        d["adf_pvalue"].to_numpy(dtype=float)
+        if "adf_pvalue" in d.columns
+        else np.full(len(d), np.nan)
+    )
+    allow_long = _entry_mask(long_entry_allowed, len(d), "long_entry_allowed")
+    allow_short = _entry_mask(short_entry_allowed, len(d), "short_entry_allowed")
+    ty = str(d["ticker_y"].iloc[0])
+    tx = str(d["ticker_x"].iloc[0])
+    pair_id = str(d["pair_id"].iloc[0])
+    profile = resolve_cost_profile(pair_id, ty, tx, cost_profile=cfg.cost_profile)
+    refit = cfg.ruler == "refit_ruler"
+
+    pos = 0
+    stop_lock = False
+    open_entry: dict | None = None
+    pnl_by_date: dict[pd.Timestamp, float] = defaultdict(float)
+    gross_by_date: dict[pd.Timestamp, float] = defaultdict(float)
+    trades: list[dict] = []
+    n_entries = 0
+    entry_z = float(cfg.entry_z)
+    exit_z = float(cfg.exit_z)
+    z_stop = None if cfg.z_stop is None else float(cfg.z_stop)
+    hl_n = float(cfg.hl_exit_n) if cfg.hl_exit_enabled() else None
+
+    for i in range(len(d) - 2):
+        z_live = float(score[i])
+        if stop_lock and np.isfinite(z_live) and abs(z_live) < entry_z:
+            stop_lock = False
+        fill_date = pd.Timestamp(dates[i + 1])
+        if _illiquid_fill(d, i + 1):
+            continue
+
+        z_mark = z_live
+        hl_mark = float(hl[i])
+        if open_entry is not None and not refit:
+            z_mark = _frozen_z(
+                float(cy[i]),
+                float(cx[i]),
+                float(open_entry["alpha"]),
+                float(open_entry["beta"]),
+                float(open_entry["mu"]),
+                float(open_entry["sigma"]),
+            )
+            hl_mark = float(open_entry["hl"])
+
+        do_exit = False
+        z_stop_hit = False
+        hl_timeout = False
+        mean_revert = False
+        if pos != 0 and open_entry is not None and np.isfinite(z_mark):
+            if z_stop is not None and (
+                (pos > 0 and z_mark <= -z_stop) or (pos < 0 and z_mark >= z_stop)
+            ):
+                do_exit = True
+                z_stop_hit = True
+            elif (
+                hl_n is not None
+                and np.isfinite(hl_mark)
+                and hl_mark > 0.0
+                and (i - int(open_entry["decision_idx"])) > hl_n * hl_mark
+            ):
+                do_exit = True
+                hl_timeout = True
+            elif (pos > 0 and z_mark > -exit_z) or (pos < 0 and z_mark < exit_z):
+                do_exit = True
+                mean_revert = True
+
+        event_cost = 0.0
+        if do_exit and pos != 0 and open_entry is not None:
+            gross = abs(float(open_entry["dy"])) + abs(float(open_entry["dx"]))
+            by = leg_cost_bps(profile, ty, oy[i + 1])
+            bx = leg_cost_bps(profile, tx, ox[i + 1])
+            exit_cost_bps = float(by + bx)
+            event_cost += exit_cost_bps / 10_000.0 * gross
+            ratio = float("nan")
+            if z_stop_hit and float(cfg.stop_budget) > 0.0:
+                ratio = -float(open_entry["cum_pnl"]) / float(cfg.stop_budget)
+            trades.append(
+                {
+                    "pair_id": pair_id,
+                    "side": int(open_entry["side"]),
+                    "entry_date": open_entry["entry_date"],
+                    "exit_date": fill_date,
+                    "hold_bars": int(i - int(open_entry["decision_idx"])),
+                    "entry_cost_bps": float(open_entry["entry_cost_bps"]),
+                    "exit_cost_bps": exit_cost_bps,
+                    "exit_reason": _classify_exit_reason(
+                        mean_revert=mean_revert,
+                        coint_break=False,
+                        hl_timeout=hl_timeout,
+                        z_stop=z_stop_hit,
+                    ),
+                    "stop_loss_ratio": ratio,
+                    "cap_hit": bool(open_entry["cap_hit"]),
+                }
+            )
+            if z_stop_hit:
+                stop_lock = True
+            open_entry = None
+            pos = 0
+
+        want_long = np.isfinite(z_live) and z_live <= -entry_z and allow_long[i]
+        want_short = np.isfinite(z_live) and z_live >= entry_z and allow_short[i]
+        if z_stop is not None and np.isfinite(z_live) and abs(z_live) >= z_stop:
+            want_long = False
+            want_short = False
+        side = 1 if want_long else (-1 if want_short else 0)
+        priced = (
+            np.isfinite(oy[i + 1])
+            and np.isfinite(ox[i + 1])
+            and oy[i + 1] > 0.0
+            and ox[i + 1] > 0.0
+            and np.isfinite(beta[i])
+            and np.isfinite(alpha[i])
+            and np.isfinite(mu[i])
+            and np.isfinite(sigma[i])
+            and sigma[i] > 0.0
+        )
+        do_entry = (
+            pos == 0
+            and side != 0
+            and priced
+            and not stop_lock
+            and not _health_blocks_entry(adf[i], float("nan"), hl[i], cfg)
+        )
+        sized = None
+        if do_entry:
+            sized = _ruler_dollars(
+                side,
+                float(beta[i]),
+                float(sigma[i]),
+                float(z_live),
+                _book_n_at(book_n, i, n_pairs),
+                cfg,
+            )
+            if sized is None:
+                do_entry = False
+        if do_entry and sized is not None:
+            dy, dx, cap_hit = sized
+            pos = side
+            gross = abs(dy) + abs(dx)
+            by = leg_cost_bps(profile, ty, oy[i + 1])
+            bx = leg_cost_bps(profile, tx, ox[i + 1])
+            entry_cost_bps = float(by + bx)
+            event_cost += entry_cost_bps / 10_000.0 * gross
+            n_entries += 1
+            open_entry = {
+                "side": pos,
+                "decision_idx": i,
+                "entry_date": fill_date,
+                "entry_cost_bps": entry_cost_bps,
+                "alpha": float(alpha[i]),
+                "beta": float(beta[i]),
+                "mu": float(mu[i]),
+                "sigma": float(sigma[i]),
+                "hl": float(hl[i]),
+                "dy": dy,
+                "dx": dx,
+                "n_y": dy / float(oy[i + 1]),
+                "n_x": dx / float(ox[i + 1]),
+                "cum_pnl": 0.0,
+                "cap_hit": cap_hit,
+            }
+
+        bar_ret = 0.0
+        if pos != 0 and open_entry is not None:
+            if np.isfinite(oy[i + 2]) and np.isfinite(ox[i + 2]):
+                bar_ret = float(open_entry["n_y"]) * (float(oy[i + 2]) - float(oy[i + 1]))
+                bar_ret += float(open_entry["n_x"]) * (float(ox[i + 2]) - float(ox[i + 1]))
+            open_entry["cum_pnl"] = float(open_entry["cum_pnl"]) + bar_ret
+            bar_ret += daily_borrow_return(
+                profile,
+                y_weight=float(open_entry["dy"]),
+                x_weight=float(open_entry["dx"]),
+                scale=1.0,
+            )
+        pnl_by_date[fill_date] += bar_ret - event_cost
+        gross_by_date[fill_date] += bar_ret
+
+    out = pd.Series(pnl_by_date, dtype=float).sort_index()
+    out.name = pair_id
+    gross = pd.Series(gross_by_date, dtype=float).sort_index()
+    gross.name = pair_id
+    trade_df = pd.DataFrame(trades) if trades else empty_trades
+    return PairSimResult(
+        pair_id=pair_id,
+        returns=out,
+        trades=trade_df,
+        n_entries=n_entries,
+        n_open_at_end=int(pos != 0),
+        open_entry_cost_bps=float(open_entry["entry_cost_bps"]) if open_entry else 0.0,
+        returns_gross=gross,
+    )
+
+
 def simulate_pair(
     df: pd.DataFrame,
     cfg: S2SimConfig | None = None,
@@ -219,6 +499,7 @@ def simulate_pair(
     mean_abs_score: float = 1.0,
     n_pairs: int = 1,
     leverage: float = 1.0,
+    book_n: np.ndarray | None = None,
     long_entry_allowed: Sequence[bool] | np.ndarray | None = None,
     short_entry_allowed: Sequence[bool] | np.ndarray | None = None,
 ) -> PairSimResult:
@@ -247,6 +528,15 @@ def simulate_pair(
     )
     if df.empty:
         return empty
+    if cfg.ruler != "legacy":
+        return _simulate_pair_ruler(
+            df,
+            cfg,
+            n_pairs=n_pairs,
+            book_n=book_n,
+            long_entry_allowed=long_entry_allowed,
+            short_entry_allowed=short_entry_allowed,
+        )
 
     d = df.sort_values("date").reset_index(drop=True)
     dates = pd.to_datetime(d["date"]).to_list()
@@ -314,7 +604,8 @@ def simulate_pair(
 
     for i in range(len(d) - 2):
         z_t = score[i]
-        beta_fill = beta[i + 1]
+        # Hedge is known at the decision close, not the fill bar (beta[i + 1] looks ahead).
+        beta_fill = beta[i]
         fill_date = pd.Timestamp(dates[i + 1])
         if _illiquid_fill(d, i + 1):
             continue
@@ -612,10 +903,13 @@ def simulate_book(
         if not parts:
             return _empty_book()
         wide = pd.concat(parts, axis=1).fillna(0.0)
-        raw = wide.mean(axis=1).rename("ret")
+        agg = wide.sum(axis=1) if cfg.ruler != "legacy" else wide.mean(axis=1)
+        raw = agg.rename("ret")
         raw_gross = None
         if gross_parts:
-            raw_gross = pd.concat(gross_parts, axis=1).fillna(0.0).mean(axis=1).rename("ret_gross")
+            gross_wide = pd.concat(gross_parts, axis=1).fillna(0.0)
+            gross_agg = gross_wide.sum(axis=1) if cfg.ruler != "legacy" else gross_wide.mean(axis=1)
+            raw_gross = gross_agg.rename("ret_gross")
         return _finalize_book(
             raw,
             panel,
@@ -852,7 +1146,7 @@ def _simulate_book_joint(
             adf = float(g["adf_pvalue"].iloc[i]) if "adf_pvalue" in g.columns else float("nan")
             atr = float(g["atr_spread"].iloc[i]) if "atr_spread" in g.columns else float("nan")
             so = float(g["spread_open"].iloc[i + 1]) if "spread_open" in g.columns else float("nan")
-            beta_fill = float(g[cfg.beta_column].iloc[i + 1])
+            beta_fill = float(g[cfg.beta_column].iloc[i])
             scale = pair_scale_from_score(
                 score,
                 adf,
@@ -903,7 +1197,8 @@ def _simulate_book_joint(
             if pd.Timestamp(st["entry_date"]) == fill_date and st["entry_idx"] == i + 1:
                 # entered this bar: still accrue first hold open t+1 → t+2
                 pass
-            beta_fill = float(g[cfg.beta_column].iloc[i + 1])
+            beta_fill = float(g[cfg.beta_column].iloc[i])
+            ty, tx = str(g["ticker_y"].iloc[0]), str(g["ticker_x"].iloc[0])
             oy1, oy2 = float(g["open_y"].iloc[i + 1]), float(g["open_y"].iloc[i + 2])
             ox1, ox2 = float(g["open_x"].iloc[i + 1]), float(g["open_x"].iloc[i + 2])
             pos = int(st["side"])
@@ -954,10 +1249,13 @@ def _simulate_book_joint(
             pair_results=pair_results,
         )
     wide = pd.concat(parts, axis=1).fillna(0.0)
-    raw = wide.mean(axis=1).rename("ret")
+    agg = wide.sum(axis=1) if cfg.ruler != "legacy" else wide.mean(axis=1)
+    raw = agg.rename("ret")
     raw_gross = None
     if gross_parts:
-        raw_gross = pd.concat(gross_parts, axis=1).fillna(0.0).mean(axis=1).rename("ret_gross")
+        gross_wide = pd.concat(gross_parts, axis=1).fillna(0.0)
+        gross_agg = gross_wide.sum(axis=1) if cfg.ruler != "legacy" else gross_wide.mean(axis=1)
+        raw_gross = gross_agg.rename("ret_gross")
     vt_cfg = VolTargetConfig(
         enabled=cfg.vol_mode == "s1_vt",
         target_ann_vol=cfg.vt_target_ann_vol,

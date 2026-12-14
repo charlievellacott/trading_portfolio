@@ -92,6 +92,8 @@ class S2Strategy(Strategy):
             include_adf_pvalue=True,
             include_variance_jump=True,
             hedge=str(self.cfg.hedge),
+            adf_window=int(self.cfg.adf_window),
+            adf_cadence=str(self.cfg.adf_cadence),
         )
         if panel.empty:
             raise ValueError("pair panel is empty after build_pair_panel")

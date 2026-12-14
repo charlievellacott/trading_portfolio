@@ -114,6 +114,18 @@ def test_config_from_stack_universe_b_defaults():
     assert cfg.pairs == tuple(ETF_MULTI_TICKERS)
 
 
+def test_config_from_stack_book_vt_off_pair_vt_on():
+    cfg = config_from_stack(
+        {
+            "UNIVERSE_STAR": "B",
+            "PAIR_VT_STAR": "pair_vt",
+            "BOOK_VT_STAR": "off",
+        }
+    )
+    assert cfg.pair_vt is True
+    assert cfg.book_vt is False
+
+
 def test_config_from_stack_universe_a_and_event():
     cfg_a = config_from_stack({"UNIVERSE_STAR": "A"})
     assert cfg_a.cost_profile == FX_COST_PROFILE
