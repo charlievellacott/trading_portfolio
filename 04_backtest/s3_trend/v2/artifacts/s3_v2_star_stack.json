@@ -1,0 +1,35 @@
+{
+  "UNIVERSE_STAR": "B",
+  "FAMILY_STAR": "ewmac",
+  "SPEEDS_STAR": [
+    [
+      8,
+      32
+    ],
+    [
+      16,
+      64
+    ],
+    [
+      32,
+      128
+    ],
+    [
+      64,
+      256
+    ]
+  ],
+  "BLEND_STAR": "equal",
+  "HORIZON_STAR": 21,
+  "FORECAST_COL_STAR": "ewmac_blend",
+  "FORECAST_CAP_STAR": 2.0,
+  "BOOK_MODE_STAR": "ts",
+  "WEIGHTING_STAR": "equal",
+  "BOOK_VT_STAR": "off",
+  "VT_TARGET_ANN_VOL_STAR": 0.1,
+  "HMM_MODE_STAR": "off",
+  "HMM_COL_STAR": "hmm_trend_prob",
+  "HMM_GATE_THRESHOLD_STAR": 0.5,
+  "BAND_FRAC_STAR": 0.0,
+  "COST_PROFILE_STAR": "B_ETF_ALPACA"
+}

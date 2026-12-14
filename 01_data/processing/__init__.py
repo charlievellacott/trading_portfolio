@@ -14,6 +14,13 @@ from data.processing.s1_feature_store import (
     add_talib_factors,
     add_volume_factors,
 )
+from data.processing.s3_feature_store import (
+    add_hmm_trend_factors,
+    add_stock_bond_factors,
+    add_trend_factors,
+    add_turning_point_factors,
+    add_vix_factors,
+)
 from data.processing.s2_coint_store import (
     COINT_METRICS,
     build_pair_panel,
@@ -43,13 +50,18 @@ __all__ = [
     "add_gdelt_sentiment_factors",
     "add_gk_vol_factors",
     "add_gross_profitability_factors",
+    "add_hmm_trend_factors",
     "add_idio_vol_factors",
     "add_max_lottery_factors",
     "add_near_52w_factors",
     "add_obv_momentum_factors",
     "add_short_flow_factors",
     "add_size_value_factors",
+    "add_stock_bond_factors",
     "add_talib_factors",
+    "add_trend_factors",
+    "add_turning_point_factors",
+    "add_vix_factors",
     "add_volume_factors",
     "build_pair_panel",
     "compute_coint_metrics",

@@ -39,11 +39,17 @@ _METRIC_KEYS = (
     "calmar",
     "corr_to_s1",
     "corr_to_s2",
+    "corr_to_spy",
+    "corr_to_spy_down",
     "psr",
     "dsr_local",
     "dsr_stack",
     "skew",
     "excess_kurtosis",
+    "cvar_5",
+    "realised_vol",
+    "realised_vs_target_vol",
+    "turnover_annual",
     "cost_bps_per_year",
     "n_days",
     "n_entries",
@@ -76,13 +82,14 @@ def _inference_trial_counts(
     configs: dict[str, S3SimConfig],
     *,
     sleeve: str = "core",
+    version: str = "v1",
 ) -> tuple[int | None, int | None]:
     if hyp_id is None:
         return None, None
     from backtest.s3_trend.research import n_trials_local, n_trials_stack
 
     n_loc = n_trials_local(configs)
-    n_stk = n_trials_stack(hyp_id, configs, sleeve=sleeve)
+    n_stk = n_trials_stack(hyp_id, configs, sleeve=sleeve, version=version)
     return n_loc, n_stk
 
 
@@ -102,6 +109,7 @@ def fold_val_metrics(
     *,
     hyp_id: str | None = None,
     sleeve: str = "core",
+    version: str = "v1",
     s1_weekly: pd.Series | None = None,
     s2_daily: pd.Series | None = None,
     rates_df: pd.DataFrame | None = None,
@@ -110,7 +118,9 @@ def fold_val_metrics(
     """Score each named config on each fold's validation dates only."""
     rows = []
     dates = pd.to_datetime(panel["date"])
-    n_loc, n_stk = _inference_trial_counts(hyp_id, configs, sleeve=sleeve)
+    n_loc, n_stk = _inference_trial_counts(
+        hyp_id, configs, sleeve=sleeve, version=version
+    )
     for name, cfg in configs.items():
         for f in folds:
             mask = dates.isin(f.val_dates)
@@ -135,6 +145,7 @@ def full_is_metrics(
     *,
     hyp_id: str | None = None,
     sleeve: str = "core",
+    version: str = "v1",
     s1_weekly: pd.Series | None = None,
     s2_daily: pd.Series | None = None,
     rates_df: pd.DataFrame | None = None,
@@ -142,7 +153,9 @@ def full_is_metrics(
 ) -> pd.DataFrame:
     """One backtest per arm on the full research-IS panel (reporting only)."""
     rows = []
-    n_loc, n_stk = _inference_trial_counts(hyp_id, configs, sleeve=sleeve)
+    n_loc, n_stk = _inference_trial_counts(
+        hyp_id, configs, sleeve=sleeve, version=version
+    )
     for name, cfg in configs.items():
         res = run_s3_backtest(
             panel,

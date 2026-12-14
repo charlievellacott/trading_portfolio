@@ -737,3 +737,192 @@ def simulate_event_trades(
         returns_gross=gross,
         trades=pd.DataFrame(trades, columns=list(_TRADE_COLS)),
     )
+
+
+def simulate_portfolio(panel: pd.DataFrame, cfg: S3SimConfig) -> BookSimResult:
+    """v2 multi-asset book: forecast × weight, optional HMM / book VT / band.
+
+    Signal at close ``t``; weight held from open[t+1] → open[t+2]; return on
+    fill date ``t+1``. Panel must carry ``date``, ``pair``, ``open``, ``close``,
+    and ``cfg.forecast_col``.
+    """
+    from strategies.s3_trend.portfolio import (
+        cs_rank_positions,
+        equal_weights,
+        hrp_weights,
+        inverse_vol_weights,
+    )
+
+    empty = BookSimResult(
+        returns_net=pd.Series(dtype=float, name="ret"),
+        returns_gross=pd.Series(dtype=float, name="ret_gross"),
+        trades=_empty_trades(),
+    )
+    if panel is None or panel.empty:
+        return empty
+    if cfg.forecast_col not in panel.columns:
+        raise ValueError(f"panel missing forecast_col {cfg.forecast_col!r}")
+
+    d = panel.copy()
+    d["date"] = pd.to_datetime(d["date"])
+    d["pair"] = d["pair"].map(_normalize_pair)
+    pairs = [str(p) for p in (cfg.pairs or tuple(sorted(d["pair"].unique())))]
+    d = d.loc[d["pair"].isin(pairs)].copy()
+    if d.empty:
+        return empty
+
+    # Wide opens / closes / forecasts.
+    opens = d.pivot_table(index="date", columns="pair", values="open", aggfunc="last").sort_index()
+    closes = d.pivot_table(index="date", columns="pair", values="close", aggfunc="last").sort_index()
+    forecasts = (
+        d.pivot_table(index="date", columns="pair", values=cfg.forecast_col, aggfunc="last")
+        .sort_index()
+        .reindex(columns=opens.columns)
+    )
+    hmm = None
+    if cfg.hmm_mode != "off" and cfg.hmm_col in d.columns:
+        hmm = (
+            d.pivot_table(index="date", columns="pair", values=cfg.hmm_col, aggfunc="last")
+            .sort_index()
+            .reindex(columns=opens.columns)
+        )
+
+    close_rets = closes.pct_change(fill_method=None)
+    dates = list(opens.index)
+    n = len(dates)
+    if n < 3:
+        return empty
+
+    held = pd.Series(0.0, index=opens.columns, dtype=float)
+    weight_rows: list[pd.Series] = []
+    net_by_date: dict[pd.Timestamp, float] = defaultdict(float)
+    gross_by_date: dict[pd.Timestamp, float] = defaultdict(float)
+    trades: list[dict] = []
+    lev_series = pd.Series(1.0, index=opens.index, dtype=float)
+    hist_book: list[float] = []
+    prev_lev: float | None = None
+
+    for i in range(n - 2):
+        dt = dates[i]
+        fill_dt = dates[i + 1]
+        # Portfolio weights from history strictly before decision date.
+        hist = close_rets.loc[close_rets.index < dt]
+        if cfg.weighting == "inverse_vol":
+            w_book = inverse_vol_weights(
+                hist, window=cfg.inv_vol_window, asof=dt
+            ).reindex(opens.columns).fillna(0.0)
+        elif cfg.weighting == "hrp":
+            w_book = hrp_weights(hist, window=cfg.hrp_window, asof=dt).reindex(
+                opens.columns
+            ).fillna(0.0)
+        else:
+            w_book = equal_weights(list(opens.columns)).reindex(opens.columns).fillna(0.0)
+
+        f_row = forecasts.loc[dt].astype(float) if dt in forecasts.index else pd.Series(
+            0.0, index=opens.columns
+        )
+        f_row = f_row.reindex(opens.columns).fillna(0.0)
+        f_row = f_row.clip(-float(cfg.forecast_cap), float(cfg.forecast_cap))
+
+        if cfg.book_mode == "cs":
+            target = cs_rank_positions(f_row)
+        else:
+            # Time-series: forecast × risk weight (sign retained; magnitude scales).
+            target = f_row * w_book
+
+        if hmm is not None and dt in hmm.index:
+            p = hmm.loc[dt].reindex(opens.columns).fillna(0.0).astype(float)
+            if cfg.hmm_mode == "gate":
+                target = target.where(p >= float(cfg.hmm_gate_threshold), 0.0)
+            elif cfg.hmm_mode == "scale":
+                target = target * p.clip(0.0, 1.0)
+
+        # Band vs held: trade only if change exceeds band_frac * mean |target|.
+        scale = float(target.abs().mean()) if float(target.abs().mean()) > 0 else 1.0
+        band = float(cfg.band_frac) * scale
+        applied = held.copy()
+        for a in opens.columns:
+            tgt = float(target.get(a, 0.0))
+            cur = float(held.get(a, 0.0))
+            if band <= 0 or abs(tgt - cur) > band:
+                applied[a] = tgt
+            else:
+                applied[a] = cur
+
+        # Book VT leverage from completed book returns (causal).
+        L = 1.0
+        if cfg.book_vt:
+            L = book_vol_target_leverage(
+                hist_book,
+                cfg.vt_target_ann_vol,
+                prev_leverage=prev_lev,
+            )
+            prev_lev = L
+        lev_series.loc[fill_dt] = L
+        applied = applied * float(L)
+
+        # PnL open[t+1] → open[t+2] attributed to fill_dt.
+        o0 = opens.loc[fill_dt]
+        o1 = opens.loc[dates[i + 2]]
+        asset_ret = (o1 / o0 - 1.0).replace([np.inf, -np.inf], np.nan).fillna(0.0)
+        gross = float((applied * asset_ret).sum())
+        # Turnover costs on |Δw|.
+        dw = (applied - held).abs()
+        cost = 0.0
+        for a in opens.columns:
+            px = float(o0.get(a, np.nan))
+            if not np.isfinite(px):
+                continue
+            cost += float(dw.get(a, 0.0)) * _leg_cost_bps_scaled(str(a), px, cfg) / 10_000.0
+        net = gross - cost
+        net_by_date[fill_dt] += net
+        gross_by_date[fill_dt] += gross
+        hist_book.append(net)
+        weight_rows.append(applied.rename(fill_dt))
+
+        # Trade ledger: any asset that flips through zero.
+        for a in opens.columns:
+            prev_w = float(held.get(a, 0.0))
+            new_w = float(applied.get(a, 0.0))
+            if prev_w == 0.0 and new_w != 0.0:
+                trades.append(
+                    {
+                        "pair": str(a),
+                        "side": int(np.sign(new_w)),
+                        "entry_date": fill_dt,
+                        "exit_date": pd.NaT,
+                        "hold_bars": 0,
+                        "entry_cost_bps": abs(new_w - prev_w)
+                        * _leg_cost_bps_scaled(str(a), float(o0.get(a, 0.0) or 0.0), cfg),
+                        "exit_cost_bps": 0.0,
+                        "exit_reason": "open",
+                    }
+                )
+            elif prev_w != 0.0 and new_w == 0.0:
+                trades.append(
+                    {
+                        "pair": str(a),
+                        "side": int(np.sign(prev_w)),
+                        "entry_date": pd.NaT,
+                        "exit_date": fill_dt,
+                        "hold_bars": 0,
+                        "entry_cost_bps": 0.0,
+                        "exit_cost_bps": abs(new_w - prev_w)
+                        * _leg_cost_bps_scaled(str(a), float(o0.get(a, 0.0) or 0.0), cfg),
+                        "exit_reason": "flat",
+                    }
+                )
+        held = applied
+
+    weights = pd.DataFrame(weight_rows)
+    if not weights.empty:
+        weights.index = [s.name for s in weight_rows]
+    net = pd.Series(net_by_date, dtype=float).sort_index().rename("ret")
+    gross = pd.Series(gross_by_date, dtype=float).sort_index().rename("ret_gross")
+    return BookSimResult(
+        returns_net=net,
+        returns_gross=gross,
+        trades=pd.DataFrame(trades, columns=list(_TRADE_COLS)) if trades else _empty_trades(),
+        weights=weights,
+        leverage=lev_series.rename("leverage"),
+    )

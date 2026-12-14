@@ -95,6 +95,82 @@ def metrics_from_returns(
     }
 
 
+def cvar_from_returns(ret: pd.Series, *, alpha: float = 0.05) -> float:
+    """Expected shortfall: mean of returns at or below the alpha quantile."""
+    r = pd.to_numeric(ret, errors="coerce").dropna().astype(float)
+    if r.empty:
+        return float("nan")
+    q = float(r.quantile(alpha))
+    tail = r.loc[r <= q]
+    if tail.empty:
+        return float(q)
+    return float(tail.mean())
+
+
+def realised_vol(
+    ret: pd.Series,
+    *,
+    periods_per_year: float = PERIODS_PER_YEAR,
+) -> float:
+    """Annualised realised volatility of ``ret``."""
+    r = pd.to_numeric(ret, errors="coerce").dropna().astype(float)
+    if len(r) < 2:
+        return float("nan")
+    sd = float(r.std(ddof=1))
+    if not np.isfinite(sd):
+        return float("nan")
+    return float(sd * np.sqrt(periods_per_year))
+
+
+def corr_to_benchmark(strategy: pd.Series, benchmark: pd.Series | None) -> float:
+    """Pearson corr of strategy vs benchmark on overlapping dates."""
+    if strategy is None or benchmark is None or strategy.empty or benchmark.empty:
+        return float("nan")
+    a = pd.to_numeric(strategy, errors="coerce").dropna().astype(float)
+    a.index = pd.to_datetime(a.index)
+    b = pd.to_numeric(benchmark, errors="coerce").dropna().astype(float)
+    b.index = pd.to_datetime(b.index)
+    joined = pd.concat([a.rename("s"), b.rename("b")], axis=1, sort=False).dropna()
+    if len(joined) < 3:
+        return float("nan")
+    return float(joined["s"].corr(joined["b"]))
+
+
+def corr_on_down_days(
+    strategy: pd.Series,
+    benchmark: pd.Series | None,
+) -> float:
+    """Pearson corr on days when benchmark return is negative (crisis convexity)."""
+    if strategy is None or benchmark is None or strategy.empty or benchmark.empty:
+        return float("nan")
+    a = pd.to_numeric(strategy, errors="coerce").astype(float)
+    a.index = pd.to_datetime(a.index)
+    b = pd.to_numeric(benchmark, errors="coerce").astype(float)
+    b.index = pd.to_datetime(b.index)
+    joined = pd.concat([a.rename("s"), b.rename("b")], axis=1, sort=False).dropna()
+    down = joined.loc[joined["b"] < 0.0]
+    if len(down) < 3:
+        return float("nan")
+    return float(down["s"].corr(down["b"]))
+
+
+def annual_turnover_from_weights(
+    weights: pd.DataFrame | None,
+    *,
+    periods_per_year: float = PERIODS_PER_YEAR,
+) -> float:
+    """One-way annual turnover ≈ 0.5 * mean daily L1 weight change * periods/year."""
+    if weights is None or weights.empty:
+        return float("nan")
+    w = weights.apply(pd.to_numeric, errors="coerce").fillna(0.0).astype(float)
+    if len(w) < 2:
+        return float("nan")
+    daily = 0.5 * w.diff().abs().sum(axis=1).mean()
+    if not np.isfinite(daily):
+        return float("nan")
+    return float(daily * periods_per_year)
+
+
 def metrics_from_returns_inference(
     ret: pd.Series,
     *,
@@ -102,8 +178,11 @@ def metrics_from_returns_inference(
     n_trials_local: int | None = None,
     n_trials_stack: int | None = None,
     psr_benchmark: float = 0.0,
+    spy_daily: pd.Series | None = None,
+    weights: pd.DataFrame | None = None,
+    target_ann_vol: float | None = None,
 ) -> dict:
-    """Net Sharpe / DD / Calmar / n_days plus PSR and deflated Sharpe."""
+    """Net Sharpe / DD / Calmar / n_days plus PSR, DSR, CVaR, turnover, SPY corr."""
     from performance.sharpe_inference import (
         deflated_sharpe_ratio,
         probabilistic_sharpe_ratio,
@@ -118,6 +197,12 @@ def metrics_from_returns_inference(
         "dsr_stack": float("nan"),
         "skew": float("nan"),
         "excess_kurtosis": float("nan"),
+        "cvar_5": float("nan"),
+        "realised_vol": float("nan"),
+        "realised_vs_target_vol": float("nan"),
+        "turnover_annual": float("nan"),
+        "corr_to_spy": float("nan"),
+        "corr_to_spy_down": float("nan"),
         "n_trials_local": n_trials_local,
         "n_trials_stack": n_trials_stack,
     }
@@ -128,6 +213,17 @@ def metrics_from_returns_inference(
     out["excess_kurtosis"] = (
         float(mom["kurtosis"] - 3.0) if np.isfinite(mom["kurtosis"]) else float("nan")
     )
+    out["cvar_5"] = cvar_from_returns(ret, alpha=0.05)
+    out["realised_vol"] = realised_vol(ret, periods_per_year=periods_per_year)
+    if target_ann_vol is not None and float(target_ann_vol) > 0 and np.isfinite(
+        out["realised_vol"]
+    ):
+        out["realised_vs_target_vol"] = float(out["realised_vol"] / float(target_ann_vol))
+    out["turnover_annual"] = annual_turnover_from_weights(
+        weights, periods_per_year=periods_per_year
+    )
+    out["corr_to_spy"] = corr_to_benchmark(ret, spy_daily)
+    out["corr_to_spy_down"] = corr_on_down_days(ret, spy_daily)
     # PSR/DSR are defined on the per-period Sharpe, not the annualized one.
     sr = mom["sr_period"]
     n = mom["n_obs"]

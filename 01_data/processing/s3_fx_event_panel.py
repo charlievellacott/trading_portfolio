@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 _HERE = os.path.abspath(__file__)
 _PKG_ROOT = os.path.dirname(os.path.dirname(_HERE))
-DEFAULT_DATA_DIR = os.path.join(_PKG_ROOT, "data_files", "s3_trend")
+DEFAULT_DATA_DIR = os.path.join(_PKG_ROOT, "data_files", "s3_trend", "v1")
 DEFAULT_EVENT_PANEL_PATH = os.path.join(DEFAULT_DATA_DIR, "s3_event_panel.parquet")
 
 _EVENT_COLS = (

@@ -34,9 +34,13 @@ def repo_root(start: str | None = None) -> str:
 
 
 # Strict editable installs resolve __file__ under build/; STAR JSON lives in the repo.
-ARTIFACTS_DIR = os.path.join(
-    repo_root(_PKG_DIR), "04_backtest", "s3_trend", "artifacts"
-)
+def s3_artifacts_dir(*, version: str = "v1", root: str | None = None) -> str:
+    """Artifacts root for an S3 generation (``v1`` or ``v2``)."""
+    ver = str(version).strip().lower() or "v1"
+    return os.path.join(repo_root(root), "04_backtest", "s3_trend", ver, "artifacts")
+
+
+ARTIFACTS_DIR = s3_artifacts_dir(version="v1")
 DEFAULT_STAR_STACK_CORE = os.path.join(ARTIFACTS_DIR, "s3_core_star_stack.json")
 DEFAULT_STAR_STACK_EVENT = os.path.join(ARTIFACTS_DIR, "s3_event_star_stack.json")
 DEFAULT_VARIANT_LEDGER_CORE = os.path.join(ARTIFACTS_DIR, "s3_variant_ledger_core.json")
@@ -46,6 +50,7 @@ DEFAULT_VARIANT_LEDGER_EVENT = os.path.join(
 
 HYPOTHESIS_ORDER_CORE: tuple[str, ...] = tuple(f"H-{i:03d}" for i in range(1, 12))
 HYPOTHESIS_ORDER_EVENT: tuple[str, ...] = tuple(f"E-{i:03d}" for i in range(1, 7))
+HYPOTHESIS_ORDER_V2: tuple[str, ...] = tuple(f"H-{i:03d}" for i in range(1, 11))
 
 _BLEND_FROM_HORIZON = {
     "1M": "single_1m",
@@ -68,6 +73,8 @@ _FAMILY_MAP = {
     "Donchian": "donchian",
     "classic_donchian": "donchian",
     "both": "both",
+    "ewmac": "ewmac",
+    "EWMAC": "ewmac",
 }
 
 _CONVICTION_MAP = {
@@ -94,21 +101,32 @@ def _normalize_sleeve(sleeve: str) -> str:
     raise ValueError(f"sleeve must be 'core' or 'event', got {sleeve!r}")
 
 
-def variant_ledger_path(sleeve: str = "core") -> str:
+def variant_ledger_path(sleeve: str = "core", *, version: str = "v1") -> str:
     key = _normalize_sleeve(sleeve)
+    ver = str(version).strip().lower() or "v1"
+    art = s3_artifacts_dir(version=ver)
+    if ver == "v2":
+        return os.path.join(art, "s3_v2_variant_ledger.json")
     if key == "event":
-        return DEFAULT_VARIANT_LEDGER_EVENT
-    return DEFAULT_VARIANT_LEDGER_CORE
+        return os.path.join(art, "s3_variant_ledger_event.json")
+    return os.path.join(art, "s3_variant_ledger_core.json")
 
 
-def star_stack_path(sleeve: str = "core") -> str:
+def star_stack_path(sleeve: str = "core", *, version: str = "v1") -> str:
     key = _normalize_sleeve(sleeve)
+    ver = str(version).strip().lower() or "v1"
+    art = s3_artifacts_dir(version=ver)
+    if ver == "v2":
+        return os.path.join(art, "s3_v2_star_stack.json")
     if key == "event":
-        return DEFAULT_STAR_STACK_EVENT
-    return DEFAULT_STAR_STACK_CORE
+        return os.path.join(art, "s3_event_star_stack.json")
+    return os.path.join(art, "s3_core_star_stack.json")
 
 
-def hypothesis_order(sleeve: str = "core") -> tuple[str, ...]:
+def hypothesis_order(sleeve: str = "core", *, version: str = "v1") -> tuple[str, ...]:
+    ver = str(version).strip().lower() or "v1"
+    if ver == "v2":
+        return HYPOTHESIS_ORDER_V2
     key = _normalize_sleeve(sleeve)
     if key == "event":
         return HYPOTHESIS_ORDER_EVENT
@@ -339,6 +357,31 @@ def config_from_stack(
     if stack.get("SURPRISE_SIZING_STAR") not in (None, "None", ""):
         kwargs["surprise_sizing"] = bool(stack["SURPRISE_SIZING_STAR"])
 
+    # v2 portfolio STAR keys
+    for star_key, field in (
+        ("BOOK_MODE_STAR", "book_mode"),
+        ("WEIGHTING_STAR", "weighting"),
+        ("HMM_MODE_STAR", "hmm_mode"),
+        ("FORECAST_COL_STAR", "forecast_col"),
+        ("HMM_COL_STAR", "hmm_col"),
+    ):
+        raw = stack.get(star_key)
+        if raw not in (None, "None", ""):
+            kwargs[field] = str(raw)
+    if stack.get("BAND_FRAC_STAR") not in (None, "None", ""):
+        kwargs["band_frac"] = float(stack["BAND_FRAC_STAR"])
+    if stack.get("FORECAST_CAP_STAR") not in (None, "None", ""):
+        kwargs["forecast_cap"] = float(stack["FORECAST_CAP_STAR"])
+    if stack.get("HMM_GATE_THRESHOLD_STAR") not in (None, "None", ""):
+        kwargs["hmm_gate_threshold"] = float(stack["HMM_GATE_THRESHOLD_STAR"])
+    speeds = stack.get("SPEEDS_STAR")
+    if speeds not in (None, "None", ""):
+        kwargs["ewmac_speeds"] = tuple((int(a), int(b)) for a, b in speeds)
+    if stack.get("FAMILY_STAR") not in (None, "None", "") and "signal_family" not in kwargs:
+        fam = str(stack["FAMILY_STAR"]).strip().lower()
+        if fam in {"ewmac", "tsmom", "donchian", "both"}:
+            kwargs["signal_family"] = fam
+
     if hyp_overrides:
         kwargs.update(hyp_overrides)
 
@@ -359,8 +402,13 @@ def config_from_stack(
     return S3SimConfig.from_dict(kwargs)
 
 
-def load_variant_ledger(path: str | None = None, *, sleeve: str = "core") -> dict:
-    p = path or variant_ledger_path(sleeve)
+def load_variant_ledger(
+    path: str | None = None,
+    *,
+    sleeve: str = "core",
+    version: str = "v1",
+) -> dict:
+    p = path or variant_ledger_path(sleeve, version=version)
     if not os.path.isfile(p):
         return {"entries": [], "cumulative_arms": 0}
     with open(p, encoding="utf-8") as f:
@@ -372,8 +420,9 @@ def save_variant_ledger(
     path: str | None = None,
     *,
     sleeve: str = "core",
+    version: str = "v1",
 ) -> None:
-    p = path or variant_ledger_path(sleeve)
+    p = path or variant_ledger_path(sleeve, version=version)
     os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
     entries = payload.get("entries") or []
     payload["cumulative_arms"] = int(
@@ -384,9 +433,14 @@ def save_variant_ledger(
         f.write("\n")
 
 
-def _normalize_hyp_id(hyp_id: str, *, sleeve: str = "core") -> str:
+def _normalize_hyp_id(
+    hyp_id: str,
+    *,
+    sleeve: str = "core",
+    version: str = "v1",
+) -> str:
     key = str(hyp_id).strip().upper()
-    order = hypothesis_order(sleeve)
+    order = hypothesis_order(sleeve, version=version)
     if key not in order:
         raise KeyError(f"unknown hyp_id {hyp_id!r}; expected one of {order}")
     return key
@@ -396,15 +450,16 @@ def cumulative_trials_before(
     hyp_id: str,
     *,
     sleeve: str = "core",
+    version: str = "v1",
     path: str | None = None,
 ) -> int:
-    key = _normalize_hyp_id(hyp_id, sleeve=sleeve)
-    order = hypothesis_order(sleeve)
+    key = _normalize_hyp_id(hyp_id, sleeve=sleeve, version=version)
+    order = hypothesis_order(sleeve, version=version)
     idx = order.index(key)
     if idx == 0:
         return 0
     prior = set(order[:idx])
-    ledger = load_variant_ledger(path, sleeve=sleeve)
+    ledger = load_variant_ledger(path, sleeve=sleeve, version=version)
     total = 0
     for entry in ledger.get("entries") or []:
         eid = str(entry.get("hyp_id", "")).strip().upper()
@@ -417,8 +472,13 @@ def n_trials_local(configs: dict) -> int:
     return len(configs)
 
 
-def n_trials_ledger_total(*, sleeve: str = "core", path: str | None = None) -> int:
-    ledger = load_variant_ledger(path, sleeve=sleeve)
+def n_trials_ledger_total(
+    *,
+    sleeve: str = "core",
+    version: str = "v1",
+    path: str | None = None,
+) -> int:
+    ledger = load_variant_ledger(path, sleeve=sleeve, version=version)
     total = 0
     for entry in ledger.get("entries") or []:
         total += int(entry.get("n_arms", len(entry.get("arms", []))))
@@ -430,11 +490,12 @@ def n_trials_stack(
     configs: dict,
     *,
     sleeve: str = "core",
+    version: str = "v1",
     path: str | None = None,
 ) -> int:
-    return cumulative_trials_before(hyp_id, sleeve=sleeve, path=path) + n_trials_local(
-        configs
-    )
+    return cumulative_trials_before(
+        hyp_id, sleeve=sleeve, version=version, path=path
+    ) + n_trials_local(configs)
 
 
 def register_hypothesis_arms(
@@ -442,13 +503,14 @@ def register_hypothesis_arms(
     arm_names: Sequence[str],
     *,
     sleeve: str = "core",
+    version: str = "v1",
     overwrite: bool = False,
     path: str | None = None,
 ) -> dict:
     """Append or replace the ledger entry for a hypothesis screen."""
-    key = _normalize_hyp_id(hyp_id, sleeve=sleeve)
+    key = _normalize_hyp_id(hyp_id, sleeve=sleeve, version=version)
     arms = [str(a) for a in arm_names]
-    ledger = load_variant_ledger(path, sleeve=sleeve)
+    ledger = load_variant_ledger(path, sleeve=sleeve, version=version)
     entries: list[dict] = list(ledger.get("entries") or [])
     row = {"hyp_id": key, "arms": arms, "n_arms": len(arms)}
     replaced = False
@@ -463,10 +525,12 @@ def register_hypothesis_arms(
             break
     if not replaced:
         entries.append(row)
-    order = hypothesis_order(sleeve)
+    order = hypothesis_order(sleeve, version=version)
     entries.sort(
-        key=lambda e: order.index(_normalize_hyp_id(e["hyp_id"], sleeve=sleeve))
+        key=lambda e: order.index(
+            _normalize_hyp_id(e["hyp_id"], sleeve=sleeve, version=version)
+        )
     )
     ledger["entries"] = entries
-    save_variant_ledger(ledger, path, sleeve=sleeve)
+    save_variant_ledger(ledger, path, sleeve=sleeve, version=version)
     return ledger

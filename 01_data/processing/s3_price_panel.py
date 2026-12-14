@@ -58,7 +58,7 @@ def core_universe(label: str) -> dict[str, object]:
 
 _HERE = os.path.abspath(__file__)
 _PKG_ROOT = os.path.dirname(os.path.dirname(_HERE))
-DEFAULT_DATA_DIR = os.path.join(_PKG_ROOT, "data_files", "s3_trend")
+DEFAULT_DATA_DIR = os.path.join(_PKG_ROOT, "data_files", "s3_trend", "v1")
 
 _OHLC_COLS = ("date", "pair", "open", "high", "low", "close")
 
@@ -273,7 +273,8 @@ def add_realised_vol(panel: pd.DataFrame, window: int) -> pd.DataFrame:
     return pd.concat(parts, ignore_index=True)
 
 
-def s3_data_dir(root: str | None = None) -> str:
-    """``01_data/data_files/s3_trend`` under the repo root."""
+def s3_data_dir(root: str | None = None, *, version: str = "v1") -> str:
+    """``01_data/data_files/s3_trend/{version}`` under the repo root."""
+    ver = str(version).strip().lower() or "v1"
     base = root if root is not None else repo_root()
-    return os.path.join(base, "01_data", "data_files", "s3_trend")
+    return os.path.join(base, "01_data", "data_files", "s3_trend", ver)

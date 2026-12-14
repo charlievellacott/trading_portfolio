@@ -39,6 +39,7 @@ DEFAULT_CSV = os.path.join(
     "01_data",
     "data_files",
     "s3_trend",
+    "v1",
     "economic_calendar.csv",
 )
 DEFAULT_PARQUET = os.path.join(

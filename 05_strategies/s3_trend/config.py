@@ -19,7 +19,7 @@ except ImportError:  # fx_fetcher may land on a sibling branch
     )
 
 VALID_BAR = frozenset({"1d", "1h"})
-VALID_SIGNAL_FAMILY = frozenset({"tsmom", "donchian", "both"})
+VALID_SIGNAL_FAMILY = frozenset({"tsmom", "donchian", "both", "ewmac"})
 VALID_TSMOM_BLEND = frozenset(
     {"single_12m", "single_3m", "single_1m", "equal_blend"}
 )
@@ -33,6 +33,15 @@ VALID_CARRY_REFRESH = frozenset({"weekly", "monthly"})
 VALID_VALUE_REFRESH = frozenset({"monthly", "quarterly"})
 VALID_SPIKE_MODE = frozenset({"off", "pair_delever", "book_delever", "both"})
 VALID_EVENT_BAR = frozenset({"1d", "1h"})
+VALID_BOOK_MODE = frozenset({"ts", "cs"})
+VALID_WEIGHTING = frozenset({"equal", "inverse_vol", "hrp"})
+VALID_HMM_MODE = frozenset({"off", "gate", "scale"})
+DEFAULT_EWMAC_SPEEDS: tuple[tuple[int, int], ...] = (
+    (8, 32),
+    (16, 64),
+    (32, 128),
+    (64, 256),
+)
 
 
 @dataclass(frozen=True)
@@ -81,6 +90,19 @@ class S3SimConfig:
     event_bar: str = "1d"
     surprise_sizing: bool = False
 
+    # v2 portfolio path (None / unset → v1 pair/book simulator)
+    book_mode: str | None = None
+    weighting: str = "equal"
+    ewmac_speeds: tuple[tuple[int, int], ...] = DEFAULT_EWMAC_SPEEDS
+    forecast_cap: float = 2.0
+    forecast_col: str = "ewmac_blend"
+    hmm_mode: str = "off"
+    hmm_col: str = "hmm_trend_prob"
+    hmm_gate_threshold: float = 0.5
+    band_frac: float = 0.0
+    inv_vol_window: int = 60
+    hrp_window: int = 252
+
     def __post_init__(self) -> None:
         if self.bar not in VALID_BAR:
             raise ValueError(f"bar must be in {sorted(VALID_BAR)}")
@@ -128,6 +150,18 @@ class S3SimConfig:
             raise ValueError("cost_multiplier must be positive")
         if int(self.event_hold_bars) < 1:
             raise ValueError("event_hold_bars must be >= 1")
+        if self.book_mode is not None and self.book_mode not in VALID_BOOK_MODE:
+            raise ValueError(f"book_mode must be in {sorted(VALID_BOOK_MODE)} or None")
+        if self.weighting not in VALID_WEIGHTING:
+            raise ValueError(f"weighting must be in {sorted(VALID_WEIGHTING)}")
+        if self.hmm_mode not in VALID_HMM_MODE:
+            raise ValueError(f"hmm_mode must be in {sorted(VALID_HMM_MODE)}")
+        if float(self.forecast_cap) <= 0:
+            raise ValueError("forecast_cap must be positive")
+        if float(self.band_frac) < 0:
+            raise ValueError("band_frac must be >= 0")
+        if not self.ewmac_speeds:
+            raise ValueError("ewmac_speeds must be non-empty")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -140,4 +174,8 @@ class S3SimConfig:
             cleaned["pairs"] = tuple(cleaned["pairs"])
         if "tsmom_lookbacks" in cleaned and cleaned["tsmom_lookbacks"] is not None:
             cleaned["tsmom_lookbacks"] = tuple(int(x) for x in cleaned["tsmom_lookbacks"])
+        if "ewmac_speeds" in cleaned and cleaned["ewmac_speeds"] is not None:
+            cleaned["ewmac_speeds"] = tuple(
+                (int(a), int(b)) for a, b in cleaned["ewmac_speeds"]
+            )
         return cls(**cleaned)

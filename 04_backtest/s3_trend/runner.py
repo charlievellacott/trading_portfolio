@@ -11,7 +11,7 @@ from dataclasses import dataclass, field, replace
 import pandas as pd
 
 from strategies.s3_trend.config import S3SimConfig
-from strategies.s3_trend.engine import BookSimResult, simulate_book
+from strategies.s3_trend.engine import BookSimResult, simulate_book, simulate_portfolio
 from strategies.s3_trend.metrics import (
     PERIODS_PER_YEAR,
     PERIODS_PER_YEAR_1H,
@@ -97,6 +97,7 @@ def run_s3_backtest(
     date_mask: pd.Series | None = None,
     s1_weekly: pd.Series | None = None,
     s2_daily: pd.Series | None = None,
+    spy_daily: pd.Series | None = None,
     rates_df: pd.DataFrame | None = None,
     reer_df: pd.DataFrame | None = None,
     n_trials_local: int | None = None,
@@ -116,17 +117,35 @@ def run_s3_backtest(
         last = all_dates[min(int(all_dates.searchsorted(max(allowed))) + _TAIL_BARS, len(all_dates) - 1)]
         d = d.loc[d["date"] <= last].copy()
 
-    book = simulate_book(d, cfg, rates_df=rates_df, reer_df=reer_df)
+    if getattr(cfg, "book_mode", None) in {"ts", "cs"}:
+        book = simulate_portfolio(d, cfg)
+    else:
+        book = simulate_book(d, cfg, rates_df=rates_df, reer_df=reer_df)
     if allowed is not None:
         book = _slice_book(book, allowed)
     ppy = periods_per_year_from_index(
         pd.DatetimeIndex(book.returns_net.index), bar=str(cfg.bar)
     )
+    # Derive SPY daily from the panel when not supplied (ETF book).
+    spy = spy_daily
+    if spy is None and "pair" in d.columns and "close" in d.columns:
+        spy_panel = d.loc[d["pair"].astype(str).str.upper() == "SPY"]
+        if not spy_panel.empty:
+            sp = spy_panel.sort_values("date")
+            spy = (
+                pd.to_numeric(sp["close"], errors="coerce")
+                .pct_change(fill_method=None)
+            )
+            spy.index = pd.to_datetime(sp["date"])
+            spy = spy.dropna()
     m = metrics_from_returns_inference(
         book.returns_net,
         periods_per_year=ppy,
         n_trials_local=n_trials_local,
         n_trials_stack=n_trials_stack,
+        spy_daily=spy,
+        weights=book.weights if book.weights is not None else None,
+        target_ann_vol=float(cfg.vt_target_ann_vol) if cfg.book_vt else None,
     )
     gross_m = metrics_from_returns(book.returns_gross, periods_per_year=ppy)
     m["ann_sharpe_gross"] = gross_m["ann_sharpe"]

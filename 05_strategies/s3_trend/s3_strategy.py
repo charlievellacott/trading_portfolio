@@ -14,10 +14,10 @@ from strategies.s3_trend.config import S3SimConfig
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _REPO = repo_root()
 DEFAULT_STAR_STACK_CORE = os.path.join(
-    _REPO, "04_backtest", "s3_trend", "artifacts", "s3_core_star_stack.json"
+    _REPO, "04_backtest", "s3_trend", "v1", "artifacts", "s3_core_star_stack.json"
 )
 DEFAULT_STAR_STACK_EVENT = os.path.join(
-    _REPO, "04_backtest", "s3_trend", "artifacts", "s3_event_star_stack.json"
+    _REPO, "04_backtest", "s3_trend", "v1", "artifacts", "s3_event_star_stack.json"
 )
 
 

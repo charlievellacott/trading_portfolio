@@ -31,10 +31,14 @@ _SLEEVE_FILES = {
     "s3_event": "s3_event_star_stack.json",
 }
 
-# Generation folder under the sleeve (S2 live book is v1; S1/S3 stay flat).
+# Generation folder under the sleeve (S2/S3 live stacks are v1; S1 stays flat).
 _SLEEVE_VERSION_DIR = {
     "s2": "v1",
     "s2_coint": "v1",
+    "s3": "v1",
+    "s3_trend": "v1",
+    "s3_core": "v1",
+    "s3_event": "v1",
 }
 
 
