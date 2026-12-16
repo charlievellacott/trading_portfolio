@@ -1,5 +1,7 @@
 # Hypothesis Log
 
+> **SHELVED (2026-12-16).** v1 is shelved for poor Sortino (0.99) and Calmar (0.58) and about 3% CAGR in sealed OOS, despite a net Sharpe of 0.65 (bootstrap CI -0.20 to 1.49, `n_trials_stack=55`). This log is a frozen record and paper trading is stopped. The DECIDED statuses below describe what was frozen, not an endorsement to trade it. Evidence, reasons and revisit conditions: `02_research/s2_coint/s2_shelving.md`.
+
 ## Validation protocol (Option 4 — institutional hybrid)
 
 Purged expanding walk-forward on **research IS** (3 folds, 5-day embargo) → per-arm fold-val tables and boxplots → **discretionary STAR** at a typed freeze cell → full-IS report for the frozen arm → **one** sealed OOS tearsheet.

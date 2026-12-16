@@ -1,5 +1,7 @@
 # S2 v2 universe
 
+> Sleeve shelved 2026-12-16. Record only; see `02_research/s2_coint/s2_shelving.md`.
+
 Point-in-time S&P 500 names from `data.ingestion.sp500_universe.constituents_on_or_before`.
 Prices from `data.ingestion.equity_fetcher.fetch_ohlcv` with `auto_adjust=False` and `split_adjust=True`: split-adjusted, dividend-unadjusted. A raw split is not a cointegration break. Dividends stay in the close.
 GICS industry from `data.ingestion.equity_gics.fetch_yahoo_gics` (**current** Yahoo labels, not historical). That is classification look-ahead. There is no PIT GICS source in this repo.

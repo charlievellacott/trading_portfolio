@@ -1,6 +1,10 @@
 # S2 cointegration — algorithm notes
 
-## v2 research book (current)
+## Status: shelved (2026-12-16)
+
+S2 cointegration is shelved in both versions. v1 (Universe E) is shelved for poor Sortino and Calmar and about 3% CAGR in sealed OOS despite a Sharpe of 0.65. v2 is shelved because H-001 showed no edge (full-IS Sharpe about 0 on every arm). Paper trading is stopped and the code and artifacts are frozen for reference. Everything below is a record, not live guidance. See `02_research/s2_coint/s2_shelving.md`.
+
+## v2 research book (shelved; record only)
 
 v2 is not the v1 paper recipe. Paper stays on the v1 star stack (Universe E, 1-day, frozen REIT pairs, Kalman, exit at 0).
 
@@ -69,7 +73,9 @@ The notes below this section are the v1 / shared metric glossary. Where they dis
 - **Alpaca `shortable` vs `easy_to_borrow`.** Gate is `shortable` (broker will take the short). `easy_to_borrow` is the ETB list; HTB names can be shortable but not ETB. Displayed in H-001, not a gate. Universes in `SKIP_SHORTABILITY_UNIVERSES` (currently `F`) are not queried.
 - Overlay check: compound IS daily book returns to S1 Monday–Monday weeks and correlate vs `01_data/data_files/s1_equities/s1_period_returns.parquet` (exported from `09_oos_tearsheet.ipynb`). Missing file → `corr_to_s1` is NaN.
 
-## Live paper (hardcoded STAR)
+## Live paper (hardcoded STAR) — STOPPED, historical record
+
+Paper trading was stopped when the sleeve was shelved on 2026-12-16. The notes below describe how it ran.
 
 - Frozen recipe is `04_backtest/s2_coint/v1/artifacts/s2_star_stack.json` (see `01_star_tearsheet.ipynb`). Paper runner: `07_execution/s2_coint/s2_paper_runner.py`. Dedicated Alpaca paper account (100% of that account equity). Credentials: `S2_ALPACA_API_KEY` / `S2_ALPACA_SECRET_KEY` in `config/credentials.env` (same file as S1; **never** falls back to S1 keys). Logs: `07_execution/s2_coint/logs/s2_paper_YYYYMMDD.txt` (not the S1 log dir). Live ledger: `09_performance/cache/live_s2/`. Cache: `05_strategies/s2_coint/cache/` (`S2_CACHE_DIR` override).
 - Clock: fill morning of `t+1`. Features from last completed close `t` (drop any `date >= fill_date`). Wait until 09:28 ET, then DAY market deltas. When ATR exit is on, stop is evaluated on **spread close** at `t` (same decision clock; no resting/intrabar H/L stop). `--dry-run` prints orders and does not submit.
