@@ -1,1046 +1,264 @@
 pair_id,ticker_y,ticker_x,pvalue,tstat,discovery_half_life,n_is_bars,is_end,eligible,sector_y,sector_x,industry_y,industry_x,same_industry,same_sector
 DGX|A,DGX,A,0.004560473556639109,-4.135397755247182,12.738120668436583,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-A|DHR,A,DHR,0.26615078833163797,-2.529651373937295,12.498683650798206,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
+DHR|A,DHR,A,0.058402310963159655,-3.273980231051806,9.832708237075899,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 A|IDXX,A,IDXX,0.24038792258445257,-2.591209926396515,13.04702171575875,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 A|ILMN,A,ILMN,0.38831671063594875,-2.270589027223429,14.644403481252212,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 LH|A,LH,A,0.5293524231299673,-1.9985101912622858,7.0863309314467156,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 MTD|A,MTD,A,0.1210381780543675,-2.9560003081447617,9.443948167756451,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-TMO|A,TMO,A,0.13509846462868308,-2.9030021507208836,10.785928629286254,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|A,WAT,A,8.76887779113901e-05,-5.146686543239871,13.836858341888316,4395,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-DGX|DHR,DGX,DHR,0.7330317412492005,-1.5708583228265578,16.50147014792971,5132,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
+DGX|DHR,DGX,DHR,0.6763674698200686,-1.7011758391959126,16.430724364791438,5132,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 DGX|IDXX,DGX,IDXX,0.31398941052333496,-2.423109324762168,15.240266316418822,5132,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 DGX|ILMN,DGX,ILMN,0.008291556917361937,-3.9558990682092907,10.579126992012238,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 DGX|LH,DGX,LH,0.05804314801694828,-3.2764687250531614,7.4567215610650734,5132,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 DGX|MTD,DGX,MTD,0.7219065573002601,-1.597589005817242,17.9103418653946,4901,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-DGX|TMO,DGX,TMO,0.2037643625612766,-2.688438579338088,15.51353988059005,5132,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|DGX,WAT,DGX,0.2459781023696469,-2.5775494019109444,11.610253228583758,5132,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-DHR|IDXX,DHR,IDXX,0.38239480803478965,-2.2823449223943397,16.035077396438865,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-DHR|ILMN,DHR,ILMN,0.07262962521627683,-3.184086504676401,9.873419016525231,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-DHR|LH,DHR,LH,0.00830377726645091,-3.9554439818003795,14.59195919365458,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-DHR|MTD,DHR,MTD,0.10426418122528786,-3.025516206482422,12.658256118988257,4901,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-DHR|TMO,DHR,TMO,0.6586219841847947,-1.7394884796812897,12.547210049070216,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|DHR,WAT,DHR,0.24157853101094634,-2.5882852975363053,13.72340130259616,5405,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
+DHR|IDXX,DHR,IDXX,0.5289592314053221,-1.9992667208306878,12.185411774263615,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
+DHR|ILMN,DHR,ILMN,0.06264757263635327,-3.2454671215690083,9.82717507380812,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
+DHR|LH,DHR,LH,0.03028505616050992,-3.524492707956977,10.139417618854774,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
+DHR|MTD,DHR,MTD,0.0851148751678677,-3.116099157545683,9.559250093270506,4901,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 IDXX|ILMN,IDXX,ILMN,0.1893489888511814,-2.7289232169225426,13.754613409695345,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 LH|IDXX,LH,IDXX,0.0065003076340464875,-4.030202717418358,15.531109592958144,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 MTD|IDXX,MTD,IDXX,0.0479338385365132,-3.3522816180780963,10.805903707206133,4901,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-TMO|IDXX,TMO,IDXX,0.19903384130762614,-2.701516152560789,12.838656993592108,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|IDXX,WAT,IDXX,0.04995190341353471,-3.3361638733723566,14.364332635355735,5405,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 LH|ILMN,LH,ILMN,0.00028549451350072763,-4.868228414321941,10.056292737157834,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 ILMN|MTD,ILMN,MTD,0.25602409013815913,-2.5534357307969238,12.005182857474189,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-TMO|ILMN,TMO,ILMN,0.2111804563971374,-2.6683160086763515,13.038299148198124,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|ILMN,WAT,ILMN,0.09838410527147423,-3.051872428571375,13.505760907738686,4221,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 LH|MTD,LH,MTD,0.13705149798604632,-2.8959599433423078,14.303017314741838,4901,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-LH|TMO,LH,TMO,0.03832073150772721,-3.437813827440056,12.729169956303611,5628,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|LH,WAT,LH,0.012977979336512489,-3.814158316470708,11.586790286556685,5405,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-MTD|TMO,MTD,TMO,4.8475699837984316e-05,-5.2811196720059534,10.914010413581408,4901,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|MTD,WAT,MTD,0.08234524985711428,-3.130470732225507,12.5387893558614,4901,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
-WAT|TMO,WAT,TMO,0.14892293492942976,-2.8546201979244765,10.860437281531341,5405,2017-05-09,True,Healthcare,Healthcare,Diagnostics & Research,Diagnostics & Research,True,True
 AAL|ALK,AAL,ALK,0.5707956479019436,-1.9181071384053698,16.298058848507804,2924,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
 AAL|DAL,AAL,DAL,0.041586100853893304,-3.4069342862941374,9.930174294732515,2523,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-AAL|LUV,AAL,LUV,0.4672772870524696,-2.117396619979644,12.29700385412261,2924,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-UAL|AAL,UAL,AAL,0.5332665472194792,-1.9909741797011213,9.714521540980176,2834,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
 DAL|ALK,DAL,ALK,0.1612143903216724,-2.8141806787260943,14.60895326504412,2523,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-LUV|ALK,LUV,ALK,0.37623702725777924,-2.294626764040999,11.362774586331316,5628,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-UAL|ALK,UAL,ALK,0.3150213089096492,-2.4208997622990553,15.197579836693206,2834,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-DAL|LUV,DAL,LUV,0.10418981196640248,-3.0258424465171365,12.094815476226286,2523,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-UAL|DAL,UAL,DAL,0.41646021700158825,-2.215354490970975,11.201435375141777,2523,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-UAL|LUV,UAL,LUV,0.2593272892620606,-2.5456222088664764,11.40754046347219,2834,2017-05-09,True,Industrials,Industrials,Airlines,Airlines,True,True
-APTV|AAP,APTV,AAP,0.27133863904528405,-2.5176550159195425,14.10085297578382,1376,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
 AAP|AZO,AAP,AZO,0.3197044434970221,-2.4109118107060974,14.266170776281223,3887,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
 AAP|BWA,AAP,BWA,0.040799450337596896,-3.414182700702071,11.701145015955591,3887,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
 AAP|GPC,AAP,GPC,0.1512762170025565,-2.8467031964012346,13.795954731409493,3887,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-AAP|GT,AAP,GT,0.05374699331453854,-3.307250716313146,11.765247073570782,3887,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-AAP|LKQ,AAP,LKQ,0.06971726236384011,-3.201260470836491,11.190534678539425,3422,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-AAP|ORLY,AAP,ORLY,0.03284183186440759,-3.494993051129848,13.736560798383156,3887,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-APTV|AZO,APTV,AZO,0.3502753931539558,-2.3471518452857647,12.968245725673937,1376,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-APTV|BWA,APTV,BWA,0.4795740087895146,-2.0938660036069185,10.950074616232943,1376,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-GPC|APTV,GPC,APTV,0.1993145772007101,-2.7007345826635323,12.818589572169268,1376,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-APTV|GT,APTV,GT,0.02693129741243054,-3.566592155789701,11.166555426689124,1376,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-LKQ|APTV,LKQ,APTV,0.44721332316655854,-2.1558890149795964,8.282813103747706,1376,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-APTV|ORLY,APTV,ORLY,0.32387085909409785,-2.4020791866313114,12.239415374903222,1376,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
 BWA|AZO,BWA,AZO,0.16451235666547037,-2.8036933776984294,13.026503307231502,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
 GPC|AZO,GPC,AZO,0.07370978775419484,-3.1778557073868483,14.84702732933531,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-GT|AZO,GT,AZO,0.6508454576033251,-1.7559837639153526,15.804720350223926,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-LKQ|AZO,LKQ,AZO,0.3543591530818742,-2.3388019035056438,12.605083439307572,3422,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-ORLY|AZO,ORLY,AZO,0.24788360869561532,-2.572933570846114,6.712941188902831,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
 GPC|BWA,GPC,BWA,0.13401113508465268,-2.90695446078598,11.0349826468504,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-GT|BWA,GT,BWA,0.6242962860488804,-1.811138144241739,16.737203800282167,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-BWA|LKQ,BWA,LKQ,0.21717782461216156,-2.6523619688467686,11.75230315830468,3422,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-ORLY|BWA,ORLY,BWA,0.33322715634222466,-2.3824173001380675,12.059769058215938,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-GT|GPC,GT,GPC,0.610955137985053,-1.8382670378569912,18.570750823406886,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-LKQ|GPC,LKQ,GPC,0.6208030134987669,-1.8182760420385697,12.773925166159657,3422,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-GPC|ORLY,GPC,ORLY,0.20815250222832277,-2.67647769369575,14.43808696057813,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-GT|LKQ,GT,LKQ,0.3510094741128447,-2.345648268161235,12.469712980506893,3422,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-GT|ORLY,GT,ORLY,0.6565751395723852,-1.7438465760130406,17.21227513483623,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
-LKQ|ORLY,LKQ,ORLY,0.5187690725176469,-2.0188452608192082,9.422408344224099,3422,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Parts,Auto Parts,True,True
 ABBV|AMGN,ABBV,AMGN,0.0018533983520679824,-4.3889377668428615,10.415285089459744,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BIIB|ABBV,BIIB,ABBV,0.2771795898922571,-2.5042915868703552,10.733079265227893,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BMY|ABBV,BMY,ABBV,0.20719797130366602,-2.6790659267729557,15.810047353224054,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-GILD|ABBV,GILD,ABBV,0.014101376191231524,-3.7871160288141335,10.425020134670419,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
+ABBV|GILD,ABBV,GILD,0.8543502295425409,-1.2134258222488574,8.976951531477852,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
 ABBV|JNJ,ABBV,JNJ,0.43129014823646816,-2.1865881033648136,10.14721662417631,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-ABBV|LLY,ABBV,LLY,0.04218570838555118,-3.4014858245469846,11.840603425153013,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
 ABBV|MRK,ABBV,MRK,0.04062833436540497,-3.415774856817042,9.905364390941354,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-PFE|ABBV,PFE,ABBV,0.023984831083665177,-3.6074715588680912,10.515199707403973,1096,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-AMGN|BIIB,AMGN,BIIB,0.15510879045035048,-2.8339910560331485,8.4328205705919,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BMY|AMGN,BMY,AMGN,0.5757297487939452,-1.9084210097652787,13.278738384732522,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-AMGN|GILD,AMGN,GILD,0.2896960343306945,-2.4761314209425938,13.643695454193523,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
+AMGN|GILD,AMGN,GILD,0.3598675898495959,-2.3275937353053138,13.753322790884749,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
 JNJ|AMGN,JNJ,AMGN,0.2635357305481701,-2.535745661450294,15.971079086461103,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-LLY|AMGN,LLY,AMGN,0.19576909732963194,-2.7106573244830847,13.28621414472862,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
 MRK|AMGN,MRK,AMGN,0.3022356809014692,-2.4485130154852146,12.32991745312951,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-PFE|AMGN,PFE,AMGN,0.16761404596425422,-2.793959997365128,8.981925378857774,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BMY|BIIB,BMY,BIIB,0.5611874539352671,-1.9368885353513716,10.104852997311001,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BIIB|GILD,BIIB,GILD,0.1977317678269564,-2.7051503463218536,13.419632504282527,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-JNJ|BIIB,JNJ,BIIB,0.0776960175127841,-3.155468369464663,13.125553162922982,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-LLY|BIIB,LLY,BIIB,0.15482309331690597,-2.83493111037487,13.142442913573575,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-MRK|BIIB,MRK,BIIB,0.29203250278396814,-2.470942293705487,13.045670330905018,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-PFE|BIIB,PFE,BIIB,0.24234645350871548,-2.5864033695404545,9.191268466167202,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BMY|GILD,BMY,GILD,0.3177128901602724,-2.4151514013445485,11.85794751346375,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BMY|JNJ,BMY,JNJ,0.604741673576247,-1.8507865964929293,14.125441280657155,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-LLY|BMY,LLY,BMY,0.03370120109035113,-3.4855153811038675,11.283585479694938,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-MRK|BMY,MRK,BMY,0.03488667135205024,-3.4727715924400773,10.132865910548476,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-PFE|BMY,PFE,BMY,0.08838692552908695,-3.0995813396902863,15.048301213282517,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-JNJ|GILD,JNJ,GILD,0.06417875757961379,-3.235565228319343,11.568265520926092,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-LLY|GILD,LLY,GILD,0.02203104900635342,-3.637039188494211,12.935448402291186,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-MRK|GILD,MRK,GILD,0.2164391715741225,-2.6543121374446477,12.26157592600199,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-PFE|GILD,PFE,GILD,0.04944463983562898,-3.340164045457004,12.330142586218935,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-LLY|JNJ,LLY,JNJ,0.2109294934786421,-2.668989686229237,16.155393131140062,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
+JNJ|GILD,JNJ,GILD,0.07352218617826309,-3.1789326542119505,11.598357550891398,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
+MRK|GILD,MRK,GILD,0.23634855935348853,-2.601195393261472,12.733113881898717,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
 MRK|JNJ,MRK,JNJ,0.3722356165884969,-2.302641147254476,12.039297056196732,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-PFE|JNJ,PFE,JNJ,0.36671111928927724,-2.3137519639987802,14.813351294262452,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-LLY|MRK,LLY,MRK,0.023136481425906266,-3.6200441424756105,14.06651890188098,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-LLY|PFE,LLY,PFE,0.07245717691219827,-3.1850880398251507,8.524670377343599,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-PFE|MRK,PFE,MRK,0.039219496218055254,-3.4291011982075963,18.311339076631366,5628,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - General,Drug Manufacturers - General,True,True
-BSX|ABT,BSX,ABT,0.4285535240482965,-2.191882272810609,12.925024000062358,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
+BSX|ABT,BSX,ABT,0.4391848468129279,-2.1713466726578825,12.280354409168696,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
 ABT|EW,ABT,EW,0.523903170684874,-2.008987454966933,12.761592731722356,4307,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
 MDT|ABT,MDT,ABT,0.09413133612146357,-3.0716910637498507,11.943970144586649,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-SYK|ABT,SYK,ABT,0.6267307376585654,-1.8061485836783626,9.779939512467903,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-ZBH|ABT,ZBH,ABT,0.11738174211679625,-2.9705139514916055,11.044719749954913,3972,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-BSX|EW,BSX,EW,0.8225774106840131,-1.3233540049858519,10.709989916754171,4307,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-MDT|BSX,MDT,BSX,0.2341156979606454,-2.606757958774308,9.80953826051226,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-BSX|SYK,BSX,SYK,0.3838461472564481,-2.2794589013880313,12.937593090074278,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-ZBH|BSX,ZBH,BSX,0.5488466751279796,-1.9608738551611453,11.048484588863232,3972,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
+BSX|EW,BSX,EW,0.9427733662550322,-0.7345970767547715,9.968019493126976,4307,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
+MDT|BSX,MDT,BSX,0.031097499156643896,-3.5148964822378166,9.959627129880708,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
 MDT|EW,MDT,EW,0.4075701513785383,-2.2327005979069865,10.947314314326714,4307,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-SYK|EW,SYK,EW,0.019935007712030838,-3.6714039402103724,12.239300929622623,4307,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-ZBH|EW,ZBH,EW,0.32513745184988047,-2.3994037094069824,11.521002950304826,3972,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-MDT|SYK,MDT,SYK,0.07305981836310939,-3.1815962450985107,12.712997591146499,5628,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-ZBH|MDT,ZBH,MDT,0.019500156701112367,-3.6789249206605894,11.628489181808126,3972,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
-ZBH|SYK,ZBH,SYK,0.24674189990400575,-2.5756967767689427,12.055550495953138,3972,2017-05-09,True,Healthcare,Healthcare,Medical Devices,Medical Devices,True,True
 CTSH|ACN,CTSH,ACN,0.4618620797263509,-2.127770363686635,11.710103277521444,3976,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-ACN|DXC,ACN,DXC,0.7052408058966305,-1.636499648706227,8.508352669501937,3976,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
 ACN|FIS,ACN,FIS,0.5529959375430259,-1.9528251789514426,11.088113225376178,3976,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-IBM|ACN,IBM,ACN,0.340270078675837,-2.3677652039692525,10.295991431512732,3976,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
+IBM|ACN,IBM,ACN,0.3402700786758448,-2.3677652039692365,10.295991431512787,3976,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
 ACN|IT,ACN,IT,1.1161738247874958e-06,-6.075070203015811,8.42272504925668,3976,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-CTSH|DXC,CTSH,DXC,0.078015512004699,-3.153713527901205,10.99699875662343,4753,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
 CTSH|FIS,CTSH,FIS,0.44024689292496827,-2.169299582422574,12.148148172889414,3996,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-IBM|CTSH,IBM,CTSH,0.05218139401502538,-3.3189688253325054,18.89517722671169,4753,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
+IBM|CTSH,IBM,CTSH,0.39721150587208687,-2.253025720647006,12.638320740697738,4753,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
 CTSH|IT,CTSH,IT,0.0019815478399973522,-4.370711472378079,12.607566913381568,4753,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-FIS|DXC,FIS,DXC,0.3979342695213684,-2.251603247397501,10.218152367057476,3996,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-IBM|DXC,IBM,DXC,0.7696298673902459,-1.4777363086121917,11.978304015337809,5628,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-IT|DXC,IT,DXC,0.4827005028906276,-2.087886699480917,13.473848095676349,5628,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-IBM|FIS,IBM,FIS,0.7840546656798731,-1.4383815170040013,13.538985958082081,3996,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
+IBM|FIS,IBM,FIS,0.7840546656798721,-1.4383815170040042,13.538985958082113,3996,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
 FIS|IT,FIS,IT,0.6550951682103472,-1.7469903068667438,11.74202382549182,3996,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-IBM|IT,IBM,IT,0.528604247138563,-1.9999496613294823,16.940574190986883,5628,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
-ADP|ADBE,ADP,ADBE,0.14557371186978785,-2.866040232480904,10.91142979703849,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
+IBM|IT,IBM,IT,0.5745140206421346,-1.910810362578603,11.741796152000958,5628,2017-05-09,True,Technology,Technology,Information Technology Services,Information Technology Services,True,True
+ADP|ADBE,ADP,ADBE,0.602923291129934,-1.854437567434883,8.911698479356337,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
 ADBE|ADSK,ADBE,ADSK,0.4057844175232612,-2.2361953101185406,14.136064719276126,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
 ADBE|CRM,ADBE,CRM,0.1772826552891476,-2.7643769508088845,10.218162712580503,3243,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
 INTU|ADBE,INTU,ADBE,0.03214935525823379,-3.502784391246968,9.135003381469604,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-PAYX|ADBE,PAYX,ADBE,0.04083745761375935,-3.4138298181629274,11.066935005949478,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-ADBE|ROP,ADBE,ROP,0.3995661104556551,-2.248394076936853,12.72035027318965,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-ADP|ADSK,ADP,ADSK,0.12069852885946325,-2.9573348043996086,12.830998846559421,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-CRM|ADP,CRM,ADP,0.11495743495153532,-2.980321658224117,9.274653300058915,3243,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-ADP|INTU,ADP,INTU,0.12931609881694678,-2.924290120614887,8.308493584610153,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-PAYX|ADP,PAYX,ADP,0.26525835742272497,-2.531727523599093,13.731667159446612,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-ADP|ROP,ADP,ROP,0.20920491001857855,-2.6736326477160772,7.8720641754886564,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
+ADP|ADSK,ADP,ADSK,0.5399337521992438,-1.9781150377030559,10.780222784748046,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
+CRM|ADP,CRM,ADP,0.08038744915734364,-3.140858976002189,9.33322998537052,3243,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
+INTU|ADP,INTU,ADP,0.5122279586563157,-2.031388622325399,8.592223391317017,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
 ADSK|CRM,ADSK,CRM,0.060091528439224266,-3.26244006897886,14.942210092555129,3243,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
 INTU|ADSK,INTU,ADSK,0.32413453687858407,-2.4015218432506495,11.441764127557104,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-PAYX|ADSK,PAYX,ADSK,0.006497994214693245,-4.030310106891579,11.352958481451637,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-ROP|ADSK,ROP,ADSK,0.1902549441944258,-2.7263216704689825,8.207494893994472,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
 INTU|CRM,INTU,CRM,0.13790402744985114,-2.8929083805787905,14.100211587591012,3243,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-CRM|PAYX,CRM,PAYX,0.4313184325360247,-2.186533416333703,8.120984287093279,3243,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-ROP|CRM,ROP,CRM,0.05194647466084714,-3.320751905988264,15.067493600260246,3243,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-PAYX|INTU,PAYX,INTU,0.12775747411664928,-2.930145512127855,15.308775652109164,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-INTU|ROP,INTU,ROP,0.1550122658872784,-2.834308525104037,14.626608849644795,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
-PAYX|ROP,PAYX,ROP,0.1471168721646387,-2.8607557757849027,11.421522149132093,5628,2017-05-09,True,Technology,Technology,Software - Application,Software - Application,True,True
 ADI|AMD,ADI,AMD,0.0800117854267614,-3.1428748622257365,11.410164768952662,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 ADI|AVGO,ADI,AVGO,0.117051267182671,-2.9718420469926756,12.518969539723123,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 INTC|ADI,INTC,ADI,0.004830419315442799,-4.118557432929853,10.995524847474329,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 ADI|MCHP,ADI,MCHP,0.16866373794665185,-2.790693622669562,13.604404988416679,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 MU|ADI,MU,ADI,0.1885371553435093,-2.7312613571111974,14.319585216133609,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-ADI|NVDA,ADI,NVDA,0.04752078725257933,-3.3556493554282705,9.14342959835889,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-ADI|QCOM,ADI,QCOM,0.06565456235862864,-3.2261995523879134,14.387018599613443,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-ADI|SWKS,ADI,SWKS,0.04319672698250325,-3.3924434831539756,12.52703006790214,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-ADI|TXN,ADI,TXN,0.0012911048829449226,-4.48601484065825,11.999492507055587,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 AMD|AVGO,AMD,AVGO,0.847745387672948,-1.237718869113388,17.071923612511302,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 INTC|AMD,INTC,AMD,0.0020354922572181733,-4.363364161209564,15.264969962768927,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 MCHP|AMD,MCHP,AMD,0.4358214452874237,-2.1778345977914912,9.74574497011243,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 MU|AMD,MU,AMD,0.15875602440453218,-2.8220939989149842,17.323873596165573,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-NVDA|AMD,NVDA,AMD,0.44713473420763283,-2.1560401445015676,14.434184108147617,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-QCOM|AMD,QCOM,AMD,0.3949657618817532,-2.257449928839343,14.222216615401017,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-AMD|SWKS,AMD,SWKS,0.4068241761249378,-2.2341600407347024,14.775745407262653,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-TXN|AMD,TXN,AMD,0.029637409666615648,-3.5323008819429016,12.409098990287074,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 INTC|AVGO,INTC,AVGO,0.04881668425785585,-3.3451630533626697,14.556951489919253,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 MCHP|AVGO,MCHP,AVGO,0.26961366068922027,-2.5216302690233556,12.944914845340582,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 MU|AVGO,MU,AVGO,0.7730440333193882,-1.4685747552441033,14.16705717683147,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-AVGO|NVDA,AVGO,NVDA,0.6693702948269571,-1.716400372354357,10.54354885001491,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-QCOM|AVGO,QCOM,AVGO,0.6735769877587624,-1.7072665509597718,13.276460957020442,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-SWKS|AVGO,SWKS,AVGO,0.31809446871742364,-2.414338206078989,9.504234209696408,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-TXN|AVGO,TXN,AVGO,0.09058236466589564,-3.0887617492396164,15.918812522177479,1953,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 INTC|MCHP,INTC,MCHP,0.03174250580597019,-3.50742872786577,10.993949580591057,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 INTC|MU,INTC,MU,0.09018367080190198,-3.0907114496467107,13.138887080278392,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-INTC|NVDA,INTC,NVDA,0.004561069131637578,-4.135359610545865,9.080936421629687,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-INTC|QCOM,INTC,QCOM,0.013227064432648228,-3.8079884474446994,13.9902724922415,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-INTC|SWKS,INTC,SWKS,0.025624670491025712,-3.584219653154512,10.328547189138257,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-INTC|TXN,INTC,TXN,0.0001131033548635493,-5.087924292342924,8.5585166772301,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
 MU|MCHP,MU,MCHP,0.24021085322379748,-2.5916455969698298,15.733236275839555,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-MCHP|NVDA,MCHP,NVDA,0.02912054866751561,-3.538637445340215,7.5768381734405015,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-MCHP|QCOM,MCHP,QCOM,0.1592661671410145,-2.8204450025356445,10.939261474936126,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-MCHP|SWKS,MCHP,SWKS,0.602291301861314,-1.8557051556046227,9.85226878271307,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-TXN|MCHP,TXN,MCHP,0.16297072137278268,-2.8085776356867616,11.444752583044108,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-MU|NVDA,MU,NVDA,0.6268679942415001,-1.8058668892737064,12.446475390508777,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-MU|QCOM,MU,QCOM,0.2301365612881287,-2.616749027164971,12.998624387363366,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-MU|SWKS,MU,SWKS,0.16674110913138857,-2.796686911383068,12.455332574428766,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-MU|TXN,MU,TXN,0.2646610825042204,-2.533119113718009,11.076289811239242,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-QCOM|NVDA,QCOM,NVDA,0.0005063925343550005,-4.7270011834293575,12.50419837764766,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-NVDA|SWKS,NVDA,SWKS,0.607380480900997,-1.8454781029398049,15.443856985790383,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-TXN|NVDA,TXN,NVDA,0.18977379494291924,-2.7277023382163446,10.019992264800107,4604,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-QCOM|SWKS,QCOM,SWKS,0.7178405106131392,-1.6072020358002388,11.917872421643931,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-TXN|QCOM,TXN,QCOM,0.08683515263338915,-3.107354762274126,11.34213609328119,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-TXN|SWKS,TXN,SWKS,0.13635464256443974,-2.898464365813835,10.10875237935187,5628,2017-05-09,True,Technology,Technology,Semiconductors,Semiconductors,True,True
-ADM|TSN,ADM,TSN,0.5528380117465075,-1.9531318003510731,12.349708208763111,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Farm Products,Farm Products,True,True
 AEP|AEE,AEP,AEE,0.6852355571108326,-1.681643193986203,15.967735061569039,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|CMS,AEE,CMS,0.6689192912411783,-1.717376263839813,17.37366622723207,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|CNP,AEE,CNP,0.6742418638211718,-1.7058176811163135,10.830957805030648,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEE|D,AEE,D,0.6462467424354863,-1.7656611495336596,11.924943968671238,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|DTE,AEE,DTE,0.6697640091282611,-1.7155479194245788,14.156887548676861,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|AEE,DUK,AEE,0.30991589246366824,-2.431863679684147,14.106968173734872,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+AEE|DTE,AEE,DTE,0.6697640091282508,-1.7155479194246008,14.156887548676929,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEE|ED,AEE,ED,0.7227909948928296,-1.5954872359179388,14.793014496923913,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEE|EIX,AEE,EIX,0.6413129900878727,-1.7759829301692394,12.847378755445753,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEE|ES,AEE,ES,0.6650242657576692,-1.7257780312150788,10.473647863026574,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|AEE,ETR,AEE,0.6009801704251366,-1.8583327511215526,13.645568073274887,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EXC|AEE,EXC,AEE,0.353282060441124,-2.341000772700765,17.70612467303628,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|AEE,FE,AEE,0.6927892212076358,-1.6647819366141063,13.916960348312319,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEE|LNT,AEE,LNT,0.6157729960942017,-1.8285104586317737,11.038940000800627,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|NEE,AEE,NEE,0.6673603078534761,-1.7207447114455763,17.869346422957253,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|PCG,AEE,PCG,0.6662972972075136,-1.7230371926333947,14.789314978262574,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|PEG,AEE,PEG,0.6825051070659648,-1.6876865654500701,14.767013460539568,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|PNW,AEE,PNW,0.7792288893841268,-1.451740265140471,10.574888730760422,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|PPL,AEE,PPL,0.6693444889544389,-1.7164562289780911,10.688730077524289,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|AEE,SO,AEE,0.5442731567148692,-1.9697286438761494,16.811474764856765,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEE|WEC,AEE,WEC,0.6691644865137526,-1.7168457844746958,10.556963847766916,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|AEE,XEL,AEE,0.4909799650261965,-2.072054286760928,21.545828807006952,4869,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|CMS,AEP,CMS,0.3628393946502987,-2.321571973352922,9.969242349790735,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|AEP,CNP,AEP,0.05957490512560845,-3.2659412681349203,8.769358741466922,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEP|D,AEP,D,0.44222121403430514,-2.1654959998262795,10.922003890028478,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|DTE,AEP,DTE,0.2110636515732246,-2.6686294942479654,16.596204051819985,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|AEP,DUK,AEP,0.46450268641668035,-2.122710717209701,9.424670105130536,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+AEP|DTE,AEP,DTE,0.21106365157322432,-2.6686294942479667,16.596204051819935,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 ED|AEP,ED,AEP,0.48908010756610465,-2.075687324509928,10.393115554547219,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEP|EIX,AEP,EIX,0.3521010609673629,-2.3434145737614487,12.549155400389692,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEP|ES,AEP,ES,0.4690446524826011,-2.114012740570947,12.160352162378683,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|ETR,AEP,ETR,0.6309726594285577,-1.797423740343534,16.241130442581692,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEP|EXC,AEP,EXC,0.6031364847115518,-1.8540098089770125,13.646108141909114,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|AEP,FE,AEP,0.5048762391707862,-2.0454694082919196,12.556633748403607,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 AEP|LNT,AEP,LNT,0.02918262975568316,-3.537871298061308,11.665005038571561,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|NEE,AEP,NEE,0.3737369700193315,-2.299630913067575,15.570573487940246,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|PCG,AEP,PCG,0.4617257818733285,-2.1280315855338587,13.333655260490328,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|PEG,AEP,PEG,0.5039461550067823,-2.0472497777786636,13.188830563280325,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|AEP,PNW,AEP,0.20592536871349376,-2.682528261258121,10.394627867124047,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|PPL,AEP,PPL,0.5313279355047038,-1.9947078080878125,14.226626134805105,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|SO,AEP,SO,0.5764993091039561,-1.9069075858393438,14.266016598417611,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-AEP|WEC,AEP,WEC,0.25047012125593515,-2.5667000859261155,11.399935656699885,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|AEP,XEL,AEP,0.28142054190153065,-2.494679533722099,13.780470261418408,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|CMS,CNP,CMS,0.01770385076234292,-3.7116327688822364,7.825801035709864,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|D,CMS,D,0.8026883079654995,-1.384763049517212,18.394131501720853,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|DTE,CMS,DTE,0.73229196392003,-1.57265611011382,18.053283122557232,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|CMS,DUK,CMS,0.3558027576572913,-2.3358585900127493,13.173507245385858,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|CMS,ED,CMS,0.602272929435987,-1.855741995233056,10.586932339204957,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|EIX,CMS,EIX,0.7801783279954966,-1.4491278747309808,22.016750385209644,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|ES,CMS,ES,0.7817322230187601,-1.4448356922371282,12.939857470892592,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|CMS,ETR,CMS,0.6456735758797331,-1.7668634304676771,10.916922145234624,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|CMS,EXC,CMS,0.762720958715059,-1.4960045778084083,15.828815660547512,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|CMS,FE,CMS,0.31647909136273034,-2.4177837286596366,12.801442893005506,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|LNT,CMS,LNT,0.6102468410574977,-1.8396977222984205,16.280617597621177,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|NEE,CMS,NEE,0.7999079657565407,-1.392984154173573,12.91166387656464,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|CMS,PCG,CMS,0.7791825730528847,-1.4518675095997706,11.066084216094179,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|PEG,CMS,PEG,0.8110790301542745,-1.359435875777678,18.432124396582886,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|CMS,PNW,CMS,0.425008856255475,-2.1987487374490833,10.697074162053228,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|PPL,CMS,PPL,0.8200062490196465,-1.331569630420412,20.287920048627587,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|SO,CMS,SO,0.8136096426984206,-1.3516369076844732,18.54876736584754,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CMS|WEC,CMS,WEC,0.7331720131670948,-1.570517100423092,18.097339356742395,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|CMS,XEL,CMS,0.5275396293422944,-2.0019974171079036,13.782613113214436,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|D,CNP,D,0.19702596087047286,-2.707126698413823,9.68339731773015,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|DTE,CNP,DTE,0.1919130670475903,-2.7215809043977734,11.8023778708215,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|DUK,CNP,DUK,0.3305134109292788,-2.3880962772923087,7.53111341611857,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|ED,CNP,ED,0.2817585955927491,-2.4939165248757162,12.693351799310271,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|EIX,CNP,EIX,0.19731822534972504,-2.7063077715865367,12.259792203689644,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|ES,CNP,ES,0.09928290463749023,-3.0477677626367417,12.536624125602756,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|ETR,CNP,ETR,0.2855981376120833,-2.4852826141619735,11.957636293437027,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|EXC,CNP,EXC,0.29405395756199987,-2.4664690985544997,9.94917436415426,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|CNP,FE,CNP,0.37967224613210376,-2.287767645435703,11.4294063164819,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|LNT,CNP,LNT,0.07756188084650772,-3.1562068141155066,10.236373092672423,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|NEE,CNP,NEE,0.2640406235751246,-2.5345665070536145,10.026612922552406,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|PCG,CNP,PCG,0.198328448758336,-2.703483072506678,9.943053992732304,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|PEG,CNP,PEG,0.22424769796470273,-2.6338977286155743,9.848980671290066,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|PNW,CNP,PNW,0.357412180163572,-2.3325822373155605,7.906682932797884,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|PPL,CNP,PPL,0.29609924415683453,-2.4619582756770293,11.778795521666854,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|SO,CNP,SO,0.24963945337464755,-2.56869802169996,10.038431988834779,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|WEC,CNP,WEC,0.14534705766996964,-2.866819708748272,10.382573742969821,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-CNP|XEL,CNP,XEL,0.0812350287808083,-3.13633764065722,7.597557309701531,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-D|DTE,D,DTE,0.6587454296658671,-1.7392252588488784,16.595708831723886,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|D,DUK,D,0.502113090208589,-2.0507580758212303,13.90069154472241,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+D|DTE,D,DTE,0.6587454296658697,-1.7392252588488732,16.595708831723886,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 ED|D,ED,D,0.18782980303359315,-2.7333039270218342,12.825324829803806,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EIX|D,EIX,D,0.41280393947916305,-2.2224784250210314,15.031030478934252,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 D|ES,D,ES,0.10628043098501799,-3.016737431907635,13.797950144493152,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|D,ETR,D,0.6545248105329493,-1.7482002149418039,11.134845778656032,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EXC|D,EXC,D,0.8727248399994872,-1.1408162294649844,12.297477961466548,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|D,FE,D,0.704128486501014,-1.6390522143839623,12.305253650815485,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 D|LNT,D,LNT,0.7557539601317638,-1.5140787557707736,12.250735411270593,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-NEE|D,NEE,D,0.26092689666983493,-2.541858004128914,13.561616925938932,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|D,PCG,D,0.27853834486332285,-2.501203854634227,16.01764227844892,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PEG|D,PEG,D,0.007991107466221148,-3.967281941960192,11.3112371338792,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|D,PNW,D,0.3160684659994762,-2.4186608045352225,11.238599658552626,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|D,PPL,D,0.5895065277067492,-1.8812083006990052,11.4441864364163,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|D,SO,D,0.6325668079929463,-1.7941345053084945,14.042961952943077,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-D|WEC,D,WEC,0.3868082109719711,-2.2735786750100457,10.151092712523951,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|D,XEL,D,0.22479880416040782,-2.632473339585263,12.867577766749843,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|DTE,DUK,DTE,0.6100819357488704,-1.8400306807148517,16.48628190565906,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|DTE,ED,DTE,0.030353730663581192,-3.523673124204439,13.534290261396848,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EIX|DTE,EIX,DTE,0.510210620487686,-2.035254024675,13.774929498047245,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ES|DTE,ES,DTE,0.1264670376031503,-2.9350327104975498,13.570122516274953,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|DTE,ETR,DTE,0.8515757065564926,-1.2237353428923927,13.654012699375912,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|DTE,EXC,DTE,0.9187732020740844,-0.9091183198781206,17.9097257943548,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|DTE,FE,DTE,0.5348450771069316,-1.9879323115448253,13.78653857796504,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DTE|LNT,DTE,LNT,0.1700425151865294,-2.786424007099051,11.790826374322371,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-NEE|DTE,NEE,DTE,0.6762065625243825,-1.7015277511263376,15.037087602717863,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|DTE,PCG,DTE,0.488201653275483,-2.0773671284656685,14.267961169807357,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PEG|DTE,PEG,DTE,0.777518389676565,-1.456427551399431,14.076834856093406,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|DTE,PNW,DTE,0.012674622659648445,-3.821815835631487,15.09873641249559,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|DTE,PPL,DTE,0.8404084934354139,-1.2637475118878654,16.699705650287747,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|DTE,SO,DTE,0.8537272991261398,-1.2157540695336342,9.381835702782029,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DTE|WEC,DTE,WEC,0.19622177693542164,-2.7093840448839397,12.885284440608242,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|DTE,XEL,DTE,0.07695405283799592,-3.1595656543880306,12.34784524877142,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|ED,DUK,ED,0.6684650815273945,-1.7183584458689116,18.031804815450727,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|EIX,DUK,EIX,0.5639640306691078,-1.931471434597358,17.526473156415342,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|ES,DUK,ES,0.42951448219278626,-2.1900225621886626,14.027348283780034,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|ETR,DUK,ETR,0.219765862826304,-2.6455609706870855,13.764030246211663,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|EXC,DUK,EXC,0.14423274919681583,-2.87066437838625,18.48273223883907,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|FE,DUK,FE,0.2066989974896437,-2.6804218776033966,14.077792347391084,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|LNT,DUK,LNT,0.4975536934743048,-2.059481553406784,13.321559933847746,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|NEE,DUK,NEE,0.528761867769013,-1.9996464298537306,14.476529748924657,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|PCG,DUK,PCG,0.47423580078178984,-2.104077660646473,15.923287932493224,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|PEG,DUK,PEG,0.43166414565039257,-2.1858650379032856,14.624142967807432,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|PNW,DUK,PNW,0.6610097008923357,-1.7343893512546287,13.013048215966897,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|PPL,DUK,PPL,0.33350413336129897,-2.3818387420967486,10.04062243541078,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|SO,DUK,SO,0.41895196865275935,-2.210507184411545,16.616993501638273,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|WEC,DUK,WEC,0.49185398018282794,-2.070382878898157,18.899597386381966,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-DUK|XEL,DUK,XEL,0.5996454425213812,-1.86100468119113,16.476703366499567,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+ED|DTE,ED,DTE,0.030353730663584624,-3.523673124204398,13.534290261396848,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+EIX|DTE,EIX,DTE,0.5102106204876872,-2.0352540246749977,13.774929498047277,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+ES|DTE,ES,DTE,0.12646703760315486,-2.9350327104975316,13.570122516274953,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+EXC|DTE,EXC,DTE,0.9187732020740842,-0.9091183198781213,17.909725794354852,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+FE|DTE,FE,DTE,0.5348450771069337,-1.987932311544821,13.78653857796504,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
+DTE|LNT,DTE,LNT,0.17004251518653096,-2.786424007099046,11.790826374322371,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 ED|EIX,ED,EIX,0.280628403363619,-2.4964692641260253,12.914000043665753,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 ED|ES,ED,ES,0.03930026842287019,-3.428326419169168,12.027806929824656,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|ETR,ED,ETR,0.850218528587855,-1.2287224656794995,10.732999150462097,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 ED|EXC,ED,EXC,0.7757046314400167,-1.461371260185635,12.661051786436332,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|ED,FE,ED,0.6532479559475503,-1.7509055568246314,12.597461291943391,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 ED|LNT,ED,LNT,0.10118923072948188,-3.039154413004502,12.125480155419783,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|NEE,ED,NEE,0.1862819194260834,-2.7377911874583654,12.050174635811718,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|PCG,ED,PCG,0.266820628430923,-2.528095502196231,12.010351355598276,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|PEG,ED,PEG,0.3670066014625054,-2.313156302077484,12.35746751106241,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|ED,PNW,ED,0.048814578202822034,-3.345179908113709,16.21591610804489,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|PPL,ED,PPL,0.497653007626014,-2.0592915713983477,11.376227512476119,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|SO,ED,SO,0.5980203930058707,-1.8642538291255666,11.321880403296097,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ED|WEC,ED,WEC,0.03375749150995286,-3.4849017478444186,11.221629786719733,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|ED,XEL,ED,0.10648951601993911,-3.0158342603098895,18.848468857725617,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EIX|ES,EIX,ES,0.22432593637935566,-2.633695385098062,12.623259565035726,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|EIX,ETR,EIX,0.6706159838365447,-1.7137015768202262,13.332414889410664,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EXC|EIX,EXC,EIX,0.7971159379821158,-1.4011583001323895,16.058487070393408,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|EIX,FE,EIX,0.7117703068970627,-1.621406807524666,13.621204505017957,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EIX|LNT,EIX,LNT,0.3462202592003122,-2.3554790288671135,15.145305723964341,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EIX|NEE,EIX,NEE,0.09508440240767174,-3.067191032417856,13.65967146804466,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|EIX,PCG,EIX,0.01297617512290508,-3.814203388457768,11.384393997393687,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EIX|PEG,EIX,PEG,0.5155479446949665,-2.0250241939838314,14.965950847205885,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|EIX,PNW,EIX,0.2695892450726355,-2.5216866314665958,13.176960787245083,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|EIX,PPL,EIX,0.38974291007270156,-2.2677655162605994,12.136598396214632,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|EIX,SO,EIX,0.6864694058596936,-1.6789034722902467,11.99978298697789,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EIX|WEC,EIX,WEC,0.2994439660314981,-2.4546136185466585,18.81050812396329,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|EIX,XEL,EIX,0.28568894149405355,-2.4850791320584245,12.491731532981502,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|ES,ETR,ES,0.4689554517251205,-2.114183509549202,12.468883430143343,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EXC|ES,EXC,ES,0.7162067994110802,-1.6110420291763532,13.547472907394322,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|ES,FE,ES,0.6426623113871788,-1.773166134650417,11.768760442765732,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 ES|LNT,ES,LNT,0.5369904249037712,-1.98379557308044,10.2600138836649,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-NEE|ES,NEE,ES,0.17174383772865764,-2.7811875905704464,16.541184018269487,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|ES,PCG,ES,0.25274124344058607,-2.5612564373315485,11.782323549326222,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PEG|ES,PEG,ES,0.1930884747221247,-2.718236287133885,11.728003874366827,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|ES,PNW,ES,0.03488647688679251,-3.472773652711488,12.072068722789723,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|ES,PPL,ES,0.3946510729452817,-2.2580704123989364,12.679351113740216,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|ES,SO,ES,0.2498397909037865,-2.5682158249631764,15.20184573050625,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ES|WEC,ES,WEC,0.27435315592973614,-2.5107396743833563,11.872215760303613,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|ES,XEL,ES,0.036764393105084475,-3.4533154587199735,12.941471188751612,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|EXC,ETR,EXC,0.02581133282869799,-3.5816547808258,10.771282766631273,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|ETR,FE,ETR,0.5756266488299862,-1.90862371054042,13.287147548255486,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|LNT,ETR,LNT,0.6928915940633126,-1.6645519390234707,12.803321132069678,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|NEE,ETR,NEE,0.6544160780105133,-1.7484307681597728,12.456350721577808,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|PCG,ETR,PCG,0.44354614256394,-2.1629448403990548,13.228773294287251,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|PEG,ETR,PEG,0.6256160363506774,-1.80843480474257,12.425959673824146,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|ETR,PNW,ETR,0.7741940160626346,-1.4654681978311999,12.902434137592033,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|PPL,ETR,PPL,0.162741763660179,-2.809305710161195,10.418927727814745,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|SO,ETR,SO,0.45346772383469114,-2.1438717843590434,11.950448072832456,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-ETR|WEC,ETR,WEC,0.6588032954087301,-1.73910185753399,13.640004446822102,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|ETR,XEL,ETR,0.709320640535517,-1.6270913032393293,15.82116922323919,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|EXC,FE,EXC,0.24548662037958924,-2.5787432448736474,11.03191892434982,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 EXC|LNT,EXC,LNT,0.8290433028661919,-1.3022908516868856,15.351624249747182,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|NEE,EXC,NEE,0.9025720743696908,-1.0014489584485384,14.305062516623344,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|PCG,EXC,PCG,0.6278317017486049,-1.8038879029834258,15.474582790540971,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|PEG,EXC,PEG,0.8237094216842749,-1.3197086234471782,11.04665093822371,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|EXC,PNW,EXC,0.7399583079853363,-1.5538774934474209,14.114786624306342,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|PPL,EXC,PPL,0.589375315087232,-1.8814687328458455,14.104332185951987,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|SO,EXC,SO,0.8072787454613599,-1.3710057778781368,14.815582118465516,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-EXC|WEC,EXC,WEC,0.8325079248027583,-1.290755047414879,16.249114364841617,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|EXC,XEL,EXC,0.7100265546458926,-1.6254559797906123,14.023191725344578,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
 FE|LNT,FE,LNT,0.5454808652894785,-1.9673920430464273,12.310846869140915,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|NEE,FE,NEE,0.7186547417189311,-1.6052834457825287,14.310723761472149,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|PCG,FE,PCG,0.7020349506395585,-1.643842251653956,12.500103668526553,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|PEG,FE,PEG,0.7445977553673457,-1.5423483971413958,11.797127891726275,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|PNW,FE,PNW,0.4521086819972275,-2.1464814136135235,11.705942725343913,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|PPL,FE,PPL,0.7081749050190713,-1.6297408054335232,10.744527977913956,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|SO,FE,SO,0.7532553081997437,-1.5204801332549367,12.526916993035785,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|WEC,FE,WEC,0.598252955395595,-1.8637891047468378,11.729114763702245,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-FE|XEL,FE,XEL,0.42983664411090466,-2.1893992584204556,12.737900505722354,4905,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-NEE|LNT,NEE,LNT,0.7018244003638326,-1.6443229743425813,12.844799685736309,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|LNT,PCG,LNT,0.3670709616968698,-2.313026579637785,14.296787962444233,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PEG|LNT,PEG,LNT,0.7727137725824524,-1.4694649723992677,12.49910687994197,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|LNT,PNW,LNT,0.013975124388061512,-3.790058094352963,13.626258496291932,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|LNT,PPL,LNT,0.7812637471578078,-1.4461319083358097,14.493898121549773,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|LNT,SO,LNT,0.687230940790684,-1.6772097330120943,14.685566204964289,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-WEC|LNT,WEC,LNT,0.7184711187427089,-1.6057163989708656,11.485101859401928,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|LNT,XEL,LNT,0.0875193897515163,-3.1039140132086858,12.229621282304649,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|NEE,PCG,NEE,0.12679232917712302,-2.933797350398637,12.841706138771114,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PEG|NEE,PEG,NEE,0.06035847397507128,-3.2606404911745925,13.29800571313305,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|NEE,PNW,NEE,0.28534467743856456,-2.4858507631963014,14.669519332254648,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|NEE,PPL,NEE,0.28093078953646444,-2.4957857609732494,11.378464590948248,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|NEE,SO,NEE,0.7345621066055542,-1.5671297374535238,15.995829928833404,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-NEE|WEC,NEE,WEC,0.49476177845216746,-2.064821806685742,15.706697105231298,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|NEE,XEL,NEE,0.23979629658920143,-2.592666321327462,13.992213299074576,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|PEG,PCG,PEG,0.21589778564497214,-2.655744083863865,14.930659348520283,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|PCG,PNW,PCG,0.3800200891945473,-2.2870741689024947,12.422739454023286,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|PCG,PPL,PCG,0.23945834228085455,-2.5934991918301753,11.933034566797199,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|PCG,SO,PCG,0.5778342543913687,-1.904280490309164,12.374954602791009,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PCG|WEC,PCG,WEC,0.2519105325419583,-2.5632443804414717,19.0434678118774,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|PCG,XEL,PCG,0.4091698589990477,-2.229573007039644,10.689397307011866,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|PEG,PNW,PEG,0.5047677685078493,-2.045677053483802,13.540662245855515,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|PEG,PPL,PEG,0.29084107092559564,-2.4735858276702247,12.28755902737868,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|PEG,SO,PEG,0.6134919760243377,-1.8331352176859446,12.138126217787294,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PEG|WEC,PEG,WEC,0.5636184838297114,-1.9321460394695098,11.157372235415153,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|PEG,XEL,PEG,0.28838940194782164,-2.479042319441181,14.27408488739021,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|PPL,PNW,PPL,0.5508746478749476,-1.9569419103402732,11.788521652897106,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|SO,PNW,SO,0.733886185839357,-1.5687781443232385,14.336465916454479,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|WEC,PNW,WEC,0.13046907570798894,-2.9199914304380994,13.330330356018651,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PNW|XEL,PNW,XEL,0.037562864800731476,-3.4452949464968836,10.774605032974234,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|PPL,SO,PPL,0.6007857647069146,-1.8587221074134295,9.020398789048894,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-PPL|WEC,PPL,WEC,0.7260931252273499,-1.5876052651464079,18.082933793941464,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|PPL,XEL,PPL,0.432028824468503,-2.1851600917451193,17.10223765936116,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-SO|WEC,SO,WEC,0.6336194422390364,-1.7919594148199116,19.377223221563717,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|SO,XEL,SO,0.5173762402457567,-2.02151757850998,14.376299098844362,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-XEL|WEC,XEL,WEC,0.1954897406434456,-2.7114440300329514,19.04837772565298,5628,2017-05-09,True,Utilities,Utilities,Utilities - Regulated Electric,Utilities - Regulated Electric,True,True
-LNC|AFL,LNC,AFL,0.1042757852788756,-3.025465318112249,12.062454253184173,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
+LNC|AFL,LNC,AFL,0.1395752686339254,-2.8869650987440467,12.694817946952154,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
 AFL|MET,AFL,MET,0.08560255412834833,-3.113606393074997,13.05785930721156,4300,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-AFL|PRU,AFL,PRU,0.0027545915025859965,-4.279578634471281,12.584338487239604,3877,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-UNM|AFL,UNM,AFL,0.25481667200044644,-2.5563056545451346,12.62001206822954,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
 MET|LNC,MET,LNC,0.046383699078864284,-3.365047008999937,7.48188884149514,4300,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-PRU|LNC,PRU,LNC,0.13982159539014488,-2.8860933980836685,7.076644793622094,3877,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-LNC|UNM,LNC,UNM,0.39578371875500046,-2.2558377506340626,11.401389781000882,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-MET|PRU,MET,PRU,0.22836565712639995,-2.623304838054189,5.625427745191475,3877,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-MET|UNM,MET,UNM,0.13646761045881656,-2.8980577513304313,6.522364167727038,4300,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-PRU|UNM,PRU,UNM,0.07443296094049973,-3.1737244384984864,7.864177631357858,3877,2017-05-09,True,Financial Services,Financial Services,Insurance - Life,Insurance - Life,True,True
-HIG|AIG,HIG,AIG,0.15552738183118764,-2.832615889540702,11.598034959499437,5386,2017-05-09,True,Financial Services,Financial Services,Insurance - Diversified,Insurance - Diversified,True,True
+HIG|AIG,HIG,AIG,0.1055231337328077,-3.0200198996739958,12.918043944612855,5386,2017-05-09,True,Financial Services,Financial Services,Insurance - Diversified,Insurance - Diversified,True,True
 AIV|ESS,AIV,ESS,0.31626749550866295,-2.4182356244578935,9.08801065514167,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Residential,REIT - Residential,True,True
 AIV|MAA,AIV,MAA,0.2875409470300606,-2.480935985166062,10.780840215570876,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Residential,REIT - Residential,True,True
-AIV|UDR,AIV,UDR,0.47743165908373353,-2.0979637196611582,8.699777423809685,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Residential,REIT - Residential,True,True
 ESS|MAA,ESS,MAA,0.056786948513203254,-3.285271963768214,10.71579950040654,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Residential,REIT - Residential,True,True
-ESS|UDR,ESS,UDR,0.24725274703192485,-2.574459511493094,8.498728612833768,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Residential,REIT - Residential,True,True
-UDR|MAA,UDR,MAA,0.3605012322749416,-2.3263083445446844,11.139141259795773,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Residential,REIT - Residential,True,True
 AIZ|ALL,AIZ,ALL,0.2726430281877654,-2.5146578282019494,10.808161597764386,3338,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 AIZ|CB,AIZ,CB,0.3371676495624161,-2.3742044386716357,23.290668846475587,3338,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 AIZ|CINF,AIZ,CINF,0.07523040505568453,-3.1692055021288854,20.80942539311882,3338,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 L|AIZ,L,AIZ,0.4606498511519855,-2.130093889155714,16.210577940113513,3338,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-PGR|AIZ,PGR,AIZ,0.3280396857281037,-2.393289731804266,13.608607165227717,3338,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-AIZ|TRV,AIZ,TRV,0.33503534957099207,-2.3786437972085848,23.086794638909424,3338,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 ALL|CB,ALL,CB,0.19513865677606962,-2.7124337521685846,12.330418576213628,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 ALL|CINF,ALL,CINF,0.044484305344805936,-3.3811792422808855,12.91201368461579,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 ALL|L,ALL,L,0.42494859590993206,-2.198865561290334,9.827832946787243,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-ALL|PGR,ALL,PGR,0.22787605200970645,-2.6245582447640534,12.868663311769357,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-ALL|TRV,ALL,TRV,0.08323593044229083,-3.125808452221169,13.883180815202557,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 CB|CINF,CB,CINF,0.02578610579334091,-3.5820004838815485,12.112017691760835,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 CB|L,CB,L,0.36890854011620466,-2.3093259941193276,16.644077634963537,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-CB|PGR,CB,PGR,0.14748547871007134,-2.8594992704634548,7.804227949246998,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-CB|TRV,CB,TRV,0.0025218262580314747,-4.304229002251714,16.2242561518949,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 CINF|L,CINF,L,0.5797334781391089,-1.9005389688871805,9.091451235803582,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-CINF|PGR,CINF,PGR,0.39039255677382184,-2.266480343628132,8.745605565406025,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-CINF|TRV,CINF,TRV,0.44771666437984536,-2.1549211503847623,9.752099844393271,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-L|PGR,L,PGR,0.14165836678394567,-2.8796275729443157,11.815007920783335,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-L|TRV,L,TRV,0.591770280104072,-1.8767111476716416,18.466667516688627,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
-TRV|PGR,TRV,PGR,0.39156059361790374,-2.2641711536160507,9.752976347167117,5628,2017-05-09,True,Financial Services,Financial Services,Insurance - Property & Casualty,Insurance - Property & Casualty,True,True
 AON|AJG,AON,AJG,0.6926738695744677,-1.6650410447017328,11.135200018461163,5628,2017-05-09,True,Financial Services,Financial Services,Insurance Brokers,Insurance Brokers,True,True
 AKAM|FFIV,AKAM,FFIV,0.16542351607584416,-2.800821247953042,12.161344059340877,4409,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
 AKAM|MSFT,AKAM,MSFT,0.272431580145222,-2.51514317664661,19.25642630089802,4409,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-NTAP|AKAM,NTAP,AKAM,1.8495906570372203e-06,-5.973710514309278,12.261052802888045,4409,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-ORCL|AKAM,ORCL,AKAM,8.492379000616441e-07,-6.129405364464353,14.048952530965346,4409,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-AKAM|SNPS,AKAM,SNPS,0.12195048648742268,-2.952429350011661,16.77878596413149,4409,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-AKAM|TDC,AKAM,TDC,0.7180554505468182,-1.6066958776862386,15.229481988407736,2419,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-AKAM|VRSN,AKAM,VRSN,0.17082655713211925,-2.7840064862616076,12.751943069455084,4409,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
 FFIV|MSFT,FFIV,MSFT,0.25188923594407997,-2.5632953926376465,15.043935059970721,4512,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-NTAP|FFIV,NTAP,FFIV,0.003105230486445197,-4.245849697219793,12.20723839154655,4512,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-ORCL|FFIV,ORCL,FFIV,0.0009312199341721469,-4.571745871400401,12.189423492532683,4512,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-FFIV|SNPS,FFIV,SNPS,0.36317047644213774,-2.3209021580431455,13.148006368701877,4512,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-TDC|FFIV,TDC,FFIV,0.8288509539369265,-1.3029260628456218,11.726269303285243,2419,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-VRSN|FFIV,VRSN,FFIV,0.4173920717658163,-2.213541006657096,15.639909004619499,4512,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-MSFT|NTAP,MSFT,NTAP,0.13070417753517805,-2.919118262075421,14.03798647241667,5403,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-MSFT|ORCL,MSFT,ORCL,0.3175301851374146,-2.4155409217338994,15.851484102398201,5628,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-SNPS|MSFT,SNPS,MSFT,0.4292887334247916,-2.1904593796372445,13.275371171923352,5628,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-TDC|MSFT,TDC,MSFT,0.8663347100744347,-1.1669869201621261,9.033817389656756,2419,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-MSFT|VRSN,MSFT,VRSN,0.03895650651310437,-3.4316331377598748,12.005079132862061,4850,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-NTAP|ORCL,NTAP,ORCL,0.23390725962618947,-2.6072788151263815,10.588698784533534,5403,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-NTAP|SNPS,NTAP,SNPS,0.5006670673594154,-2.053525136417123,11.729870594803675,5403,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-NTAP|TDC,NTAP,TDC,0.47181782894363244,-2.108704598031958,11.720010229431557,2419,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-NTAP|VRSN,NTAP,VRSN,0.16767246783770717,-2.7937778404240414,11.571001018639148,4850,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-SNPS|ORCL,SNPS,ORCL,0.42335354687091653,-2.2019589586680084,12.482388414212776,5628,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-TDC|ORCL,TDC,ORCL,0.8878725814135906,-1.0740798786330354,11.401759563403125,2419,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-VRSN|ORCL,VRSN,ORCL,0.5225872514263619,-2.0115152779920282,9.11469315780575,4850,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-TDC|SNPS,TDC,SNPS,0.9086895770685506,-0.9683375708060454,10.452049021486513,2419,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-VRSN|SNPS,VRSN,SNPS,0.28199980458774143,-2.4933723840599105,16.048512845635287,4850,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
-TDC|VRSN,TDC,VRSN,0.8613325397793289,-1.1867649636663031,10.271636063206056,2419,2017-05-09,True,Technology,Technology,Software - Infrastructure,Software - Infrastructure,True,True
 APD|ALB,APD,ALB,0.2802528380618533,-2.497318700373196,9.669940691096004,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-DD|ALB,DD,ALB,0.4794271571337238,-2.0941468732994877,18.277564528635057,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 ECL|ALB,ECL,ALB,0.36754581001018394,-2.3120697244986808,12.485048054948495,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 ALB|EMN,ALB,EMN,0.6979578947865387,-1.6531183390268482,10.257939336360128,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 ALB|IFF,ALB,IFF,0.5624792161987691,-1.9343693134832254,11.663745950803577,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 LYB|ALB,LYB,ALB,0.8167726112488716,-1.3417789090981818,14.917926219492342,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-ALB|PPG,ALB,PPG,0.8090708125561887,-1.3655707393556797,10.901006154072718,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-SHW|ALB,SHW,ALB,0.35892408611124704,-2.329509170770383,9.88538378028294,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-DD|APD,DD,APD,0.1709780460879745,-2.7835402451939912,19.837392527782843,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 APD|ECL,APD,ECL,0.0015688397122276823,-4.434000138885009,11.197774074984045,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 APD|EMN,APD,EMN,0.31021902659433,-2.4312104390669145,9.230651288401589,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 APD|IFF,APD,IFF,0.21445398389044107,-2.659573720415122,10.130969113064413,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 LYB|APD,LYB,APD,0.6131428825851098,-1.8338421248588543,11.985574222891977,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-APD|PPG,APD,PPG,0.4225538920067331,-2.2035106363027563,10.77546128245487,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-APD|SHW,APD,SHW,0.15592137446855703,-2.8313238718348535,11.23267913824897,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-DD|ECL,DD,ECL,0.20986388756941665,-2.6718557311375255,13.411349497551132,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-DD|EMN,DD,EMN,0.5067425217076974,-2.041896335026646,11.492408911803969,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-DD|IFF,DD,IFF,0.3913684016991396,-2.264550982725546,13.558421604306888,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-LYB|DD,LYB,DD,0.5405507488338308,-1.976923474310299,12.800904512501571,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-DD|PPG,DD,PPG,0.4721581965409449,-2.108053215075175,9.145910882697812,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-DD|SHW,DD,SHW,0.4563291892012601,-2.1383799254333904,10.70167073523468,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 ECL|EMN,ECL,EMN,0.27053988622811576,-2.5194941010509893,12.438210870086602,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 ECL|IFF,ECL,IFF,0.1442618668714452,-2.8705636485004646,14.06558340969236,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 LYB|ECL,LYB,ECL,0.2729430346385531,-2.5139695442129364,14.212792843540315,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-ECL|PPG,ECL,PPG,0.5571537934297222,-1.9447441628881994,10.697298421203216,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-ECL|SHW,ECL,SHW,0.580462437156243,-1.8991016453490466,14.873844049819853,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 EMN|IFF,EMN,IFF,0.113997553312216,-2.984247253815863,13.214680385637235,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 EMN|LYB,EMN,LYB,0.3305045187637323,-2.3881149170533065,19.270536796669894,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-EMN|PPG,EMN,PPG,0.4034715584277564,-2.2407271225464473,12.810705981721798,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-SHW|EMN,SHW,EMN,0.2481087893407547,-2.572389431997753,9.854210271244716,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 LYB|IFF,LYB,IFF,0.427311990427995,-2.194286084052558,12.876620992888343,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-IFF|PPG,IFF,PPG,0.03472111906251809,-3.474529066814906,13.944012509594586,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-SHW|IFF,SHW,IFF,0.1521058077695951,-2.8439327371258756,9.824885177223912,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-LYB|PPG,LYB,PPG,0.49002840104736806,-2.0738739498821452,11.847378545396579,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-LYB|SHW,LYB,SHW,0.39067255240498777,-2.265926622329298,13.877657317827701,1771,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
-SHW|PPG,SHW,PPG,0.318001660185027,-2.414535954254507,14.066621205995347,5628,2017-05-09,True,Basic Materials,Basic Materials,Specialty Chemicals,Specialty Chemicals,True,True
 KLAC|AMAT,KLAC,AMAT,0.009611890280689395,-3.909895852837214,7.413121180056432,5628,2017-05-09,True,Technology,Technology,Semiconductor Equipment & Materials,Semiconductor Equipment & Materials,True,True
-AMAT|LRCX,AMAT,LRCX,0.02096269103314078,-3.6541818856478634,8.13654157449475,5628,2017-05-09,True,Technology,Technology,Semiconductor Equipment & Materials,Semiconductor Equipment & Materials,True,True
-KLAC|LRCX,KLAC,LRCX,0.022048568706388664,-3.6367641341363153,5.825137038798773,5628,2017-05-09,True,Technology,Technology,Semiconductor Equipment & Materials,Semiconductor Equipment & Materials,True,True
-AME|CMI,AME,CMI,0.4750521857278867,-2.1025156972715346,10.354414500323115,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 DOV|AME,DOV,AME,0.0060158628984412,-4.053483759482637,9.617951897980708,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 EMR|AME,EMR,AME,0.1878128757727363,-2.7333528679403627,11.641009731978388,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 ETN|AME,ETN,AME,0.022391231840768366,-3.6314221429806968,9.201564449562989,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 AME|FLS,AME,FLS,0.34384165487472806,-2.3603806325684205,13.037887909576547,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ITW|AME,ITW,AME,0.08080169872651277,-3.138644563746587,9.84006294585126,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PH|AME,PH,AME,0.006671292944959914,-4.022359694870012,11.796367100577028,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|AME,PNR,AME,0.03920078926290044,-3.4292808288510424,11.184570735666407,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ROK|AME,ROK,AME,0.4641047786477435,-2.123473002591127,11.401280500255412,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-AME|XYL,AME,XYL,0.17792063260957858,-2.7624632517454595,11.769009648559537,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-DOV|CMI,DOV,CMI,0.007628535073454063,-3.9815428778471222,9.931755445378558,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-EMR|CMI,EMR,CMI,0.04000392507128918,-3.4216326873873824,14.728476531565013,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ETN|CMI,ETN,CMI,0.49311669488556237,-2.0679680613441183,13.237121023897418,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-FLS|CMI,FLS,CMI,0.3769535094885169,-2.2931945683034356,16.314984940540654,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ITW|CMI,ITW,CMI,0.08897234705724133,-3.096676154760305,12.210116798985892,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PH|CMI,PH,CMI,0.010929927609683877,-3.8693051729258365,14.473179821772938,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|CMI,PNR,CMI,0.14583105061476398,-2.865156264957604,11.930238672087222,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ROK|CMI,ROK,CMI,0.4806688094429166,-2.091772145352374,15.833710801744777,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-CMI|XYL,CMI,XYL,0.5137933920315586,-2.0283881720666703,12.436847308456652,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 DOV|EMR,DOV,EMR,0.06174063982959513,-3.2514243647508208,13.296975925226215,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 DOV|ETN,DOV,ETN,0.008281910642401257,-3.9562587219771093,9.508947388224417,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 DOV|FLS,DOV,FLS,0.0056422987724344615,-4.072627355013062,12.488661842664431,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-DOV|ITW,DOV,ITW,0.01336744109137429,-3.804556494644815,12.192876789496212,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-DOV|PH,DOV,PH,0.03883999919147895,-3.4327593987487472,13.017292825894911,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-DOV|PNR,DOV,PNR,0.07252698027079836,-3.1846824125406905,10.828354919638047,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-DOV|ROK,DOV,ROK,0.014761357042374402,-3.772104847854007,14.3590177197994,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-DOV|XYL,DOV,XYL,0.546481400760112,-1.9654553872264702,18.286812092452763,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 EMR|ETN,EMR,ETN,0.23407807743133857,-2.6068519466598814,16.02133341864643,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 EMR|FLS,EMR,FLS,0.21510656739709022,-2.6578408043637998,10.030832955959115,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-EMR|ITW,EMR,ITW,0.05073924570035191,-3.3300207509201694,11.345488304474932,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-EMR|PH,EMR,PH,0.02236693529832521,-3.63179857552979,11.276713663255775,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|EMR,PNR,EMR,0.29885353245431856,-2.4559072999160385,13.360332001941638,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-EMR|ROK,EMR,ROK,0.37933679858078967,-2.2884365927943224,13.82602520609266,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-EMR|XYL,EMR,XYL,0.5075262430324794,-2.04039560132104,11.145252622436935,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 ETN|FLS,ETN,FLS,0.4418172759195256,-2.16627399881012,15.371997030287936,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ITW|ETN,ITW,ETN,0.13515637563802063,-2.902792291793774,9.38270010379706,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PH|ETN,PH,ETN,0.02703806232505184,-3.565184490090226,12.236789665667327,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|ETN,PNR,ETN,0.01856467352781516,-3.6956136525888685,9.196275778238396,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ROK|ETN,ROK,ETN,0.4749378022438399,-2.102734536843668,13.148093087124057,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ETN|XYL,ETN,XYL,0.6000512000999735,-1.8601927267122946,11.956849921403483,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ITW|FLS,ITW,FLS,0.16027507187337997,-2.8171944472593897,9.887289349355017,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PH|FLS,PH,FLS,0.06983571494472633,-3.200550938667383,11.940350945907461,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|FLS,PNR,FLS,0.21700504852711505,-2.652817761861199,10.66258680449309,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ROK|FLS,ROK,FLS,0.30025930378340404,-2.4528291393526302,12.55503488406237,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-FLS|XYL,FLS,XYL,0.7063356263072256,-1.633982050474598,22.462025742902032,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PH|ITW,PH,ITW,0.00666087122042295,-4.022832501731799,12.598794293921562,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|ITW,PNR,ITW,0.24592296320960805,-2.5776832709640285,11.158745652324882,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ITW|ROK,ITW,ROK,0.3424699448093302,-2.363213237489842,10.912210109937533,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ITW|XYL,ITW,XYL,0.06450499718909689,-3.2334800894868514,11.660584865648941,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|PH,PNR,PH,0.1886811181540784,-2.7308462570037646,12.321437370182682,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PH|ROK,PH,ROK,0.3342354437808076,-2.380312094691686,13.53549981584521,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PH|XYL,PH,XYL,0.4371481047180429,-2.175274577830638,11.449028856913301,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|ROK,PNR,ROK,0.32560917805849104,-2.3984083911391716,12.161190393470518,5628,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-PNR|XYL,PNR,XYL,0.5119454941913196,-2.031929929725931,14.170740254117979,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
-ROK|XYL,ROK,XYL,0.15349123075692217,-2.839329386718061,11.940445588127737,1401,2017-05-09,True,Industrials,Industrials,Specialty Industrial Machinery,Specialty Industrial Machinery,True,True
 AMG|AMP,AMG,AMP,0.08603547391332217,-3.1114027522825394,7.674352672113057,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-AMG|BEN,AMG,BEN,0.27731868946546395,-2.5039751302829147,11.076953832765202,4896,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
 AMG|BLK,AMG,BLK,0.18835802517145822,-2.7317781461544257,11.007529625776499,4429,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
 IVZ|AMG,IVZ,AMG,0.029110665889363348,-3.53875953814465,13.830266722142312,4896,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|AMG,NTRS,AMG,0.24498146551904842,-2.5799717208230373,8.214523070180427,4896,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|AMG,PFG,AMG,0.3280226670943126,-2.3933255177789685,14.327193627464679,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-RJF|AMG,RJF,AMG,0.10637835653135524,-3.0163142630304,10.57908941418714,4896,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-STT|AMG,STT,AMG,0.03641479226709348,-3.4568733733951214,8.589616760621999,4896,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-TROW|AMG,TROW,AMG,0.33522162121486154,-2.3782555364787066,13.48850640264052,4896,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-BEN|AMP,BEN,AMP,0.06910609441435235,-3.2049367099392594,8.729567667643918,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
 BLK|AMP,BLK,AMP,0.1629980491306221,-2.808490781378644,10.919422403155542,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
 IVZ|AMP,IVZ,AMP,0.010974538898046247,-3.8680093585440485,8.242543245663693,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|AMP,NTRS,AMP,0.5926527052869116,-1.8749560373216059,8.479871139973042,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|AMP,PFG,AMP,0.4062019696230353,-2.2353778256436154,11.746683185452781,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-RJF|AMP,RJF,AMP,0.013851814145680229,-3.7929543749121795,9.664771598314745,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-STT|AMP,STT,AMP,0.35391071684849174,-2.339717084622127,7.923960268987032,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-TROW|AMP,TROW,AMP,0.02471908047494881,-3.5968961801485855,14.019616589176572,2932,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-BLK|BEN,BLK,BEN,0.06433736012148839,-3.234550469695158,10.008099015098123,4429,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-IVZ|BEN,IVZ,BEN,0.3175452121939739,-2.415508880895763,13.586304244060567,5464,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|BEN,NTRS,BEN,0.3744870858710113,-2.298128364554399,15.26173534633504,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|BEN,PFG,BEN,0.22351822366429797,-2.6357863810823003,10.063740883385028,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-BEN|RJF,BEN,RJF,0.06685965053715852,-3.21867627813301,15.005654885558554,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-STT|BEN,STT,BEN,0.37622366129698187,-2.2946534896966195,9.423641969042874,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-TROW|BEN,TROW,BEN,0.2321538633512878,-2.6116711784638893,12.77457192022457,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
 IVZ|BLK,IVZ,BLK,0.14092337225115692,-2.882207729450465,13.143276738109055,4429,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|BLK,NTRS,BLK,0.019937976493925237,-3.6713530867831006,13.084928799498103,4429,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|BLK,PFG,BLK,0.3156124727971876,-2.4196353733390255,11.493969551212802,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-BLK|RJF,BLK,RJF,0.0009069502148254521,-4.5785960591170385,9.47432641103269,4429,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-STT|BLK,STT,BLK,0.1122405066070421,-2.9914970069355418,10.770078633632107,4429,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-BLK|TROW,BLK,TROW,0.020919986448290788,-3.654882755943725,9.215576734369012,4429,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|IVZ,NTRS,IVZ,0.0111381340922702,-3.8632972701788195,10.134152624424473,5464,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|IVZ,PFG,IVZ,0.237735753669245,-2.5977550681807307,12.986115465779422,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-IVZ|RJF,IVZ,RJF,0.3229648111612917,-2.403995801743468,13.041443081817121,5464,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-STT|IVZ,STT,IVZ,0.024299806294032743,-3.6029012421007236,10.686944992095448,5464,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-IVZ|TROW,IVZ,TROW,0.4356469282181986,-2.178171450619754,8.95854939959319,5464,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|NTRS,PFG,NTRS,0.0843226030884649,-3.1201726153218794,15.238690446600422,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|RJF,NTRS,RJF,0.45158529038426914,-2.1474866618410724,11.16023532118391,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|STT,NTRS,STT,0.016758013902691403,-3.7300402285317706,14.970926007715708,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-NTRS|TROW,NTRS,TROW,0.5397422423397515,-1.9784848317528418,12.026106942311618,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|RJF,PFG,RJF,0.25738459785589707,-2.5502108628133215,15.566427415294823,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|STT,PFG,STT,0.007584618570811476,-3.9833114796193256,10.818795189624566,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-PFG|TROW,PFG,TROW,0.34603258084703303,-2.35586531137555,9.470963625774345,3913,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-STT|RJF,STT,RJF,0.2869943117428999,-2.4821574868198635,12.764624193833052,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-TROW|RJF,TROW,RJF,0.023691014042546907,-3.611781818374203,14.55987249231302,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
-STT|TROW,STT,TROW,0.4533808256975095,-2.1440386203204307,9.252412712185654,5628,2017-05-09,True,Financial Services,Financial Services,Asset Management,Asset Management,True,True
 CCI|AMT,CCI,AMT,2.1865113283667202e-08,-6.828254463268371,7.767547373089088,4712,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
 DLR|AMT,DLR,AMT,0.32971960622132024,-2.389761067437696,7.934493098445493,3153,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
 EQIX|AMT,EQIX,AMT,0.04219879779724037,-3.401367607157522,16.96219657964435,4211,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-IRM|AMT,IRM,AMT,0.26044958057603906,-2.5429799080375783,11.886569947823626,4831,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-WY|AMT,WY,AMT,0.2782767152374013,-2.5017977987048083,11.778439696887384,4831,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
 DLR|CCI,DLR,CCI,0.5052399504374541,-2.0447731359944257,8.88787523598199,3153,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
 EQIX|CCI,EQIX,CCI,0.04154903533920275,-3.407273236594566,18.775518881618062,4211,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-IRM|CCI,IRM,CCI,0.4977376504083869,-2.0591296537462567,13.153002886893132,4712,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-WY|CCI,WY,CCI,0.18542377638613788,-2.740289410785324,11.979292733501286,4712,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
 DLR|EQIX,DLR,EQIX,0.15786460256480678,-2.824984219211174,7.936352094187826,3153,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-IRM|DLR,IRM,DLR,0.01793412404801555,-3.707281967312446,12.716346065507617,3153,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-WY|DLR,WY,DLR,0.24741233978256333,-2.5740732771640302,15.58347107606526,3153,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-EQIX|IRM,EQIX,IRM,0.09666282210603488,-3.0598135878214676,18.844324622428356,4211,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-EQIX|WY,EQIX,WY,0.02891752083034807,-3.5411528092227242,19.592181669092014,4211,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-IRM|WY,IRM,WY,0.3283924445384788,-2.392548141584706,11.898812843628074,5354,2017-05-09,True,Real Estate,Real Estate,REIT - Specialty,REIT - Specialty,True,True
-EBAY|AMZN,EBAY,AMZN,0.10302686410053291,-3.030967012222751,12.101240697982385,4686,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Internet Retail,Internet Retail,True,True
-AN|KMX,AN,KMX,0.26170514480443474,-2.5400311652471967,9.487279326756243,5099,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto & Truck Dealerships,Auto & Truck Dealerships,True,True
-APA|COP,APA,COP,0.6126725858643245,-1.8347941013248754,10.2063714585828,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-DVN|APA,DVN,APA,0.04504378369593214,-3.376368969575339,14.390578171857918,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-APA|EOG,APA,EOG,0.9251207881733658,-0.8682747821921402,14.223823393613198,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-APA|EQT,APA,EQT,0.4491720536396447,-2.1521233718943775,11.683125280359837,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-APA|MUR,APA,MUR,0.003931117431335388,-4.178498230802774,14.22691822060229,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-APA|OXY,APA,OXY,0.5676938966876086,-1.9241814174771692,10.148095938746222,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-APA|RRC,APA,RRC,0.577313345230107,-1.9053058801105955,11.457266896799084,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-DVN|COP,DVN,COP,0.28093897591055994,-2.4957672619761664,14.054343522793753,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-COP|EOG,COP,EOG,0.3116094545359304,-2.4282178182922163,9.616687534498945,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-COP|EQT,COP,EQT,0.19215431775513164,-2.7208933504938284,12.32799012042997,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-MUR|COP,MUR,COP,0.6486727120305507,-1.7605629647502992,12.730507466021,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-COP|OXY,COP,OXY,0.2574983346240137,-2.549941693181794,10.644367397025842,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-COP|RRC,COP,RRC,0.40581901290577677,-2.2361275715358846,12.950451396930704,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-DVN|EOG,DVN,EOG,0.7985045706755765,-1.3971028934861436,12.409587462769595,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-DVN|EQT,DVN,EQT,0.32170234957785987,-2.4066701983159167,13.011483133428968,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-DVN|MUR,DVN,MUR,0.025378001628385785,-3.5876338279941664,16.270054970614474,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-DVN|OXY,DVN,OXY,0.3193152061893101,-2.4117395070873315,16.236685022097298,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-DVN|RRC,DVN,RRC,0.4017053544940962,-2.2441921173295403,11.21049238419102,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-EQT|EOG,EQT,EOG,0.615849009877771,-1.8283561680553813,8.580424339655112,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-MUR|EOG,MUR,EOG,0.9006308085782888,-1.011570011416931,13.000707871878067,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-OXY|EOG,OXY,EOG,0.7310739153570796,-1.5756097038984662,12.967980573100675,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-RRC|EOG,RRC,EOG,0.8794977782053355,-1.1118556199730578,11.382208760136336,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-MUR|EQT,MUR,EQT,0.1892046450791594,-2.7293384608712956,11.95292956850969,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-EQT|OXY,EQT,OXY,0.5192431026332075,-2.0179355900872293,12.99202033479768,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-RRC|EQT,RRC,EQT,0.784947388684058,-1.4358879287826327,11.75053645389536,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-MUR|OXY,MUR,OXY,0.5105372025220734,-2.034628352291754,10.079086809237932,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-MUR|RRC,MUR,RRC,0.5212895024411403,-2.014007386296865,12.622123605182285,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-RRC|OXY,RRC,OXY,0.37511166609011193,-2.296878001603706,11.661646846452065,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
-GLW|APH,GLW,APH,0.22146426512161027,-2.6411243218943388,16.908707685210583,5628,2017-05-09,True,Technology,Technology,Electronic Components,Electronic Components,True,True
-APH|TEL,APH,TEL,0.16756160051556462,-2.7941235566616927,16.698968089607344,2494,2017-05-09,True,Technology,Technology,Electronic Components,Electronic Components,True,True
-GLW|TEL,GLW,TEL,0.26420215233605576,-2.534189520337554,11.76709818281217,2494,2017-05-09,True,Technology,Technology,Electronic Components,Electronic Components,True,True
+AN|KMX,AN,KMX,0.24999917418138173,-2.5678323572594985,9.485994574056509,5099,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto & Truck Dealerships,Auto & Truck Dealerships,True,True
+GLW|APH,GLW,APH,0.42075306328353845,-2.207007147194226,17.752145858698448,5628,2017-05-09,True,Technology,Technology,Electronic Components,Electronic Components,True,True
 ARE|BXP,ARE,BXP,0.1839499578904053,-2.744597705791522,12.560585292059402,5006,2017-05-09,True,Real Estate,Real Estate,REIT - Office,REIT - Office,True,True
-ARE|SLG,ARE,SLG,0.12414413102634547,-2.9439223062437656,11.638012514205244,4965,2017-05-09,True,Real Estate,Real Estate,REIT - Office,REIT - Office,True,True
-VNO|ARE,VNO,ARE,0.00020459040768069426,-4.948421428531757,13.217552329602706,5021,2017-05-09,True,Real Estate,Real Estate,REIT - Office,REIT - Office,True,True
-SLG|BXP,SLG,BXP,0.411594467221709,-2.224838025060455,6.937340013355919,4965,2017-05-09,True,Real Estate,Real Estate,REIT - Office,REIT - Office,True,True
-VNO|BXP,VNO,BXP,0.0001440902934174228,-5.031397054718853,14.531410680218388,5006,2017-05-09,True,Real Estate,Real Estate,REIT - Office,REIT - Office,True,True
-VNO|SLG,VNO,SLG,2.461700115542538e-07,-6.371436884539122,11.611811911724198,4965,2017-05-09,True,Real Estate,Real Estate,REIT - Office,REIT - Office,True,True
-AVY|IP,AVY,IP,0.19354141314504802,-2.7169509574724056,14.09077410140591,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Packaging & Containers,Packaging & Containers,True,True
-COF|AXP,COF,AXP,0.10034168208200994,-3.0429685584555606,13.732966151621243,5628,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-AXP|MA,AXP,MA,0.39718476381608403,-2.253078364730701,12.359253051355369,2758,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-AXP|NAVI,AXP,NAVI,0.4845236936035477,-2.084400212494097,12.37443315567847,771,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-PYPL|AXP,PYPL,AXP,0.6396567037728862,-1.7794343934055066,10.293810329419188,466,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-SYF|AXP,SYF,AXP,0.1582898726260098,-2.823603986580646,12.861157158082074,699,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-AXP|V,AXP,V,0.563197954126626,-1.9329668604962618,12.371506958734786,2302,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-WU|AXP,WU,AXP,0.0260331308102412,-3.5786277761039282,8.978683268398854,2669,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-COF|MA,COF,MA,0.1333166440275464,-2.9094909084920975,12.128612534036108,2758,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-COF|NAVI,COF,NAVI,0.2534052190254183,-2.5596701211613007,10.299911673901791,771,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-COF|PYPL,COF,PYPL,0.38422990520098455,-2.2786963288418005,14.205658267720926,466,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-SYF|COF,SYF,COF,0.07505768731109039,-3.170181033520407,13.954556674823287,699,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-COF|V,COF,V,0.10843364102112568,-3.007499401227362,14.627737504161745,2302,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-WU|COF,WU,COF,0.031969533444569764,-3.5048309293730506,12.02010349421984,2669,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-NAVI|MA,NAVI,MA,0.5545271658092661,-1.9498510351830032,14.11530309212007,771,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-PYPL|MA,PYPL,MA,0.15775376565624405,-2.8253443657506563,10.478601145632858,466,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-SYF|MA,SYF,MA,0.49473587621046805,-2.064871347205698,10.536284613204838,699,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-MA|V,MA,V,0.41985774949835647,-2.2087466138162215,17.734400162732516,2302,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-WU|MA,WU,MA,0.019001257391064435,-3.6877359348725376,9.405893782569482,2669,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-NAVI|PYPL,NAVI,PYPL,0.10761028574471293,-3.0110155026656744,11.042165454395018,466,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-SYF|NAVI,SYF,NAVI,0.1844352239162101,-2.7431766768707604,16.062796689955626,699,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-NAVI|V,NAVI,V,0.347095373430159,-2.353678901281871,12.681520237527598,771,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-WU|NAVI,WU,NAVI,0.1394949815042178,-2.887249455008245,9.531125743525894,771,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-SYF|PYPL,SYF,PYPL,0.6313130445803126,-1.796721899981886,16.45419245186757,466,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-PYPL|V,PYPL,V,0.042750367092090506,-3.396413657227026,10.165852795093118,466,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-WU|PYPL,WU,PYPL,0.24971135676472794,-2.568524930827185,9.973512949213822,466,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-SYF|V,SYF,V,0.29607373355308775,-2.4620144461312368,9.253188873248597,699,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-SYF|WU,SYF,WU,0.1741568003322908,-2.7738202280611746,17.024274484492302,699,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-WU|V,WU,V,0.0054369170667432675,-4.08364826641668,11.15652589840725,2302,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
-BA|GD,BA,GD,0.11267439936457757,-2.989698922366814,11.96309504782298,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-GE|BA,GE,BA,0.7613759977785202,-1.4995202359967856,14.134107668321828,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-BA|LMT,BA,LMT,0.08458976275891328,-3.1187957035314646,9.995101268201594,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-BA|NOC,BA,NOC,0.020796107364861344,-3.656922925455008,11.133074132211412,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TDG|BA,TDG,BA,0.5494137927995181,-1.9597746523076875,10.729259321979443,2808,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TXT|BA,TXT,BA,0.03011424219702354,-3.526538148631484,13.491119818039872,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-GE|GD,GE,GD,0.5085583595728534,-2.038418963160877,14.170502363161853,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-LMT|GD,LMT,GD,0.04469134158819195,-3.3793933668573746,9.830124192701943,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-GD|NOC,GD,NOC,0.5469499787304606,-1.9645481197750594,14.132068218635794,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TDG|GD,TDG,GD,0.7342217431193779,-1.5679601174348223,9.98230112831334,2808,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TXT|GD,TXT,GD,0.029316983896908205,-3.536217978599711,13.417179071596845,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-GE|LMT,GE,LMT,0.6814275573768198,-1.690064243626363,11.540962376546675,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-GE|NOC,GE,NOC,0.3725003613664279,-2.302110048420575,12.359023124913252,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-GE|TDG,GE,TDG,0.5835618351514555,-1.8929824593160678,17.127892723275128,2808,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TXT|GE,TXT,GE,0.5753551479649975,-1.9091574341262685,12.992380994293525,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-LMT|NOC,LMT,NOC,0.006271828398707866,-4.040979625277187,7.300957730364536,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TDG|LMT,TDG,LMT,0.7721705779169628,-1.4709272749383357,8.962043119029941,2808,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TXT|LMT,TXT,LMT,0.07106974042432523,-3.1932155011864323,12.57465831765767,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TDG|NOC,TDG,NOC,0.5264121895043804,-2.0041653346403603,8.38137935957337,2808,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TXT|NOC,TXT,NOC,0.0594476110920008,-3.266807722860945,12.192047517310872,5628,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
-TXT|TDG,TXT,TDG,0.24745532969253348,-2.5739692603731013,14.616985616501196,2808,2017-05-09,True,Industrials,Industrials,Aerospace & Defense,Aerospace & Defense,True,True
+AVY|IP,AVY,IP,0.04946142280790142,-3.3400311593334666,13.980963903110606,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Packaging & Containers,Packaging & Containers,True,True
 BAC|C,BAC,C,0.34090302385182714,-2.3664543400317886,17.634818063803667,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Diversified,Banks - Diversified,True,True
 BAC|JPM,BAC,JPM,0.5457554699700129,-1.9668605930947942,12.319973229557194,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Diversified,Banks - Diversified,True,True
-BAC|WFC,BAC,WFC,0.45756321277178735,-2.1360126044575622,12.707665834057645,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Diversified,Banks - Diversified,True,True
 JPM|C,JPM,C,0.1538479476983215,-2.838148796270255,12.1117312661064,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Diversified,Banks - Diversified,True,True
-WFC|C,WFC,C,0.17062857018800676,-2.7846162547220366,8.98827990956093,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Diversified,Banks - Diversified,True,True
-JPM|WFC,JPM,WFC,0.06854930823515674,-3.2083084691996007,17.635508763145943,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Diversified,Banks - Diversified,True,True
-BDX|BAX,BDX,BAX,0.14650662021425853,-2.8628408680375252,12.940053905572466,5628,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-BAX|COO,BAX,COO,0.25350827108055424,-2.559424125180135,9.274046171273579,5628,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-BAX|ISRG,BAX,ISRG,0.31529454461373985,-2.420315231800858,12.200141812263661,4250,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-XRAY|BAX,XRAY,BAX,0.4069217962059642,-2.2339690185862016,9.233484609032624,5628,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-BDX|COO,BDX,COO,0.033682561317377444,-3.485718768324397,9.44354669508037,5628,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-BDX|ISRG,BDX,ISRG,0.13731281873501344,-2.895023129865669,9.633023311078672,4250,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-BDX|XRAY,BDX,XRAY,0.05682179607664184,-3.2850256332024017,10.849017587070918,5628,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-COO|ISRG,COO,ISRG,0.6533114985850397,-1.7507710318305052,13.340025940822315,4250,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-XRAY|COO,XRAY,COO,0.19245980665833456,-2.720023519834757,13.476054623596433,5628,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
-XRAY|ISRG,XRAY,ISRG,0.04125856221180539,-3.409938282536472,13.256566180271344,4250,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
+BAX|BDX,BAX,BDX,0.07750348885490428,-3.156528585552649,10.334131951060483,5628,2017-05-09,True,Healthcare,Healthcare,Medical Instruments & Supplies,Medical Instruments & Supplies,True,True
 BBT|CFG,BBT,CFG,0.18467403904038632,-2.7424782424687204,6.297219007551754,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 BBT|FITB,BBT,FITB,0.13048244812683385,-2.9199417348111742,7.801973559969583,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 BBT|HBAN,BBT,HBAN,0.035989638350122755,-3.461239188554605,7.522241022033189,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-BBT|KEY,BBT,KEY,0.07097019902308191,-3.193803434386785,8.991881227379558,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 MTB|BBT,MTB,BBT,1.6043669453348648e-06,-6.002385096121422,22.592676025135514,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-BBT|PNC,BBT,PNC,0.18084199262569495,-2.7537578584083375,8.47153054626159,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-BBT|RF,BBT,RF,0.08918790951320427,-3.0956101342172047,8.04805872485855,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-BBT|USB,BBT,USB,0.1746251187270712,-2.772398267109949,9.124297660376813,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-BBT|ZION,BBT,ZION,0.054930756411593486,-3.2985744828668855,8.56697574909429,4242,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 FITB|CFG,FITB,CFG,0.095908840634224,-3.0633260828236053,9.688369498569346,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 HBAN|CFG,HBAN,CFG,0.16267758135909927,-2.809509932241824,8.541173455666453,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-KEY|CFG,KEY,CFG,0.14003266808353676,-2.8853473223224326,6.55934886284081,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 MTB|CFG,MTB,CFG,0.01891883018884006,-3.689211062163982,7.997735981710652,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-PNC|CFG,PNC,CFG,0.004437358046315313,-4.143382241577152,5.519296462900358,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-RF|CFG,RF,CFG,0.03313571976208864,-3.4917284643907265,12.389684065577383,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-USB|CFG,USB,CFG,0.010174156361033096,-3.8920072274663817,6.107003953880178,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-CFG|ZION,CFG,ZION,0.2713970173711116,-2.517520714621765,11.750649394967212,661,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 FITB|HBAN,FITB,HBAN,0.1323995635978456,-2.9128548961736476,8.539308653515308,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-FITB|KEY,FITB,KEY,0.06845477979488312,-3.208883077826458,16.872756267703565,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 FITB|MTB,FITB,MTB,0.4720092686403759,-2.1083382248873317,12.290196566160496,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-FITB|PNC,FITB,PNC,0.7560679855308099,-1.5132712903141385,11.245506290718167,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-FITB|RF,FITB,RF,0.26208732094880305,-2.539135133795789,16.291870071819954,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-FITB|USB,FITB,USB,0.6073102531422402,-1.8456195400384696,9.724886064442002,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-ZION|FITB,ZION,FITB,0.04487916833537836,-3.3777791231564596,11.455010569430511,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-KEY|HBAN,KEY,HBAN,1.9236138119055836e-06,-5.965781124652057,9.597040210879175,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
 HBAN|MTB,HBAN,MTB,0.4307740401219837,-2.187586095112546,12.833938625998778,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-PNC|HBAN,PNC,HBAN,0.5016587378011826,-2.0516275524703667,8.372444537948645,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-RF|HBAN,RF,HBAN,0.003134429240215664,-4.243201519222778,9.571661511215773,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-USB|HBAN,USB,HBAN,0.05024406950579288,-3.3338750610602843,6.239865948666637,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-ZION|HBAN,ZION,HBAN,0.051997213798150727,-3.320366227778225,11.19896954117327,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-MTB|KEY,MTB,KEY,0.5864467584528773,-1.887274827208604,23.595690766057864,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-PNC|KEY,PNC,KEY,0.5077138327540496,-2.040036364538677,10.970184096510437,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-KEY|RF,KEY,RF,3.290679782190804e-05,-5.367283981838705,7.962939285661217,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-USB|KEY,USB,KEY,0.12277930953238037,-2.949202091297228,14.349196736778039,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-ZION|KEY,ZION,KEY,0.05994073488082051,-3.263459483832194,10.4500946463953,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-PNC|MTB,PNC,MTB,0.263229257916393,-2.5364620078658975,9.41130412316094,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-MTB|RF,MTB,RF,0.5811822053489891,-1.897681751481043,25.307833372813665,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-USB|MTB,USB,MTB,0.18155520596439362,-2.751646684014661,7.413990380651938,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-ZION|MTB,ZION,MTB,0.33393089898383643,-2.3809476826876175,11.955162082590535,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-PNC|RF,PNC,RF,0.5420529070427305,-1.9740212934925265,9.87036810954893,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-PNC|USB,PNC,USB,0.20391051153271944,-2.688037623227158,9.346860381783431,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-ZION|PNC,ZION,PNC,0.5682550078321758,-1.9230833888615937,11.100867666051919,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-USB|RF,USB,RF,0.10304053683272124,-3.0309065099036125,9.768212958066094,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-ZION|RF,ZION,RF,0.06643642620654186,-3.221305970981702,8.117645299531427,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-ZION|USB,ZION,USB,0.4754175888782872,-2.101816618671939,14.288128014512726,5628,2017-05-09,True,Financial Services,Financial Services,Banks - Regional,Banks - Regional,True,True
-BBY|TSCO,BBY,TSCO,0.7046930846778053,-1.6377572278095152,14.010467256761805,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Specialty Retail,Specialty Retail,True,True
-BBY|ULTA,BBY,ULTA,0.4549558577902675,-2.1410152406651237,14.341476900316653,2401,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Specialty Retail,Specialty Retail,True,True
-TSCO|ULTA,TSCO,ULTA,0.15867107350427045,-2.8223689496752598,8.114579674782117,2401,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Specialty Retail,Specialty Retail,True,True
-CCL|BKNG,CCL,BKNG,0.30784297352893003,-2.436338533492927,11.755812909261216,4557,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-EXPE|BKNG,EXPE,BKNG,0.20735492355320295,-2.6786398352643803,20.368797199025064,2971,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-RCL|BKNG,RCL,BKNG,0.5656389819577671,-1.9281996344857208,14.710712973058648,4557,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-TRIP|BKNG,TRIP,BKNG,0.9219079446010159,-0.8893327625517744,14.041264122861957,1363,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-EXPE|CCL,EXPE,CCL,0.03660157021825065,-3.4549689582202627,18.438466891674793,2971,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-CCL|RCL,CCL,RCL,0.08573885387202135,-3.1129116712359117,4.020724567017122,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-TRIP|CCL,TRIP,CCL,0.6355072373083852,-1.7880521983531459,16.006660241633938,1363,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-EXPE|RCL,EXPE,RCL,0.07095558892841194,-3.1938897828753903,19.23779319592926,2971,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-TRIP|EXPE,TRIP,EXPE,0.18216271732200368,-2.749852704545783,12.894889344361285,1363,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-TRIP|RCL,TRIP,RCL,0.7519319952409276,-1.5238536745021867,12.121207789312342,1363,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
-CPB|CAG,CPB,CAG,0.0683295743144918,-3.2096451382054076,12.808683918332234,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CAG|GIS,CAG,GIS,0.30772138085889433,-2.4366014441880095,15.202269612659208,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CAG|HRL,CAG,HRL,0.08690023499471455,-3.1070265876527845,14.166665399660916,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
+CAG|CPB,CAG,CPB,0.386963479706262,-2.2732707991072165,10.080275372480322,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
+CAG|GIS,CAG,GIS,0.23560062251964048,-2.6030552244879104,15.08871713071413,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
 KHC|CAG,KHC,CAG,0.18925365829192442,-2.7291974380317194,5.013493089670725,466,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
 CAG|MKC,CAG,MKC,0.32528914904333983,-2.399083569512878,12.059284927281883,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CAG|SJM,CAG,SJM,0.10441319663497656,-3.0248630391450098,14.276783115523898,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CPB|GIS,CPB,GIS,0.28021021963560977,-2.497415129345809,11.877691312931761,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CPB|HRL,CPB,HRL,0.16338448659996085,-2.8072636505348116,11.94880275522971,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
+CPB|GIS,CPB,GIS,0.5837687808064556,-1.892573417414016,11.367639732478828,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
 CPB|KHC,CPB,KHC,0.6031419888333607,-1.8539987643006517,17.852473698417178,466,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CPB|MKC,CPB,MKC,0.22374372686174404,-2.635202142762836,13.687314313152234,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CPB|SJM,CPB,SJM,0.13530016813007167,-2.902271492424288,13.745440910550402,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-GIS|HRL,GIS,HRL,0.030044512607882087,-3.5273759815269345,11.278133035628386,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
+CPB|MKC,CPB,MKC,0.5741446068504794,-1.9115360341084962,9.276234379246679,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
 KHC|GIS,KHC,GIS,0.802192384358648,-1.386235475208416,7.910127450262291,466,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-GIS|MKC,GIS,MKC,0.35160056330820066,-2.3444384164287473,14.327019200169469,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-GIS|SJM,GIS,SJM,0.01290699020816937,-3.815935936002778,13.997152396742074,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-KHC|HRL,KHC,HRL,0.3409454191587204,-2.3663665710616977,5.998299832217963,466,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-MKC|HRL,MKC,HRL,0.5942145913904316,-1.871846578391037,10.905372806296947,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-SJM|HRL,SJM,HRL,0.01807562322269934,-3.704632659258582,11.014503703742934,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
+GIS|MKC,GIS,MKC,0.3165895922049396,-2.41754778985465,10.111365898131302,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
 KHC|MKC,KHC,MKC,0.29393193912088744,-2.4667386844961645,7.617209957029629,466,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-SJM|KHC,SJM,KHC,0.5910177850021421,-1.8782069000437527,12.722431590034258,466,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-MKC|SJM,MKC,SJM,0.0024726093097148954,-4.309709172148553,13.351459953359319,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Packaged Foods,Packaged Foods,True,True
-CAH|HSIC,CAH,HSIC,0.13684268143329575,-2.8967094508006417,12.927993607070693,5415,2017-05-09,True,Healthcare,Healthcare,Medical Distribution,Medical Distribution,True,True
 CAH|MCK,CAH,MCK,0.5505675872612501,-1.9575374848465799,13.121350315089323,5628,2017-05-09,True,Healthcare,Healthcare,Medical Distribution,Medical Distribution,True,True
-MCK|HSIC,MCK,HSIC,0.3647065646261166,-2.317797202576724,13.365206011984911,5415,2017-05-09,True,Healthcare,Healthcare,Medical Distribution,Medical Distribution,True,True
 DE|CAT,DE,CAT,0.21774897200436327,-2.650856829491673,12.358560085210211,5628,2017-05-09,True,Industrials,Industrials,Farm & Heavy Construction Machinery,Farm & Heavy Construction Machinery,True,True
-CAT|PCAR,CAT,PCAR,0.06317995838591794,-3.242002412181164,16.81666728828972,5628,2017-05-09,True,Industrials,Industrials,Farm & Heavy Construction Machinery,Farm & Heavy Construction Machinery,True,True
-DE|PCAR,DE,PCAR,0.16145343137936086,-2.8134156447489804,15.804547669265963,5628,2017-05-09,True,Industrials,Industrials,Farm & Heavy Construction Machinery,Farm & Heavy Construction Machinery,True,True
-CME|CBOE,CME,CBOE,0.18422547149186702,-2.743790604201128,10.36049495175686,1738,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
 CBOE|ICE,CBOE,ICE,0.6993792529997548,-1.6498922118465065,11.99016688151308,1738,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
 MCO|CBOE,MCO,CBOE,0.00013274500032315898,-5.050612027989893,12.62243101020664,1738,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
 NDAQ|CBOE,NDAQ,CBOE,0.07920350169856416,-3.1472375484516326,11.281191507234396,1738,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-SPGI|CBOE,SPGI,CBOE,0.0018408817754400175,-4.390780143706386,11.444433024208065,1738,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-CME|ICE,CME,ICE,0.5488132662418093,-1.9609386006493008,20.13304293579268,2888,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-MCO|CME,MCO,CME,0.07034593139975932,-3.197505644820697,13.085318974922492,3630,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-CME|NDAQ,CME,NDAQ,0.1865540307758986,-2.7370005884948023,9.813716658888296,3630,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-CME|SPGI,CME,SPGI,0.03232939304268588,-3.5007451113741057,12.277347538364792,3630,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
 MCO|ICE,MCO,ICE,0.48325955056724074,-2.0868176153116202,12.125740779820866,2888,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
 NDAQ|ICE,NDAQ,ICE,0.1238328320722964,-2.9451228140887356,10.056954080310303,2888,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-SPGI|ICE,SPGI,ICE,0.3039097642449806,-2.4448673866880246,11.432079075109717,2888,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
 MCO|NDAQ,MCO,NDAQ,0.023350510283900415,-3.6168351171410626,14.186837784268324,3741,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-SPGI|MCO,SPGI,MCO,0.09049864737246255,-3.0891705958949762,8.409276109197053,5628,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
-SPGI|NDAQ,SPGI,NDAQ,0.05657167598366551,-3.2867964150305253,14.3242081756819,3741,2017-05-09,True,Financial Services,Financial Services,Financial Data & Stock Exchanges,Financial Data & Stock Exchanges,True,True
+EXPE|CCL,EXPE,CCL,0.03660157021825065,-3.4549689582202627,18.438466891674793,2971,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Travel Services,Travel Services,True,True
 CF|FMC,CF,FMC,0.4905941323782308,-2.072792114295777,9.14135905808795,2956,2017-05-09,True,Basic Materials,Basic Materials,Agricultural Inputs,Agricultural Inputs,True,True
 MOS|CF,MOS,CF,0.7780113600471134,-1.4550791744492049,10.907932231158908,2956,2017-05-09,True,Basic Materials,Basic Materials,Agricultural Inputs,Agricultural Inputs,True,True
 MOS|FMC,MOS,FMC,0.5790381809938208,-1.9019092678957037,12.836128055775795,5628,2017-05-09,True,Basic Materials,Basic Materials,Agricultural Inputs,Agricultural Inputs,True,True
 CL|CHD,CL,CHD,0.2646439421764115,-2.5331590738073424,11.701544653084502,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
 CLX|CHD,CLX,CHD,0.1688813012276577,-2.7900183406194174,6.931304934756377,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-COTY|CHD,COTY,CHD,0.8819246457730172,-1.1011446865494847,10.610104076956471,984,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-EL|CHD,EL,CHD,0.33901868662470597,-2.3703597240072867,9.910968262012345,5405,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
 KMB|CHD,KMB,CHD,0.04651995008240353,-3.363910956100265,9.737151599578265,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-NWL|CHD,NWL,CHD,0.7587792052248887,-1.5062719235128368,13.71925503074854,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-PG|CHD,PG,CHD,0.32388613710675906,-2.4020468877847905,11.726259075634568,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
 CLX|CL,CLX,CL,0.01969752529603443,-3.675493400206112,15.386931029752983,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-CL|COTY,CL,COTY,0.19739369210290675,-2.7060964392481655,10.210846518796666,984,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-CL|EL,CL,EL,0.154810845569691,-2.8349714370476136,15.889853509884876,5405,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
 KMB|CL,KMB,CL,0.011422072753584128,-3.8552633181174043,11.354764477093381,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-CL|NWL,CL,NWL,0.5034942361670709,-2.048114771080509,12.517505695638375,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-PG|CL,PG,CL,0.49645710336531756,-2.0615791762021836,18.239580610810155,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-COTY|CLX,COTY,CLX,0.8192730487473175,-1.333896370707806,12.459537942971595,984,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-CLX|EL,CLX,EL,0.10639105542942312,-3.016259408300749,12.463766128555331,5405,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
 KMB|CLX,KMB,CLX,0.04468175627863004,-3.3794758970349186,14.785026501557663,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-CLX|NWL,CLX,NWL,0.1666304593650227,-2.797033253485074,9.93383293791651,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-CLX|PG,CLX,PG,0.3165312235158149,-2.4176724127908487,9.6232090471707,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-EL|COTY,EL,COTY,0.6681683765889075,-1.7189996905748237,10.218428099108918,984,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-KMB|COTY,KMB,COTY,0.7352572936673067,-1.565431699699341,15.700515327354355,984,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-COTY|NWL,COTY,NWL,0.8823880684042508,-1.0990782134004649,10.061488361295442,984,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-PG|COTY,PG,COTY,0.27738623885789304,-2.5038214824124196,15.197428235065729,984,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-KMB|EL,KMB,EL,0.015654901398285806,-3.7526976037195467,12.869308968916824,5405,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-NWL|EL,NWL,EL,0.7316933062450368,-1.5741087723740315,10.681820916845522,5405,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-PG|EL,PG,EL,0.5044855123469717,-2.0462173629691915,11.609964453081767,5405,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-KMB|NWL,KMB,NWL,0.1414092407850207,-2.8805010501925272,16.16221576931239,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-KMB|PG,KMB,PG,0.3456604805904714,-2.3566314092875835,13.068300557780962,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
-PG|NWL,PG,NWL,0.33963128473603854,-2.3690891503009883,15.274600991459392,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Household & Personal Products,Household & Personal Products,True,True
 EXPD|CHRW,EXPD,CHRW,0.05638136441126314,-3.288148041436983,9.349184909819854,4922,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-FDX|CHRW,FDX,CHRW,0.4104467225684748,-2.227078642762476,11.235908524886563,4922,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
 CHRW|JBHT,CHRW,JBHT,0.28850577389879356,-2.4787828039938757,8.195253607366464,4922,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-CHRW|UPS,CHRW,UPS,0.1787959406993106,-2.7598450431861377,12.921065691634217,4401,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-FDX|EXPD,FDX,EXPD,0.2706573745442731,-2.519223411588257,7.393475692333526,5628,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
 EXPD|JBHT,EXPD,JBHT,0.22249298530174327,-2.6384470949469607,11.043063313151867,5628,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-EXPD|UPS,EXPD,UPS,0.38498360700942175,-2.277199283463096,11.170964515249926,4401,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-FDX|JBHT,FDX,JBHT,0.2009111185791982,-2.696303062262659,9.920253378765448,5628,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-FDX|UPS,FDX,UPS,0.030023823168481775,-3.527624893569358,11.41630840434187,4401,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-JBHT|UPS,JBHT,UPS,0.2843734653006842,-2.488030144637605,14.733389768999727,4401,2017-05-09,True,Industrials,Industrials,Integrated Freight & Logistics,Integrated Freight & Logistics,True,True
-CHTR|CMCSA,CHTR,CMCSA,0.23127629623403595,-2.6138769114884943,9.569202503617344,1849,2017-05-09,True,Communication Services,Communication Services,Telecom Services,Telecom Services,True,True
-T|CHTR,T,CHTR,0.12266010515323261,-2.9496652641315504,11.258641923031862,1849,2017-05-09,True,Communication Services,Communication Services,Telecom Services,Telecom Services,True,True
-VZ|CHTR,VZ,CHTR,0.6288774209421256,-1.8017382111585831,15.12766608237195,1849,2017-05-09,True,Communication Services,Communication Services,Telecom Services,Telecom Services,True,True
-T|CMCSA,T,CMCSA,0.22361158430053596,-2.635544457234514,13.721830538820882,5628,2017-05-09,True,Communication Services,Communication Services,Telecom Services,Telecom Services,True,True
-VZ|CMCSA,VZ,CMCSA,0.13555198943381935,-2.9013603796123215,9.80623030803984,5628,2017-05-09,True,Communication Services,Communication Services,Telecom Services,Telecom Services,True,True
-T|VZ,T,VZ,0.006641230875517553,-4.023725354949515,12.805109088246725,5628,2017-05-09,True,Communication Services,Communication Services,Telecom Services,Telecom Services,True,True
-CNC|CI,CNC,CI,0.1771167751099969,-2.7648752800499876,11.036846113414441,3877,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
+CMCSA|CHTR,CMCSA,CHTR,0.024957213605623037,-3.593524504629904,9.717390385295774,1849,2017-05-09,True,Communication Services,Communication Services,Telecom Services,Telecom Services,True,True
 CVS|CI,CVS,CI,0.025333339064286354,-3.58825505965953,11.251743391706723,5628,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
 CI|HUM,CI,HUM,0.17992333497328744,-2.756485281563717,9.631019412024386,5628,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
-CI|UNH,CI,UNH,0.5677133568026872,-1.924143342274651,11.49618752093476,5628,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
-CVS|CNC,CVS,CNC,0.39244088532980487,-2.262432087180917,9.634833295943587,3877,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
-CNC|HUM,CNC,HUM,0.038771771319069975,-3.433420264984092,8.561325956912473,3877,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
-UNH|CNC,UNH,CNC,0.06676808159981612,-3.219244107424985,8.740399989119302,3877,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
 CVS|HUM,CVS,HUM,0.2048027076897339,-2.6855938237348727,11.563569998176497,5628,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
-CVS|UNH,CVS,UNH,0.5361550397623535,-1.985406756594398,11.229419776494554,5628,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
-UNH|HUM,UNH,HUM,0.4756329007405311,-2.1014047002524787,11.214502298659152,5628,2017-05-09,True,Healthcare,Healthcare,Healthcare Plans,Healthcare Plans,True,True
-CMG|DRI,CMG,DRI,0.4572169628063292,-2.136676779276811,13.50369660894051,2841,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-CMG|MCD,CMG,MCD,0.6480649898466433,-1.7618415395558338,12.545893808932146,2841,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-CMG|SBUX,CMG,SBUX,0.40526751110585935,-2.2372075907639877,10.985518963223623,2841,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-YUM|CMG,YUM,CMG,0.5419768601447853,-1.974168256893472,10.473635064493578,2841,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-MCD|DRI,MCD,DRI,0.44968921520162336,-2.1511294685381968,14.967080105602347,5540,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-SBUX|DRI,SBUX,DRI,0.0023515240114846897,-4.323632925460997,14.780148567703721,5540,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-DRI|YUM,DRI,YUM,0.04815077946374058,-3.35052241748765,11.125993938937565,4943,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-SBUX|MCD,SBUX,MCD,0.5388158982739562,-1.9802731773576259,14.472517366598643,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-MCD|YUM,MCD,YUM,0.3289505588466877,-2.3913755181891436,11.12304863305053,4943,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-SBUX|YUM,SBUX,YUM,0.47589240055443055,-2.1009082543245996,15.030964089243408,4943,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
-DG|COST,DG,COST,0.059607064208129217,-3.265722607520708,10.237306389158562,1883,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-COST|DLTR,COST,DLTR,0.2073202236119671,-2.6787340207300625,11.685289724105079,5584,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-TGT|COST,TGT,COST,0.3591159639448006,-2.3291194908373614,15.126416296153467,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-WMT|COST,WMT,COST,0.3819440979666696,-2.283241831274998,11.042184418231788,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-DLTR|DG,DLTR,DG,0.0364493009115649,-3.456520899475395,11.302514045798421,1883,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-TGT|DG,TGT,DG,0.28693292208347165,-2.4822947391885686,12.27634269459403,1883,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-DG|WMT,DG,WMT,0.4097964787853754,-2.228348676509914,8.839554419911714,1883,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-TGT|DLTR,TGT,DLTR,0.6831372202153451,-1.6862898616019717,14.721225708101633,5584,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-WMT|DLTR,WMT,DLTR,0.8354482208615286,-1.2808209721844503,12.045476896342224,5584,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-TGT|WMT,TGT,WMT,0.14552135253456505,-2.8662202232058522,14.29168070056432,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
-CPRI|SIG,CPRI,SIG,0.3853364810280059,-2.276498679167309,9.853375624050331,1357,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Luxury Goods,Luxury Goods,True,True
-CPRI|TPR,CPRI,TPR,0.24781032735546304,-2.573110712210785,12.243687847058922,1357,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Luxury Goods,Luxury Goods,True,True
-TPR|SIG,TPR,SIG,0.4490259994405596,-2.1524040901109363,10.92655661213161,4172,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Luxury Goods,Luxury Goods,True,True
+COF|MA,COF,MA,0.1333166440275464,-2.9094909084920975,12.128612534036108,2758,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
+COF|NAVI,COF,NAVI,0.2534052190254183,-2.5596701211613007,10.299911673901791,771,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
+NAVI|MA,NAVI,MA,0.5545271658092661,-1.9498510351830032,14.11530309212007,771,2017-05-09,True,Financial Services,Financial Services,Credit Services,Credit Services,True,True
 CSCO|HPE,CSCO,HPE,0.14851289290940267,-2.856008604473999,10.831683724713493,392,2017-05-09,True,Technology,Technology,Communication Equipment,Communication Equipment,True,True
 CSCO|MSI,CSCO,MSI,0.01836938921346902,-3.699189862094001,13.41499635328486,5628,2017-05-09,True,Technology,Technology,Communication Equipment,Communication Equipment,True,True
 MSI|HPE,MSI,HPE,0.20517842005558823,-2.684566721850159,9.564049172425548,392,2017-05-09,True,Technology,Technology,Communication Equipment,Communication Equipment,True,True
-NSC|CSX,NSC,CSX,0.19021604654160507,-2.7264332039213346,8.297208384154274,5628,2017-05-09,True,Industrials,Industrials,Railroads,Railroads,True,True
-UNP|CSX,UNP,CSX,0.14569158343531785,-2.865635203218188,12.520928828163912,5628,2017-05-09,True,Industrials,Industrials,Railroads,Railroads,True,True
-NSC|UNP,NSC,UNP,0.210476448055469,-2.6702070904368966,11.291135112017297,5628,2017-05-09,True,Industrials,Industrials,Railroads,Railroads,True,True
-GPN|CTAS,GPN,CTAS,0.35289554384688276,-2.341790434802347,13.192892268696125,4104,2017-05-09,True,Industrials,Industrials,Specialty Business Services,Specialty Business Services,True,True
-XOM|CVX,XOM,CVX,0.30047999112275753,-2.45234652830657,17.675501784883295,5628,2017-05-09,True,Energy,Energy,Oil & Gas Integrated,Oil & Gas Integrated,True,True
+GPN|CTAS,GPN,CTAS,0.13886068110561012,-2.8895000862427858,11.083865492474906,4104,2017-05-09,True,Industrials,Industrials,Specialty Business Services,Specialty Business Services,True,True
+DLTR|DG,DLTR,DG,0.0364493009115649,-3.456520899475395,11.302514045798421,1883,2017-05-09,True,Consumer Defensive,Consumer Defensive,Discount Stores,Discount Stores,True,True
 DHI|LEN,DHI,LEN,0.09212872714967801,-3.0812616380002265,9.549225556791262,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Residential Construction,Residential Construction,True,True
-DHI|PHM,DHI,PHM,0.07595950644712404,-3.165106823364907,10.17924091184886,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Residential Construction,Residential Construction,True,True
-PHM|LEN,PHM,LEN,0.41025626185382835,-2.22745059633639,14.273704211219362,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Residential Construction,Residential Construction,True,True
-DIS|NFLX,DIS,NFLX,0.23119862032900668,-2.614072386116925,11.323519047614633,3767,2017-05-09,True,Communication Services,Communication Services,Entertainment,Entertainment,True,True
-NWS|DIS,NWS,DIS,0.12496571424847425,-2.9407644252414453,10.846170412662412,980,2017-05-09,True,Communication Services,Communication Services,Entertainment,Entertainment,True,True
-DIS|NWSA,DIS,NWSA,0.26986487720691926,-2.521050502514169,10.15739582570996,980,2017-05-09,True,Communication Services,Communication Services,Entertainment,Entertainment,True,True
-NWS|NFLX,NWS,NFLX,0.011612176112467124,-3.8499831889384866,11.389976828037105,980,2017-05-09,True,Communication Services,Communication Services,Entertainment,Entertainment,True,True
-NWSA|NFLX,NWSA,NFLX,0.015895696503856385,-3.7476347110536685,11.764368761735255,980,2017-05-09,True,Communication Services,Communication Services,Entertainment,Entertainment,True,True
-NWS|NWSA,NWS,NWSA,0.16934768922146587,-2.788572721993374,6.0211227975343435,980,2017-05-09,True,Communication Services,Communication Services,Entertainment,Entertainment,True,True
+MCD|DRI,MCD,DRI,0.44968921520162336,-2.1511294685381968,14.967080105602347,5540,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Restaurants,Restaurants,True,True
 DVA|HCA,DVA,HCA,0.08129496635258926,-3.136019308613012,8.581013022624926,1552,2017-05-09,True,Healthcare,Healthcare,Medical Care Facilities,Medical Care Facilities,True,True
-UHS|DVA,UHS,DVA,0.15975768545442287,-2.8188596367545484,12.595246271058658,5418,2017-05-09,True,Healthcare,Healthcare,Medical Care Facilities,Medical Care Facilities,True,True
-UHS|HCA,UHS,HCA,0.0593679905078115,-3.267350441912663,10.064042919495307,1552,2017-05-09,True,Healthcare,Healthcare,Medical Care Facilities,Medical Care Facilities,True,True
-VRSK|EFX,VRSK,EFX,0.5503824931370715,-1.9578964535159553,7.935337687214422,1910,2017-05-09,True,Industrials,Industrials,Consulting Services,Consulting Services,True,True
-PLD|EXR,PLD,EXR,0.5144225044358987,-2.0271821145900932,10.619574325435018,3206,2017-05-09,True,Real Estate,Real Estate,REIT - Industrial,REIT - Industrial,True,True
-PSA|EXR,PSA,EXR,0.07184612920284682,-3.1886521349584394,6.6210149460395655,3206,2017-05-09,True,Real Estate,Real Estate,REIT - Industrial,REIT - Industrial,True,True
-PLD|PSA,PLD,PSA,0.3307826368678137,-2.3875320235604818,10.148381453883527,4896,2017-05-09,True,Real Estate,Real Estate,REIT - Industrial,REIT - Industrial,True,True
-GM|F,GM,F,0.6058451138638822,-1.8485682968617505,11.3137491290134,1628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Auto Manufacturers,Auto Manufacturers,True,True
-GWW|FAST,GWW,FAST,0.14106581575231653,-2.8817069455414046,12.833613430785466,5628,2017-05-09,True,Industrials,Industrials,Industrial Distribution,Industrial Distribution,True,True
-PWR|FLR,PWR,FLR,0.013324639298003878,-3.8055995255285784,10.300579284439358,4133,2017-05-09,True,Industrials,Industrials,Engineering & Construction,Engineering & Construction,True,True
-KIM|FRT,KIM,FRT,0.556449727913864,-1.946113700474352,14.548053145442003,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-MAC|FRT,MAC,FRT,0.12677996390093116,-2.933844267888357,11.062402957771413,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-O|FRT,O,FRT,0.0005489214938923336,-4.706767680708268,11.16434421330318,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-REG|FRT,REG,FRT,0.4892130548770887,-2.0754330975956163,8.296174036174998,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-SPG|FRT,SPG,FRT,0.2751560551528567,-2.508904497665498,8.554231616723587,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-MAC|KIM,MAC,KIM,0.1910150500573946,-2.7241451341804046,8.576047547577616,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-KIM|O,KIM,O,0.6468429922560137,-1.7644095488934062,11.981321437940846,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-KIM|REG,KIM,REG,0.13231149120630503,-2.913178840019797,14.21039096037165,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-KIM|SPG,KIM,SPG,0.6197910298354192,-1.8203391641675317,14.73077653476543,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-MAC|O,MAC,O,0.10535386598390634,-3.0207560030864853,8.485152450542511,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-MAC|REG,MAC,REG,0.15626141626723844,-2.8302105875139527,15.922912089676116,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-MAC|SPG,MAC,SPG,0.1866693627955786,-2.7366657272166677,6.562626569835999,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-REG|O,REG,O,0.38954833825311896,-2.2681505472817634,7.528769124756773,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-O|SPG,O,SPG,0.11092785505156816,-2.9969684295021612,12.520000632588191,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-REG|SPG,REG,SPG,0.5815863197065387,-1.8968842472658192,9.473069703456414,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
-FTI|HAL,FTI,HAL,0.3514616071534613,-2.3447227669425246,13.183426146211021,3999,2017-05-09,True,Energy,Energy,Oil & Gas Equipment & Services,Oil & Gas Equipment & Services,True,True
-NOV|FTI,NOV,FTI,0.4132822235107115,-2.2215457496078383,11.906159385391987,3999,2017-05-09,True,Energy,Energy,Oil & Gas Equipment & Services,Oil & Gas Equipment & Services,True,True
-SLB|FTI,SLB,FTI,0.5814257181248731,-1.897201214601031,8.682403842894955,3999,2017-05-09,True,Energy,Energy,Oil & Gas Equipment & Services,Oil & Gas Equipment & Services,True,True
-NOV|HAL,NOV,HAL,0.1502031603219146,-2.850302470604502,12.141765778705613,5166,2017-05-09,True,Energy,Energy,Oil & Gas Equipment & Services,Oil & Gas Equipment & Services,True,True
-HAL|SLB,HAL,SLB,0.0056478095661740045,-4.072336692926397,11.496316963773353,5628,2017-05-09,True,Energy,Energy,Oil & Gas Equipment & Services,Oil & Gas Equipment & Services,True,True
-NOV|SLB,NOV,SLB,0.06682529591104534,-3.2188892420562887,11.243258071479097,5166,2017-05-09,True,Energy,Energy,Oil & Gas Equipment & Services,Oil & Gas Equipment & Services,True,True
+EQT|EOG,EQT,EOG,0.615849009877771,-1.8283561680553813,8.580424339655112,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
+MUR|EOG,MUR,EOG,0.9006308085782888,-1.011570011416931,13.000707871878067,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
+MUR|EQT,MUR,EQT,0.1892046450791594,-2.7293384608712956,11.95292956850969,5628,2017-05-09,True,Energy,Energy,Oil & Gas E&P,Oil & Gas E&P,True,True
 GRMN|FTV,GRMN,FTV,2.1384552636723794e-06,-5.944346413712698,5.326460277121593,214,2017-05-09,True,Technology,Technology,Scientific & Technical Instruments,Scientific & Technical Instruments,True,True
-GOOG|GOOGL,GOOG,GOOGL,5.460118526673507e-13,-8.687766214152319,4.014288895386829,3203,2017-05-09,True,Communication Services,Communication Services,Internet Content & Information,Internet Content & Information,True,True
-GS|JEF,GS,JEF,0.080175696796354,-3.1419943716200662,12.408219559807268,4534,2017-05-09,True,Financial Services,Financial Services,Capital Markets,Capital Markets,True,True
-MS|GS,MS,GS,0.3909583861598367,-2.2653614692620696,10.335113086966176,4534,2017-05-09,True,Financial Services,Financial Services,Capital Markets,Capital Markets,True,True
-GS|SCHW,GS,SCHW,0.22272436337004675,-2.6378459717255636,10.970628410076136,4534,2017-05-09,True,Financial Services,Financial Services,Capital Markets,Capital Markets,True,True
-MS|JEF,MS,JEF,0.3659373081397386,-2.3153126497565277,12.94180199396759,5628,2017-05-09,True,Financial Services,Financial Services,Capital Markets,Capital Markets,True,True
-SCHW|JEF,SCHW,JEF,0.08676069361690819,-3.107730452092164,13.056770847508949,5628,2017-05-09,True,Financial Services,Financial Services,Capital Markets,Capital Markets,True,True
-SCHW|MS,SCHW,MS,0.43450708427677326,-2.1803721117914856,10.790892847261107,5628,2017-05-09,True,Financial Services,Financial Services,Capital Markets,Capital Markets,True,True
-MAT|HAS,MAT,HAS,0.29526538507642697,-2.4637955114295376,11.60781010477022,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Leisure,Leisure,True,True
-HD|LOW,HD,LOW,0.7466965621657644,-1.5370901986554135,11.369335255453919,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Home Improvement Retail,Home Improvement Retail,True,True
+GOOGL|GOOG,GOOGL,GOOG,0.041030631106683306,-3.412040510030146,3.986758787618803,3203,2017-05-09,True,Communication Services,Communication Services,Internet Content & Information,Internet Content & Information,True,True
+LOW|HD,LOW,HD,0.8892925074680684,-1.0674374798578308,11.072153736959574,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Home Improvement Retail,Home Improvement Retail,True,True
 HON|MMM,HON,MMM,0.2773788638958057,-2.503838256567804,15.585727364408356,5628,2017-05-09,True,Industrials,Industrials,Conglomerates,Conglomerates,True,True
-RIG|HP,RIG,HP,0.7144599711718714,-1.615133962615948,11.62378627544996,5628,2017-05-09,True,Energy,Energy,Oil & Gas Drilling,Oil & Gas Drilling,True,True
-STX|HPQ,STX,HPQ,0.5556914452609452,-1.9475881693540626,14.407036706835655,3627,2017-05-09,True,Technology,Technology,Computer Hardware,Computer Hardware,True,True
-HPQ|WDC,HPQ,WDC,0.015026211227295241,-3.7662468070097677,10.076070184136062,5628,2017-05-09,True,Technology,Technology,Computer Hardware,Computer Hardware,True,True
-STX|WDC,STX,WDC,0.589310230016624,-1.8815979049397498,15.555940910779132,3627,2017-05-09,True,Technology,Technology,Computer Hardware,Computer Hardware,True,True
-MDLZ|HSY,MDLZ,HSY,0.15226359932786154,-2.8434069755655087,11.378665944481561,4001,2017-05-09,True,Consumer Defensive,Consumer Defensive,Confectioners,Confectioners,True,True
-INCY|REGN,INCY,REGN,0.11593775272431978,-2.9763374671612204,11.554529424512785,5628,2017-05-09,True,Healthcare,Healthcare,Biotechnology,Biotechnology,True,True
-VRTX|INCY,VRTX,INCY,0.2771669377893444,-2.5043203749184193,14.03322817867335,5628,2017-05-09,True,Healthcare,Healthcare,Biotechnology,Biotechnology,True,True
-VRTX|REGN,VRTX,REGN,0.11136952696699903,-2.9951220849203994,11.809700941507758,5628,2017-05-09,True,Healthcare,Healthcare,Biotechnology,Biotechnology,True,True
-MAS|JCI,MAS,JCI,0.31278840692589466,-2.4256850626697037,13.550467520799817,5628,2017-05-09,True,Industrials,Industrials,Building Products & Equipment,Building Products & Equipment,True,True
+MDLZ|HSY,MDLZ,HSY,0.079091235534824,-3.1478462595551737,11.382098690084803,4001,2017-05-09,True,Consumer Defensive,Consumer Defensive,Confectioners,Confectioners,True,True
+MAS|JCI,MAS,JCI,0.40294106138047747,-2.2417674724267465,13.331685969426994,5628,2017-05-09,True,Industrials,Industrials,Building Products & Equipment,Building Products & Equipment,True,True
+MS|JEF,MS,JEF,0.24115085995045615,-2.5893348752696883,12.94255203979665,5628,2017-05-09,True,Financial Services,Financial Services,Capital Markets,Capital Markets,True,True
 KO|KDP,KO,KDP,0.5850427053131173,-1.890054111994253,13.186544573661092,2268,2017-05-09,True,Consumer Defensive,Consumer Defensive,Beverages - Non-Alcoholic,Beverages - Non-Alcoholic,True,True
 KDP|MNST,KDP,MNST,0.37958326979665374,-2.2879450639261822,13.754004860943516,2268,2017-05-09,True,Consumer Defensive,Consumer Defensive,Beverages - Non-Alcoholic,Beverages - Non-Alcoholic,True,True
-KDP|PEP,KDP,PEP,0.08755647230896679,-3.103728136048833,12.437108909968028,2268,2017-05-09,True,Consumer Defensive,Consumer Defensive,Beverages - Non-Alcoholic,Beverages - Non-Alcoholic,True,True
 KO|MNST,KO,MNST,0.24352750275961582,-2.583515683388536,9.443872589607558,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Beverages - Non-Alcoholic,Beverages - Non-Alcoholic,True,True
-PEP|KO,PEP,KO,0.282525186626283,-2.4921879943428573,9.186812926752863,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Beverages - Non-Alcoholic,Beverages - Non-Alcoholic,True,True
-PEP|MNST,PEP,MNST,0.0005587527736435485,-4.702301206019313,11.0142308954054,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Beverages - Non-Alcoholic,Beverages - Non-Alcoholic,True,True
-OKE|KMI,OKE,KMI,0.5715607648616896,-1.9166070596241243,19.44047185391157,1570,2017-05-09,True,Energy,Energy,Oil & Gas Midstream,Oil & Gas Midstream,True,True
-WMB|KMI,WMB,KMI,0.39712068333997874,-2.253204516548232,12.628590429935038,1570,2017-05-09,True,Energy,Energy,Oil & Gas Midstream,Oil & Gas Midstream,True,True
-WMB|OKE,WMB,OKE,0.3155881232621189,-2.419687431732719,13.226904635679228,5628,2017-05-09,True,Energy,Energy,Oil & Gas Midstream,Oil & Gas Midstream,True,True
-KSS|M,KSS,M,0.28807485802299704,-2.4797440277351774,12.738817011198138,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Department Stores,Department Stores,True,True
-MHK|WHR,MHK,WHR,0.16033378750031646,-2.817005706204041,13.132883832312153,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,"Furnishings, Fixtures & Appliances","Furnishings, Fixtures & Appliances",True,True
-VMC|MLM,VMC,MLM,0.6339918238937726,-1.7911893414718025,10.500339986701093,5628,2017-05-09,True,Basic Materials,Basic Materials,Building Materials,Building Materials,True,True
-PM|MO,PM,MO,0.5165393512830363,-2.023122869830377,12.964487591934763,2304,2017-05-09,True,Consumer Defensive,Consumer Defensive,Tobacco,Tobacco,True,True
-PSX|MPC,PSX,MPC,0.500019873109647,-2.0547634606268117,13.624049981507424,1277,2017-05-09,True,Energy,Energy,Oil & Gas Refining & Marketing,Oil & Gas Refining & Marketing,True,True
-VLO|MPC,VLO,MPC,0.388780151477413,-2.269671212264687,12.34710587398055,1478,2017-05-09,True,Energy,Energy,Oil & Gas Refining & Marketing,Oil & Gas Refining & Marketing,True,True
-PSX|VLO,PSX,VLO,0.1715998513823931,-2.7816294046517185,13.625438889163634,1277,2017-05-09,True,Energy,Energy,Oil & Gas Refining & Marketing,Oil & Gas Refining & Marketing,True,True
-ZTS|PRGO,ZTS,PRGO,0.7554930190058735,-1.5147492184106193,9.058483101977016,1075,2017-05-09,True,Healthcare,Healthcare,Drug Manufacturers - Specialty & Generic,Drug Manufacturers - Specialty & Generic,True,True
-RL|PVH,RL,PVH,0.04186839886090714,-3.4043610167274387,9.774165110876266,5010,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-PVH|UA,PVH,UA,0.21061311866892224,-2.669839663592737,14.148547978695296,285,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-PVH|UAA,PVH,UAA,0.4665278658621329,-2.1188317449734626,11.439359123925863,2886,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-PVH|VFC,PVH,VFC,0.49328060635623194,-2.067654588069402,11.890170980510659,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-RL|UA,RL,UA,0.3898215385019811,-2.2676099366367604,17.607192972063746,285,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-RL|UAA,RL,UAA,0.8332193951918594,-1.2883636209291829,9.254892262819755,2886,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-RL|VFC,RL,VFC,0.7845723041787527,-1.4369364945791685,9.540346092376042,5010,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-UA|UAA,UA,UAA,0.00032643022459857986,-4.835595190739024,7.294393124169313,285,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-VFC|UA,VFC,UA,0.29249507754446014,-2.46991735687425,7.26205086978851,285,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-VFC|UAA,VFC,UAA,0.04288078096171707,-3.395250127807322,5.247267242116657,2886,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Manufacturing,Apparel Manufacturing,True,True
-R|URI,R,URI,0.47496062613686063,-2.1026908697826485,11.366491045846303,4878,2017-05-09,True,Industrials,Industrials,Rental & Leasing Services,Rental & Leasing Services,True,True
-TJX|ROST,TJX,ROST,0.17909968475689453,-2.758938474623554,13.730062911141514,5628,2017-05-09,True,Consumer Cyclical,Consumer Cyclical,Apparel Retail,Apparel Retail,True,True
-WM|RSG,WM,RSG,0.06496612586737635,-3.2305472155129946,9.71535851011426,4745,2017-05-09,True,Industrials,Industrials,Waste Management,Waste Management,True,True
-SWK|SNA,SWK,SNA,0.017672185737389254,-3.712234919599836,13.036770988589488,5628,2017-05-09,True,Industrials,Industrials,Tools & Accessories,Tools & Accessories,True,True
-TAP|STZ,TAP,STZ,0.30417480851253736,-2.4442910619256266,14.382565469092444,5628,2017-05-09,True,Consumer Defensive,Consumer Defensive,Beverages - Brewers,Beverages - Brewers,True,True
-WELL|VTR,WELL,VTR,0.11031109086876134,-2.9995559160601237,9.391288900978735,5037,2017-05-09,True,Real Estate,Real Estate,REIT - Healthcare Facilities,REIT - Healthcare Facilities,True,True
+MAC|KIM,MAC,KIM,0.1910150500573946,-2.7241451341804046,8.576047547577616,5628,2017-05-09,True,Real Estate,Real Estate,REIT - Retail,REIT - Retail,True,True
