@@ -84,7 +84,7 @@ def arm_selection_table(
     cols = [*SELECTION_COLUMNS, *corr_cols]
     if fold_df.empty:
         return pd.DataFrame(columns=cols)
-    grouped = fold_df.groupby("arm", sort=False)
+    grouped = fold_df.groupby("arm", sort=True)
     out = pd.DataFrame(
         {
             "arm": list(grouped.groups),
