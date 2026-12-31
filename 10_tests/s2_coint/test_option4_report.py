@@ -73,14 +73,19 @@ def test_arm_selection_table_includes_inference_columns():
     for col in (
         "max_drawdown",
         "corr_to_s1",
-        "median_psr",
-        "median_dsr_local",
-        "median_dsr_stack",
-        "full_is_psr",
-        "full_is_dsr_local",
-        "full_is_dsr_stack",
+        "ann_sharpe_gross",
+        "sortino",
+        "cagr",
+        "calmar",
+        "n_trades",
+        "psr",
+        "dsr_local",
+        "dsr_stack",
     ):
         assert col in tbl.columns
+    assert tbl.loc[tbl["arm"] == "a", "psr"].iloc[0] == pytest.approx(0.65)
+    assert "median_psr" not in tbl.columns
+    assert "median_val_sortino" not in tbl.columns
 
 
 def test_median_sharpe_hint_is_commentary_only():
