@@ -18,7 +18,6 @@ from strategies.s3_trend.metrics import (
     corr_to_s1,
     corr_to_s2,
     cost_bps_per_year,
-    metrics_from_returns,
     metrics_from_returns_inference,
 )
 
@@ -145,20 +144,21 @@ def run_s3_backtest(
             )
             spy.index = pd.to_datetime(sp["date"])
             spy = spy.dropna()
+    trades = book.trades if book.trades is not None else pd.DataFrame()
+    n_trades = int(len(trades))
     m = metrics_from_returns_inference(
         book.returns_net,
         periods_per_year=ppy,
+        returns_gross=book.returns_gross,
+        n_trades=n_trades,
         n_trials_local=n_trials_local,
         n_trials_stack=n_trials_stack,
         spy_daily=spy,
         weights=book.weights if book.weights is not None else None,
         target_ann_vol=float(cfg.vt_target_ann_vol) if cfg.book_vt else None,
     )
-    gross_m = metrics_from_returns(book.returns_gross, periods_per_year=ppy)
-    m["ann_sharpe_gross"] = gross_m["ann_sharpe"]
     m["corr_to_s1"] = corr_to_s1(book.returns_net, s1_weekly)
     m["corr_to_s2"] = corr_to_s2(book.returns_net, s2_daily)
-    trades = book.trades if book.trades is not None else pd.DataFrame()
     # Book-level drag from gross minus net. Summing per-trade cost bps overstates it by
     # about the number of instruments (each trade's bps are on that instrument's notional).
     m["cost_bps_per_trade_sum_per_year"] = cost_bps_per_year(
@@ -170,14 +170,13 @@ def run_s3_backtest(
         if n_obs > 0
         else float("nan")
     )
-    n_entries = int(len(trades)) if trades is not None and not trades.empty else 0
-    m["n_entries"] = n_entries
+    m["n_entries"] = n_trades
 
     return S3BacktestResult(
         config=cfg,
         returns=book.returns_net,
         metrics=m,
         book=book,
-        pair_trades=trades.copy() if trades is not None else pd.DataFrame(),
+        pair_trades=trades.copy(),
         returns_gross=book.returns_gross,
     )

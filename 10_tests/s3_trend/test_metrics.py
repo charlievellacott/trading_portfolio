@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import inspect
 import os
 import sys
 
@@ -14,7 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from backtest.s3_trend import runner as s3_runner
+from backtest.s3_trend.runner import run_s3_backtest
+from strategies.s3_trend.config import S3SimConfig
 from strategies.s3_trend.metrics import (
     corr_to_s2,
     metrics_from_returns,
@@ -56,7 +56,29 @@ def test_corr_to_s2_sanity():
     assert np.isnan(corr_to_s2(short, short))
 
 
-def test_ann_sharpe_gross_present_in_runner():
-    src = inspect.getsource(s3_runner.run_s3_backtest)
-    assert "ann_sharpe_gross" in src
-    assert "returns_gross" in src
+def test_runner_logs_gross_sharpe_and_trade_count():
+    idx = pd.bdate_range("2010-01-01", periods=400)
+    rng = np.random.default_rng(3)
+    close = 100 * np.exp(np.cumsum(rng.normal(0.0003, 0.01, len(idx))))
+    panel = pd.DataFrame(
+        {
+            "date": idx,
+            "pair": "SPY",
+            "open": np.r_[close[0], close[:-1]],
+            "high": close * 1.01,
+            "low": close * 0.99,
+            "close": close,
+        }
+    )
+    cfg = S3SimConfig(
+        pairs=("SPY",),
+        tsmom_blend="single_3m",
+        cost_profile="B_ETF_ALPACA",
+        include_swap=False,
+    )
+    res = run_s3_backtest(panel, cfg)
+    gross = metrics_from_returns(res.returns_gross)["ann_sharpe"]
+    assert res.metrics["ann_sharpe_gross"] == pytest.approx(gross)
+    assert res.metrics["ann_sharpe_gross"] > res.metrics["ann_sharpe"]
+    assert res.metrics["n_trades"] == len(res.pair_trades) > 0
+    assert res.metrics["n_entries"] == res.metrics["n_trades"]

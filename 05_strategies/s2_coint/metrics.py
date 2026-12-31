@@ -1,4 +1,4 @@
-"""H-001 research-IS diagnostics: per-pair trades, cost drag, Sharpe/DD, rolling ADF."""
+"""S2 diagnostics: per-pair trades, cost drag, rolling ADF. Return metrics live in ``performance.metrics``."""
 
 from __future__ import annotations
 
@@ -8,6 +8,8 @@ import numpy as np
 import pandas as pd
 
 from data.processing.feature_implementation.cointegration import COINT_PVALUE
+from performance import metrics as shared_metrics
+from performance.metrics import sortino_from_returns  # noqa: F401 (re-export)
 from strategies.s2_coint.baseline import (
     PERIODS_PER_YEAR,
     PairSimResult,
@@ -38,106 +40,38 @@ def book_returns_to_calendar(
     return out
 
 
-def sortino_from_returns(
-    ret: pd.Series,
-    *,
-    periods_per_year: float = PERIODS_PER_YEAR,
-) -> float:
-    """Annualized mean over downside deviation (negative returns only)."""
-    r = pd.to_numeric(ret, errors="coerce").dropna().astype(float)
-    if r.empty:
-        return float("nan")
-    downside = r.loc[r < 0.0]
-    if downside.empty or float(downside.std(ddof=1)) <= 0:
-        return float("nan")
-    return float(np.sqrt(periods_per_year) * r.mean() / downside.std(ddof=1))
-
-
 def metrics_from_returns(
     ret: pd.Series,
     *,
     periods_per_year: float = PERIODS_PER_YEAR,
 ) -> dict:
-    """Ann. Sharpe, Sortino, max drawdown, Calmar, and observation count. Empty → NaNs."""
-    if ret.empty:
-        return {
-            "ann_sharpe": float("nan"),
-            "sortino": float("nan"),
-            "max_drawdown": float("nan"),
-            "calmar": float("nan"),
-            "n_days": 0,
-        }
-    mu = float(ret.mean())
-    sd = float(ret.std(ddof=1))
-    sharpe = float(np.sqrt(periods_per_year) * mu / sd) if sd > 0 else float("nan")
-    equity = (1.0 + ret).cumprod()
-    mdd = float((equity / equity.cummax() - 1.0).min())
-    n = int(ret.shape[0])
-    years = n / float(periods_per_year) if periods_per_year > 0 else float("nan")
-    if years and years > 0 and np.isfinite(years):
-        cagr = float(equity.iloc[-1] ** (1.0 / years) - 1.0)
-    else:
-        cagr = float("nan")
-    if np.isfinite(mdd) and abs(mdd) > 1e-12 and np.isfinite(cagr):
-        calmar = float(cagr / abs(mdd))
-    else:
-        calmar = float("nan")
-    return {
-        "ann_sharpe": sharpe,
-        "sortino": sortino_from_returns(ret, periods_per_year=periods_per_year),
-        "max_drawdown": mdd,
-        "calmar": calmar,
-        "n_days": n,
-    }
+    """Shared metric core on S2's calendar-dense book returns."""
+    return shared_metrics.metrics_from_returns(
+        ret, periods_per_year=periods_per_year, drop_missing=False
+    )
 
 
 def metrics_from_returns_inference(
     ret: pd.Series,
     *,
     periods_per_year: float = PERIODS_PER_YEAR,
+    returns_gross: pd.Series | None = None,
+    n_trades: int | None = None,
     n_trials_local: int | None = None,
     n_trials_stack: int | None = None,
     psr_benchmark: float = 0.0,
 ) -> dict:
-    """Net Sharpe / DD / n_days plus PSR and deflated Sharpe (local + stack trial counts).
-
-    ``psr`` defaults to P(true SR > 0) via ``psr_benchmark=0.0``.
-    """
-    from performance.sharpe_inference import (
-        deflated_sharpe_ratio,
-        probabilistic_sharpe_ratio,
-        return_moments,
+    """Shared metric log on S2's calendar-dense book returns."""
+    return shared_metrics.metrics_from_returns_inference(
+        ret,
+        periods_per_year=periods_per_year,
+        returns_gross=returns_gross,
+        n_trades=n_trades,
+        n_trials_local=n_trials_local,
+        n_trials_stack=n_trials_stack,
+        psr_benchmark=psr_benchmark,
+        drop_missing=False,
     )
-
-    base = metrics_from_returns(ret, periods_per_year=periods_per_year)
-    out = {
-        **base,
-        "psr": float("nan"),
-        "dsr_local": float("nan"),
-        "dsr_stack": float("nan"),
-        "skew": float("nan"),
-        "excess_kurtosis": float("nan"),
-        "n_trials_local": n_trials_local,
-        "n_trials_stack": n_trials_stack,
-    }
-    if ret.empty:
-        return out
-    mom = return_moments(ret, periods_per_year=periods_per_year)
-    out["skew"] = mom["skew"]
-    out["excess_kurtosis"] = float(mom["kurtosis"] - 3.0) if np.isfinite(mom["kurtosis"]) else float("nan")
-    # PSR/DSR are defined on the per-period Sharpe, not the annualized one.
-    sr = mom["sr_period"]
-    n = mom["n_obs"]
-    sk = mom["skew"]
-    ku = mom["kurtosis"]
-    out["psr"] = probabilistic_sharpe_ratio(
-        sr, n, sk, ku, sr_benchmark=psr_benchmark
-    )
-    if n_trials_local is not None and int(n_trials_local) >= 1:
-        out["dsr_local"] = deflated_sharpe_ratio(sr, n, sk, ku, int(n_trials_local))
-    if n_trials_stack is not None and int(n_trials_stack) >= 1:
-        out["dsr_stack"] = deflated_sharpe_ratio(sr, n, sk, ku, int(n_trials_stack))
-    return out
 
 
 def cost_bps_per_year(
