@@ -7,7 +7,13 @@ import os
 import pandas as pd
 import pytest
 
-from backtest.s3_trend.research import config_from_stack, is_v2_stack, star_stack_path
+from backtest.s3_trend.research import (
+    config_from_stack,
+    config_from_v2_stack,
+    is_v2_stack,
+    load_v2_star_stack,
+    star_stack_path,
+)
 from backtest.s3_trend.runner import run_s3_backtest
 from backtest.star_stack_io import load_star_stack
 from data.processing.s3_price_panel import ETF_MULTI_TICKERS
@@ -22,25 +28,27 @@ def _v2_stack() -> dict:
 
 
 def test_live_v2_star_stack_is_detected_as_v2():
-    stack = _v2_stack()
+    path, stack = load_v2_star_stack()
+    assert path.endswith("s3_v2_star_stack.json")
     assert is_v2_stack(stack)
     assert stack.get("FAMILY_STAR") == "ewmac"
-    assert "FORECAST_COL_STAR" in stack
+    assert stack.get("FORECAST_COL_STAR") == "ewmac_16_64"
+    assert int(stack.get("HORIZON_STAR")) == 63
 
 
 def test_v2_stack_maps_to_ewmac_portfolio_not_tsmom_blend():
     stack = _v2_stack()
-    cfg = config_from_stack(
+    cfg = config_from_v2_stack(
         stack,
         hyp_overrides={
             "book_mode": "ts",
             "pairs": ETF_MULTI_TICKERS,
             "include_swap": False,
         },
-        version="v2",
     )
     assert cfg.signal_family == "ewmac"
     assert cfg.book_mode == "ts"
+    assert cfg.forecast_col == "ewmac_16_64"
     assert cfg.forecast_col == stack["FORECAST_COL_STAR"]
     assert cfg.cost_profile == "B_ETF_ALPACA"
     assert cfg.include_swap is False
@@ -52,6 +60,11 @@ def test_v2_stack_maps_to_ewmac_portfolio_not_tsmom_blend():
         "single_1m",
         "equal_blend",
     }
+
+
+def test_s3_sim_config_default_forecast_is_ewmac_16_64():
+    cfg = S3SimConfig(pairs=("SPY",), signal_family="ewmac", book_mode="ts")
+    assert cfg.forecast_col == "ewmac_16_64"
 
 
 def test_v2_integer_horizon_63_does_not_raise():
@@ -113,11 +126,11 @@ def test_runner_refuses_ewmac_without_book_mode():
 
 def test_runner_v2_config_requires_forecast_col_on_panel():
     stack = _v2_stack()
-    cfg = config_from_stack(
+    cfg = config_from_v2_stack(
         stack,
         hyp_overrides={"pairs": ("SPY",), "include_swap": False, "book_mode": "ts"},
-        version="v2",
     )
+    assert cfg.forecast_col == "ewmac_16_64"
     dates = pd.bdate_range("2020-01-02", periods=10)
     panel = pd.DataFrame(
         {

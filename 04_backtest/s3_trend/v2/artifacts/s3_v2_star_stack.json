@@ -19,9 +19,9 @@
       256
     ]
   ],
-  "BLEND_STAR": "equal",
-  "HORIZON_STAR": 21,
-  "FORECAST_COL_STAR": "ewmac_blend",
+  "BLEND_STAR": "ewmac_16_64",
+  "HORIZON_STAR": 63,
+  "FORECAST_COL_STAR": "ewmac_16_64",
   "FORECAST_CAP_STAR": 2.0,
   "BOOK_MODE_STAR": "ts",
   "WEIGHTING_STAR": "equal",

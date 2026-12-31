@@ -187,13 +187,16 @@ unit difference into the H-001 IC interpretation.
 
 ### STAR mapping (v2 is not v1)
 
-`config_from_stack(..., version="v2")` maps the v2 STAR stack onto the EWMAC
-portfolio book: `FAMILY_STAR=ewmac`, `FORECAST_COL_STAR`, `BOOK_MODE_STAR`,
-weighting, HMM, band, and ETF costs. Integer `HORIZON_STAR` (`1` / `5` / `10` /
-`21` / `63`) is the factor-test hold length. It is **not** a v1 TSMOM blend
-(`1M` / `3M` / `12M`) and it does not change the daily engine. v2 notebooks
-must load `04_backtest/s3_trend/v2/artifacts/s3_v2_star_stack.json` and run
-`simulate_portfolio`. They must not fall through to `simulate_book`.
+`config_from_v2_stack` / `config_from_stack(..., version="v2")` maps the v2 STAR
+stack onto the EWMAC portfolio book: `FAMILY_STAR=ewmac`, `FORECAST_COL_STAR`,
+`BOOK_MODE_STAR`, weighting, HMM, band, and ETF costs. Backtest default is
+`FORECAST_COL_STAR=ewmac_16_64` and `HORIZON_STAR=63`. Integer `HORIZON_STAR`
+(`1` / `5` / `10` / `21` / `63`) is the factor-test hold length. It is **not** a
+v1 TSMOM blend (`1M` / `3M` / `12M`) and it does not change the daily engine.
+v2 notebooks must load `04_backtest/s3_trend/v2/artifacts/s3_v2_star_stack.json`
+via `load_v2_star_stack` and run `simulate_portfolio` through `run_s3_backtest`
+(`fold_val_metrics` / `full_is_metrics`). They must not fall through to
+`simulate_book`.
 
 ### FIRE_Z and entries
 

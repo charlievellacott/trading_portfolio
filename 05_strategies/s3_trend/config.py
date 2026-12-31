@@ -95,7 +95,7 @@ class S3SimConfig:
     weighting: str = "equal"
     ewmac_speeds: tuple[tuple[int, int], ...] = DEFAULT_EWMAC_SPEEDS
     forecast_cap: float = 2.0
-    forecast_col: str = "ewmac_blend"
+    forecast_col: str = "ewmac_16_64"
     hmm_mode: str = "off"
     hmm_col: str = "hmm_trend_prob"
     hmm_gate_threshold: float = 0.5

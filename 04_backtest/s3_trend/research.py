@@ -426,7 +426,7 @@ def config_from_stack(
     if stack_version == "v2":
         kwargs.setdefault("signal_family", "ewmac")
         kwargs.setdefault("book_mode", "ts")
-        kwargs.setdefault("forecast_col", "ewmac_blend")
+        kwargs.setdefault("forecast_col", "ewmac_16_64")
         # Integer HORIZON_STAR is the factor-test hold length, not a sim knob.
         # The v2 engine still updates the EWMAC target every day.
 
@@ -448,6 +448,44 @@ def config_from_stack(
         pass
 
     return S3SimConfig.from_dict(kwargs)
+
+
+def load_v2_star_stack(*, sleeve: str = "core") -> tuple[str, dict]:
+    """Load the v2 EWMAC STAR stack. Fail closed if the file or recipe is missing."""
+    path = star_stack_path(sleeve, version="v2")
+    stack = load_star_stack(path)
+    if not is_v2_stack(stack):
+        raise ValueError(f"expected a v2 EWMAC star stack, got {path}")
+    require_stars(
+        stack,
+        (
+            "FAMILY_STAR",
+            "FORECAST_COL_STAR",
+            "HORIZON_STAR",
+            "BOOK_MODE_STAR",
+            "COST_PROFILE_STAR",
+        ),
+    )
+    return path, stack
+
+
+def config_from_v2_stack(
+    stack: dict,
+    hyp_overrides: dict | None = None,
+) -> S3SimConfig:
+    """Map the v2 STAR stack onto the EWMAC portfolio simulator config."""
+    cfg = config_from_stack(stack, hyp_overrides=hyp_overrides, version="v2")
+    if str(cfg.signal_family) != "ewmac":
+        raise RuntimeError(
+            f"v2 backtest requires signal_family='ewmac', got {cfg.signal_family!r}"
+        )
+    if cfg.book_mode not in {"ts", "cs"}:
+        raise RuntimeError(
+            f"v2 backtest requires book_mode 'ts' or 'cs', got {cfg.book_mode!r}"
+        )
+    if not cfg.forecast_col:
+        raise RuntimeError("v2 backtest requires forecast_col")
+    return cfg
 
 
 def load_variant_ledger(
