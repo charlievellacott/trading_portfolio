@@ -27,10 +27,10 @@ Good in-sample metrics are not evidence until validated without reuse of the tes
 
 ## Metric discipline
 
-- **Report on every arm:** net `ann_sharpe`, `sortino`, `calmar`, `max_drawdown`, `corr_to_s1` (same return series). **No** programmatic STAR from a single metric or `median_sharpe_hint` / `idxmax`.
+- **Report on every arm:** net `ann_sharpe`, `ann_sharpe_gross`, `sortino`, `cagr`, `calmar`, `max_drawdown`, `n_trades`, `corr_to_s1` (same return series). Show each metric once. **No** programmatic STAR from a single metric or `median_sharpe_hint` / `idxmax`.
 - **STAR:** handwritten literal in the notebook freeze cell after reviewing tables.
 - **Secondary (trial-aware):** `psr`; `dsr_local` (N = current screen arms); `dsr_stack` (N = cumulative variant ledger). Diagnostic only.
-- Maintain a **variant ledger** (`04_backtest/s2_coint/v1/artifacts/s2_variant_ledger.json`) via `register_hypothesis_arms` when pre-registered arms change.
+- Maintain a **variant ledger** via `register_hypothesis_arms` when pre-registered arms change. S2 and S3 pass `version=` so v1 and v2 ledgers stay in separate files.
 - Compare against a naive baseline on the same universe and costs. **No PBO / CSCV** in this stack.
 
 ## Canonical modules (do not reimplement inline)
@@ -38,10 +38,11 @@ Good in-sample metrics are not evidence until validated without reuse of the tes
 | Need | Module / API |
 |------|----------------|
 | PSR / DSR math | `09_performance/sharpe_inference.py` |
-| Net metrics + inference | `05_strategies/s2_coint/metrics.py` — `metrics_from_returns_inference` |
+| Net metrics + inference | `09_performance/metrics.py` — `metrics_from_returns_inference` |
 | S2 runner | `04_backtest/s2_coint/runner.py` — `run_s2_backtest` |
-| Fold-val / selection | `04_backtest/s2_coint/report.py` |
-| Trial ledger | `04_backtest/s2_coint/research.py` |
+| Fold-val / selection | Sleeve `report.py` over `backtest.report.arm_selection_table` |
+| Trial ledger | Sleeve `research.py` over `backtest.variant_ledger.VariantLedger` |
+| Walk-forward folds | `backtest.walkforward.make_folds` with the sleeve embargo |
 | Interpretation | `05_strategies/s2_coint/s2_algorithm_notes.md` — PSR/DSR + ledger |
 
 For mandatory column wiring in hypothesis/backtest notebooks, see `.cursor/rules/backtest-inference-metrics.mdc`.

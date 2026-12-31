@@ -24,21 +24,21 @@ All Jupyter notebooks must be organized into clear, **numbered** markdown headin
 ## 3. Modeling / Signal Construction
 ## 4. Evaluation (plots, metrics, sanity checks)
 
-Hypothesis / backtest evaluation must show **net Sharpe, Sortino, and Calmar** per arm
+Hypothesis / backtest evaluation must show **net Sharpe, gross Sharpe, Sortino, CAGR, max drawdown, Calmar, and trade count** once per arm
 (`arm_selection_table` or equivalent). STAR freeze cells use an explicit literal
 (`STAR_VALUE = "..."`); never assign the stack from `median_sharpe_hint` or argmax on one column.
+Versioned sleeves pass `version=` and do not fall back across v1 and v2.
 
 ## Alphalens tear sheets (factor-test notebooks)
 
-When a notebook runs `al.tears.create_full_tear_sheet` (or an equivalent full tear helper):
+Factor-test tearsheets use the S1 Alphalens template from `backtest.factor_tearsheet`. Extra plots may follow; template plots stay.
+
+When a notebook writes a factor tearsheet:
 
 1. **Display and save** — show the tear in-notebook **and** write a multi-page **PDF**.
-2. **Directory** — `02_research/notebooks/s1_equities/factor_tests/tearsheets/` (create with `os.makedirs(..., exist_ok=True)` if missing).
+2. **Directory** — the sleeve factor-test `tearsheets/` folder (create with `os.makedirs(..., exist_ok=True)` if missing). S1 notebooks write `02_research/notebooks/s1_equities/factor_tests/tearsheets/`. S3 v2 writes `02_research/s3_trend/v2/notebooks/factor_tests/tearsheets/`.
 3. **Filename** — `H-XXX_{factor_col}.pdf` where `H-XXX` is the hypothesis id and `factor_col` is the exact panel column (stem + window/mode arguments), e.g. `H-002_gk_vol_reversal_5_63.pdf`, `H-004_residual_mom_126_21.pdf`.
-4. **Capture pattern** — Alphalens calls `plt.show()` after each plot (clears figures under Agg). Temporarily replace `plt.show` so each figure with axes is written into the PDF via `matplotlib.backends.backend_pdf.PdfPages` before `plt.close("all")`. Restore `plt.show` in a `finally` block.
+4. **Writer** — call `backtest.factor_tearsheet.write_alphalens_pdf` (or the sleeve wrapper). Existing S1 notebooks that still capture `plt.show` into `PdfPages` stay valid when the PDF keeps the template pages.
 5. **Re-runs** overwrite the same path. Do not auto-tear every screened column unless the user asks (runtime).
 
-Define `TEARSHEET_DIR` next to other paths in `## 0. Imports & Config`. Import `matplotlib` / `pyplot` / `PdfPages` there (or in the evaluation helpers cell).
-
-
-Hypothesis and backtest evaluation shows net Sharpe, gross Sharpe, Sortino, CAGR, max drawdown, Calmar, and trade count once per arm. Factor-test tearsheets use the S1 Alphalens template from `backtest.factor_tearsheet`. Extra plots may follow; template plots stay. Versioned sleeves pass `version=` and do not fall back across v1 and v2.
+Define `TEARSHEET_DIR` next to other paths in `## 0. Imports & Config`.
