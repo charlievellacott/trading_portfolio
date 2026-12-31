@@ -6,13 +6,20 @@ import numpy as np
 import pandas as pd
 
 from data.processing.feature_implementation.trend_signals import (
+    blend_forecasts,
     cap_forecast,
     ewmac,
     forecast_scalar,
     turning_point_agree,
     turning_point_state,
 )
-from data.processing.s3_feature_store import add_trend_factors
+from data.processing.s3_feature_store import (
+    add_trend_factors,
+    apply_scaled_capped_forecasts,
+    ensure_scaled_ewmac_forecast,
+    fit_research_forecast_scalars,
+    load_forecast_scalars,
+)
 
 
 def _close(n: int = 400, seed: int = 0) -> pd.Series:
@@ -43,6 +50,20 @@ def test_ewmac_no_lookahead_prefix():
         rtol=1e-10,
         atol=1e-10,
     )
+
+
+def test_blend_skips_missing_speeds():
+    frame = pd.DataFrame(
+        {
+            "ewmac_8_32": [1.0, 1.0],
+            "ewmac_16_64": [np.nan, -1.0],
+            "ewmac_32_128": [np.nan, 1.0],
+            "ewmac_64_256": [np.nan, -1.0],
+        }
+    )
+    blend = blend_forecasts(frame)
+    assert float(blend.iloc[0]) == 1.0
+    assert abs(float(blend.iloc[1])) < 1e-12
 
 
 def test_cap_and_scalar():
@@ -80,7 +101,111 @@ def test_add_trend_factors_columns():
                 }
             )
     panel = pd.DataFrame(rows)
-    out = add_trend_factors(panel, feature_subset=["ewmac", "blend"])
-    for col in ("ewmac_8_32", "ewmac_16_64", "ewmac_32_128", "ewmac_64_256", "ewmac_blend"):
-        assert col in out.columns
+    raw = add_trend_factors(panel, feature_subset=["ewmac"], apply_cap=False)
+    for col in ("ewmac_8_32", "ewmac_16_64", "ewmac_32_128", "ewmac_64_256"):
+        assert col in raw.columns
+    assert "ewmac_blend" not in raw.columns
+
+    capped = add_trend_factors(
+        panel, feature_subset=["ewmac", "blend"], apply_cap=True
+    )
+    assert capped["ewmac_blend"].abs().max() <= 2.0 + 1e-9
+
+
+def _two_asset_panel(n: int = 400) -> pd.DataFrame:
+    idx = pd.date_range("2010-01-01", periods=n, freq="B")
+    rows = []
+    for pair in ("SPY", "TLT"):
+        c = _close(n, seed=hash(pair) % 10_000)
+        for i, dt in enumerate(idx):
+            rows.append(
+                {
+                    "date": dt,
+                    "pair": pair,
+                    "open": float(c.iloc[i]),
+                    "high": float(c.iloc[i]),
+                    "low": float(c.iloc[i]),
+                    "close": float(c.iloc[i]),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def test_scalar_fit_ignores_post_is_rows():
+    panel = add_trend_factors(_two_asset_panel(500), feature_subset=["ewmac"], apply_cap=False)
+    panel["date"] = pd.to_datetime(panel["date"])
+    cut = panel["date"].quantile(0.6)
+    is_mask = panel["date"] <= cut
+    scalars_is = fit_research_forecast_scalars(panel, train_mask=is_mask)
+    # Inflate post-IS magnitudes; IS scalars must not move.
+    shocked = panel.copy()
+    shocked.loc[~is_mask, "ewmac_8_32"] = shocked.loc[~is_mask, "ewmac_8_32"] * 50.0
+    scalars_shocked = fit_research_forecast_scalars(shocked, train_mask=is_mask)
+    assert abs(scalars_is["ewmac_8_32"] - scalars_shocked["ewmac_8_32"]) < 1e-12
+    # Applying the IS scalar must not use the OOS mean abs.
+    applied = apply_scaled_capped_forecasts(shocked, scalars_is)
+    is_abs = float(applied.loc[is_mask, "ewmac_8_32"].abs().mean())
+    assert is_abs <= 2.0 + 1e-9
+
+
+def test_cap_after_scale_and_blend_of_capped_speeds():
+    panel = add_trend_factors(_two_asset_panel(500), feature_subset=["ewmac"], apply_cap=False)
+    mask = pd.Series(True, index=panel.index)
+    scalars = fit_research_forecast_scalars(panel, train_mask=mask)
+    # Force a raw value that is below the cap before scaling and above after.
+    panel = panel.copy()
+    panel.loc[panel.index[300], "ewmac_8_32"] = 0.4
+    scalars = dict(scalars)
+    scalars["ewmac_8_32"] = 10.0
+    out = apply_scaled_capped_forecasts(panel, scalars, forecast_cap=2.0)
+    assert float(out.loc[panel.index[300], "ewmac_8_32"]) == 2.0
+    speed_cols = ["ewmac_8_32", "ewmac_16_64", "ewmac_32_128", "ewmac_64_256"]
+    expected = out[speed_cols].mean(axis=1).clip(-2.0, 2.0)
+    np.testing.assert_allclose(
+        out["ewmac_blend"].to_numpy(dtype=float),
+        expected.to_numpy(dtype=float),
+        equal_nan=True,
+    )
     assert out["ewmac_blend"].abs().max() <= 2.0 + 1e-9
+
+
+def test_fallback_fails_closed_without_scalars(tmp_path):
+    panel = _two_asset_panel(80)
+    try:
+        load_forecast_scalars(root=str(tmp_path))
+        raised = False
+    except FileNotFoundError:
+        raised = True
+    assert raised
+    try:
+        ensure_scaled_ewmac_forecast(panel, root=str(tmp_path))
+        raised_ensure = False
+    except FileNotFoundError:
+        raised_ensure = True
+    assert raised_ensure
+
+
+def test_fallback_applies_persisted_scalars(tmp_path):
+    import json
+    import os
+
+    from data.processing.s3_price_panel import s3_data_dir
+
+    panel = add_trend_factors(_two_asset_panel(400), feature_subset=["ewmac"], apply_cap=False)
+    mask = pd.Series(True, index=panel.index)
+    scalars = fit_research_forecast_scalars(panel, train_mask=mask)
+    data_dir = s3_data_dir(str(tmp_path), version="v2")
+    os.makedirs(data_dir, exist_ok=True)
+    path = os.path.join(data_dir, "s3_v2_forecast_scalars.json")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"scalars": scalars}, fh)
+    raw_prices = _two_asset_panel(400)
+    out = ensure_scaled_ewmac_forecast(raw_prices, root=str(tmp_path))
+    assert "ewmac_blend" in out.columns
+    assert out["ewmac_blend"].abs().max() <= 2.0 + 1e-9
+    # Unscaled raw blend must not be what the fallback returns.
+    raw_blend = add_trend_factors(raw_prices, feature_subset=["ewmac", "blend"], apply_cap=False)
+    assert not np.allclose(
+        out["ewmac_blend"].fillna(0.0).to_numpy(dtype=float),
+        raw_blend["ewmac_blend"].fillna(0.0).to_numpy(dtype=float),
+    )

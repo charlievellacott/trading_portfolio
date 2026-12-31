@@ -1,4 +1,54 @@
 {
-  "entries": [],
-  "cumulative_arms": 0
+  "entries": [
+    {
+      "hyp_id": "H-001",
+      "arms": [
+        "ewmac_8_32",
+        "ewmac_16_64",
+        "ewmac_32_128",
+        "ewmac_64_256",
+        "ewmac_blend"
+      ],
+      "n_arms": 5
+    },
+    {
+      "hyp_id": "H-002",
+      "arms": [
+        "disagree"
+      ],
+      "n_arms": 1
+    },
+    {
+      "hyp_id": "H-003",
+      "arms": [
+        "vix_level",
+        "vix_z",
+        "vix_chg_5"
+      ],
+      "n_arms": 3
+    },
+    {
+      "hyp_id": "H-004",
+      "arms": [
+        "stock_bond_spread_20"
+      ],
+      "n_arms": 1
+    },
+    {
+      "hyp_id": "H-005",
+      "arms": [
+        "hmm_trend_prob"
+      ],
+      "n_arms": 1
+    },
+    {
+      "hyp_id": "H-006",
+      "arms": [
+        "ts",
+        "cs"
+      ],
+      "n_arms": 2
+    }
+  ],
+  "cumulative_arms": 13
 }

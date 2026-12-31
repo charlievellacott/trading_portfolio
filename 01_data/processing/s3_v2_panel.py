@@ -2,20 +2,25 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import os
 from collections.abc import Sequence
-from datetime import date
+from datetime import date, datetime, timezone
 
 import numpy as np
 import pandas as pd
 
 from data.ingestion.alternative_data.fred_fetcher import fetch_fred_series
+from data.processing.feature_implementation.trend_signals import DEFAULT_EWMAC_SPEEDS
 from data.processing.s3_feature_store import (
     add_stock_bond_factors,
     add_trend_factors,
     add_turning_point_factors,
     add_vix_factors,
+    apply_scaled_capped_forecasts,
+    fit_research_forecast_scalars,
+    forecast_scalars_path,
 )
 from data.processing.s3_price_panel import (
     ETF_MULTI_TICKERS,
@@ -47,11 +52,15 @@ def add_forward_labels(
     signal_col: str | None = None,
     vol_span: int = 36,
 ) -> pd.DataFrame:
-    """Open-to-open forward returns and optional continuation labels.
+    """Open-to-open forward returns and optional trend-trade PnL labels.
 
     Timing (S3 close-t → open-t+1):
     - ``fwd_ret_h`` = ``Open_{t+1+h} / Open_{t+1} - 1``
-    - ``cont_h`` = ``sign(signal_t) * fwd_ret_h / sigma_t`` when ``signal_col`` set
+    - ``fwd_ret_vol_h`` = ``fwd_ret_h / sigma_t`` (unsigned; independent of signal)
+    - ``trend_pnl_vol_h`` = ``sign(signal_t) * fwd_ret_vol_h`` when ``signal_col`` set
+
+    ``sigma_t`` is the EWMA std of close-to-close returns, span ``vol_span``,
+    known at close ``t``. Does not write ``cont_*`` or ``fwd_scaled_*``.
     """
     asset = "pair" if "pair" in panel.columns else "ticker"
     if asset not in panel.columns:
@@ -73,18 +82,21 @@ def add_forward_labels(
         for h in hs:
             exit_ = o.shift(-(1 + h))
             g[f"fwd_ret_{h}"] = exit_ / fill - 1.0
+        c = pd.to_numeric(g["close"], errors="coerce").astype(float)
+        rets = c.pct_change(fill_method=None)
+        vol = rets.ewm(span=int(vol_span), min_periods=int(vol_span), adjust=False).std(
+            bias=False
+        )
+        vol = vol.replace(0.0, np.nan)
+        for h in hs:
+            g[f"fwd_ret_vol_{h}"] = g[f"fwd_ret_{h}"] / vol
         if signal_col is not None:
             if signal_col not in g.columns:
                 raise ValueError(f"panel missing signal_col {signal_col!r}")
-            c = pd.to_numeric(g["close"], errors="coerce").astype(float)
-            rets = c.pct_change(fill_method=None)
-            vol = rets.ewm(span=int(vol_span), min_periods=int(vol_span), adjust=False).std(
-                bias=False
-            )
             sig = pd.to_numeric(g[signal_col], errors="coerce").astype(float)
             sgn = np.sign(sig.replace(0.0, np.nan))
             for h in hs:
-                g[f"cont_{h}"] = sgn * g[f"fwd_ret_{h}"] / vol.replace(0.0, np.nan)
+                g[f"trend_pnl_vol_{h}"] = sgn * g[f"fwd_ret_vol_{h}"]
         parts.append(g)
     return pd.concat(parts, ignore_index=True)
 
@@ -129,8 +141,24 @@ def build_s3_v2_panel(
     out = prices.copy()
     out["date"] = pd.to_datetime(out["date"])
 
+    scalars_payload: dict | None = None
     if include_features:
-        out = add_trend_factors(out, feature_subset=["ewmac", "blend"])
+        # Raw uncapped speeds only. Scale / cap / blend happens next.
+        out = add_trend_factors(
+            out, feature_subset=["ewmac"], apply_cap=False
+        )
+        train_mask = out["date"] <= pd.Timestamp(S3_RESEARCH_IS_END)
+        scalars = fit_research_forecast_scalars(out, train_mask=train_mask)
+        out = apply_scaled_capped_forecasts(out, scalars)
+        n_fit = int(train_mask.sum())
+        scalars_payload = {
+            "target_abs": 1.0,
+            "is_end": str(pd.Timestamp(S3_RESEARCH_IS_END).date()),
+            "n_fit_rows": n_fit,
+            "fitted_at_utc": datetime.now(timezone.utc).isoformat(),
+            "speeds": [list(s) for s in DEFAULT_EWMAC_SPEEDS],
+            "scalars": {k: float(v) for k, v in scalars.items()},
+        }
         out = add_turning_point_factors(out)
         out = add_stock_bond_factors(out)
         if include_vix:
@@ -147,6 +175,8 @@ def build_s3_v2_panel(
             horizons=label_horizons,
             signal_col=col,
         )
+    if scalars_payload is not None:
+        out.attrs["forecast_scalars"] = scalars_payload
     return out
 
 
@@ -176,12 +206,23 @@ def write_v2_panels(
     os.makedirs(os.path.dirname(train_path), exist_ok=True)
     train.to_parquet(train_path, index=False)
     full.to_parquet(full_path, index=False)
+    payload = panel.attrs.get("forecast_scalars")
+    if not payload:
+        raise ValueError(
+            "panel.attrs['forecast_scalars'] missing; rebuild with "
+            "build_s3_v2_panel so research-IS scalars can be persisted"
+        )
+    scalars_path = forecast_scalars_path(root=root)
+    with open(scalars_path, "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+        fh.write("\n")
     logger.info(
-        "wrote v2 panels train=%s rows=%d full=%s rows=%d",
+        "wrote v2 panels train=%s rows=%d full=%s rows=%d scalars=%s",
         train_path,
         len(train),
         full_path,
         len(full),
+        scalars_path,
     )
     return train_path, full_path
 

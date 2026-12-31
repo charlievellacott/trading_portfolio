@@ -48,6 +48,50 @@ def per_asset_ic(
     return pd.Series(rows, dtype=float, name="ic")
 
 
+def mean_per_asset_ic(
+    panel: pd.DataFrame,
+    signal_col: str,
+    label_col: str,
+) -> float:
+    """Mean of per-asset time-series Spearman ICs."""
+    s = per_asset_ic(panel, signal_col, label_col).dropna()
+    if s.empty:
+        return float("nan")
+    return float(s.mean())
+
+
+def per_asset_icir(
+    panel: pd.DataFrame,
+    signal_col: str,
+    label_col: str,
+) -> pd.Series:
+    """Monthly time-series Spearman IC within each asset, then ICIR."""
+    asset = _asset_col(panel)
+    rows: dict[str, float] = {}
+    d = panel.copy()
+    d["date"] = pd.to_datetime(d["date"])
+    for name, g in d.groupby(asset, sort=False):
+        g = g.sort_values("date")
+        monthly: dict[pd.Timestamp, float] = {}
+        period = g["date"].dt.to_period("M").dt.to_timestamp(how="end")
+        for p, sub in g.groupby(period, sort=True):
+            monthly[pd.Timestamp(p)] = _spearman(sub[signal_col], sub[label_col])
+        rows[str(name)] = icir(pd.Series(monthly, dtype=float))
+    return pd.Series(rows, dtype=float, name="icir")
+
+
+def mean_per_asset_icir(
+    panel: pd.DataFrame,
+    signal_col: str,
+    label_col: str,
+) -> float:
+    """Mean of per-asset monthly ICIRs."""
+    s = per_asset_icir(panel, signal_col, label_col).dropna()
+    if s.empty:
+        return float("nan")
+    return float(s.mean())
+
+
 def pooled_ic(
     panel: pd.DataFrame,
     signal_col: str,
@@ -97,9 +141,9 @@ def ic_decay(
     signal_col: str,
     horizons: Sequence[int],
     *,
-    label_prefix: str = "cont_",
+    label_prefix: str = "trend_pnl_vol_",
 ) -> pd.DataFrame:
-    """Pooled IC and ICIR of ``signal_col`` vs ``{label_prefix}{h}`` for each h."""
+    """Mean per-asset IC / ICIR of ``signal_col`` vs ``{label_prefix}{h}``."""
     rows: list[dict] = []
     for h in horizons:
         col = f"{label_prefix}{int(h)}"
@@ -108,6 +152,8 @@ def ic_decay(
                 {
                     "horizon": int(h),
                     "label": col,
+                    "mean_asset_ic": float("nan"),
+                    "mean_asset_icir": float("nan"),
                     "pooled_ic": float("nan"),
                     "icir": float("nan"),
                 }
@@ -118,12 +164,43 @@ def ic_decay(
             {
                 "horizon": int(h),
                 "label": col,
+                "mean_asset_ic": mean_per_asset_ic(panel, signal_col, col),
+                "mean_asset_icir": mean_per_asset_icir(panel, signal_col, col),
                 "pooled_ic": pooled_ic(panel, signal_col, col),
                 "icir": icir(series),
                 "n_months": int(series.dropna().shape[0]),
             }
         )
     return pd.DataFrame(rows)
+
+
+def ic_decay_table(
+    panel: pd.DataFrame,
+    signal_cols: Sequence[str],
+    horizons: Sequence[int],
+    *,
+    label_prefix: str = "trend_pnl_vol_",
+) -> pd.DataFrame:
+    """Stack ``ic_decay`` rows for several signal columns."""
+    parts: list[pd.DataFrame] = []
+    for col in signal_cols:
+        decay = ic_decay(panel, col, horizons, label_prefix=label_prefix)
+        decay = decay.copy()
+        decay.insert(0, "arm", col)
+        parts.append(decay)
+    if not parts:
+        return pd.DataFrame(
+            columns=[
+                "arm",
+                "horizon",
+                "label",
+                "mean_asset_ic",
+                "mean_asset_icir",
+                "pooled_ic",
+                "icir",
+            ]
+        )
+    return pd.concat(parts, ignore_index=True)
 
 
 def bucket_returns(
@@ -244,6 +321,8 @@ def fold_icir_table(
         rows.append(
             {
                 "fold_id": f.fold_id,
+                "mean_asset_ic": mean_per_asset_ic(sub, signal_col, label_col),
+                "mean_asset_icir": mean_per_asset_icir(sub, signal_col, label_col),
                 "pooled_ic": pooled_ic(sub, signal_col, label_col),
                 "icir": icir(series),
                 "n_rows": int(len(sub)),
@@ -264,18 +343,25 @@ def summarize_factor(
     label_col: str,
     *,
     horizons: Sequence[int] = (1, 5, 10, 21, 63),
-    label_prefix: str = "cont_",
+    label_prefix: str = "trend_pnl_vol_",
 ) -> dict:
     """One-shot summary dict for a factor column."""
     series = ic_series(panel, signal_col, label_col)
+    per_ic = per_asset_ic(panel, signal_col, label_col)
+    per_icir = per_asset_icir(panel, signal_col, label_col)
     return {
         "signal": signal_col,
         "label": label_col,
+        "mean_asset_ic": float(per_ic.dropna().mean()) if per_ic.notna().any() else float("nan"),
+        "mean_asset_icir": (
+            float(per_icir.dropna().mean()) if per_icir.notna().any() else float("nan")
+        ),
         "pooled_ic": pooled_ic(panel, signal_col, label_col),
         "icir": icir(series),
         "hit_rate": hit_rate(panel, signal_col, label_col),
         "turnover_proxy": turnover_proxy(panel, signal_col),
-        "per_asset_ic": per_asset_ic(panel, signal_col, label_col),
+        "per_asset_ic": per_ic,
+        "per_asset_icir": per_icir,
         "monthly_ic": series,
         "buckets": bucket_returns(panel, signal_col, label_col),
         "decay": ic_decay(
@@ -296,12 +382,21 @@ def write_factor_tearsheet_pdf(
     with PdfPages(path) as pdf:
         fig, ax = plt.subplots(figsize=(8.5, 5))
         ax.axis("off")
+        def _fmt(key: str) -> str:
+            val = summary.get(key)
+            try:
+                return f"{float(val):.4f}"
+            except (TypeError, ValueError):
+                return "nan"
+
         lines = [
             hdr,
-            f"pooled IC: {summary.get('pooled_ic'):.4f}",
-            f"ICIR: {summary.get('icir'):.4f}",
-            f"hit rate: {summary.get('hit_rate'):.4f}",
-            f"turnover proxy: {summary.get('turnover_proxy'):.4f}",
+            f"mean per-asset IC: {_fmt('mean_asset_ic')}",
+            f"mean per-asset ICIR: {_fmt('mean_asset_icir')}",
+            f"pooled IC (diagnostic): {_fmt('pooled_ic')}",
+            f"pooled monthly ICIR (diagnostic): {_fmt('icir')}",
+            f"hit rate: {_fmt('hit_rate')}",
+            f"turnover proxy: {_fmt('turnover_proxy')}",
         ]
         ax.text(0.05, 0.9, "\n".join(lines), va="top", family="monospace", fontsize=12)
         pdf.savefig(fig)
@@ -327,8 +422,12 @@ def write_factor_tearsheet_pdf(
         decay = summary.get("decay")
         if isinstance(decay, pd.DataFrame) and not decay.empty:
             fig, ax = plt.subplots(figsize=(8.5, 4))
-            ax.plot(decay["horizon"], decay["pooled_ic"], marker="o", label="IC")
-            ax.plot(decay["horizon"], decay["icir"], marker="s", label="ICIR")
+            ic_col = "mean_asset_ic" if "mean_asset_ic" in decay.columns else "pooled_ic"
+            icir_col = (
+                "mean_asset_icir" if "mean_asset_icir" in decay.columns else "icir"
+            )
+            ax.plot(decay["horizon"], decay[ic_col], marker="o", label="IC")
+            ax.plot(decay["horizon"], decay[icir_col], marker="s", label="ICIR")
             ax.set_title("IC / ICIR decay")
             ax.legend()
             ax.axhline(0.0, color="black", lw=0.8)
@@ -343,3 +442,85 @@ def write_factor_tearsheet_pdf(
             pdf.savefig(fig)
             plt.close(fig)
     return path
+
+
+def fire_sample_summary(panel: pd.DataFrame, fire_mask: pd.Series) -> dict:
+    """Fire-row counts: n, distinct dates, distinct months."""
+    if len(fire_mask) != len(panel):
+        raise ValueError("fire_mask length must match panel")
+    sub = panel.loc[fire_mask.astype(bool)].copy()
+    if sub.empty:
+        return {"n_rows": 0, "n_dates": 0, "n_months": 0, "fire_rate": 0.0}
+    dates = pd.to_datetime(sub["date"])
+    return {
+        "n_rows": int(len(sub)),
+        "n_dates": int(dates.nunique()),
+        "n_months": int(dates.dt.to_period("M").nunique()),
+        "fire_rate": float(fire_mask.astype(bool).mean()),
+    }
+
+
+def turning_point_continuation_table(
+    panel: pd.DataFrame,
+    label_col: str,
+    *,
+    state_col: str = "turning_point_state",
+    agree_col: str = "turning_point_agree",
+) -> pd.DataFrame:
+    """Mean trend-trade PnL by turning-point state and by agree / disagree."""
+    rows: list[dict] = []
+    y = pd.to_numeric(panel[label_col], errors="coerce")
+    if state_col in panel.columns:
+        for state, g in panel.groupby(state_col, dropna=True, sort=False):
+            lab = pd.to_numeric(g[label_col], errors="coerce")
+            rows.append(
+                {
+                    "group": str(state),
+                    "mean_label": float(lab.mean()) if lab.notna().any() else float("nan"),
+                    "n": int(lab.notna().sum()),
+                }
+            )
+    if agree_col in panel.columns:
+        agree = pd.to_numeric(panel[agree_col], errors="coerce")
+        for flag, name in ((1.0, "agree"), (0.0, "disagree")):
+            lab = y.loc[agree == flag]
+            rows.append(
+                {
+                    "group": name,
+                    "mean_label": float(lab.mean()) if lab.notna().any() else float("nan"),
+                    "n": int(lab.notna().sum()),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def date_level_metric_panel(
+    panel: pd.DataFrame,
+    metric_col: str,
+    label_col: str,
+    fire_mask: pd.Series | None = None,
+) -> pd.DataFrame:
+    """Collapse a market-wide metric to one row per date.
+
+    ``metric_col`` is identical across assets on a date. ``label_col`` is
+    averaged across the fire (or all) rows on that date so 19 copies of VIX
+    are not treated as 19 independent observations.
+    """
+    if fire_mask is not None and len(fire_mask) != len(panel):
+        raise ValueError("fire_mask length must match panel")
+    d = panel.copy()
+    d["date"] = pd.to_datetime(d["date"])
+    if fire_mask is not None:
+        d = d.loc[fire_mask.astype(bool)].copy()
+    if d.empty:
+        return pd.DataFrame(columns=["date", metric_col, label_col, "n"])
+    g = d.groupby("date", sort=True)
+    out = pd.DataFrame(
+        {
+            "date": g[metric_col].first().index,
+            metric_col: g[metric_col].first().to_numpy(),
+            label_col: g[label_col].mean().to_numpy(),
+            "n": g[label_col].count().to_numpy(),
+        }
+    )
+    return out.reset_index(drop=True)

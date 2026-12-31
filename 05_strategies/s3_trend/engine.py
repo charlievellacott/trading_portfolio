@@ -186,6 +186,11 @@ def compute_signal(panel_pair: pd.DataFrame, cfg: S3SimConfig) -> pd.Series:
     d = panel_pair.sort_values("date").reset_index(drop=True) if "date" in panel_pair.columns else panel_pair.copy()
     close = _close_series(d)
     family = cfg.signal_family
+    if family == "ewmac":
+        raise ValueError(
+            "signal_family='ewmac' is the v2 portfolio forecast; "
+            "use simulate_portfolio, not the v1 compute_signal path"
+        )
     tsmom = _tsmom_raw(close, cfg.tsmom_lookbacks, cfg.tsmom_blend)
     # Prefer precomputed tsmom columns when blend is a single horizon.
     blend_lb = _BLEND_LOOKBACK.get(cfg.tsmom_blend)

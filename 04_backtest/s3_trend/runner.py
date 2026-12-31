@@ -117,7 +117,14 @@ def run_s3_backtest(
         last = all_dates[min(int(all_dates.searchsorted(max(allowed))) + _TAIL_BARS, len(all_dates) - 1)]
         d = d.loc[d["date"] <= last].copy()
 
-    if getattr(cfg, "book_mode", None) in {"ts", "cs"}:
+    family = str(getattr(cfg, "signal_family", "") or "").strip().lower()
+    book_mode = getattr(cfg, "book_mode", None)
+    if family == "ewmac" or book_mode in {"ts", "cs"}:
+        if book_mode not in {"ts", "cs"}:
+            raise ValueError(
+                "v2 EWMAC configs require book_mode 'ts' or 'cs'; "
+                "refusing the v1 pair/book simulator"
+            )
         book = simulate_portfolio(d, cfg)
     else:
         book = simulate_book(d, cfg, rates_df=rates_df, reer_df=reer_df)

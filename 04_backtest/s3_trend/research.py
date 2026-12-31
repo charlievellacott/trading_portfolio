@@ -1,4 +1,4 @@
-"""Notebook helpers for the S3 FX trend hypothesis stack (research runner)."""
+"""Notebook helpers for the S3 trend hypothesis stack (research runner)."""
 
 from __future__ import annotations
 
@@ -177,11 +177,43 @@ def _parse_vt_flag(raw) -> bool | None:
     return None
 
 
+def _star_unset(raw) -> bool:
+    return raw in (None, "None", "")
+
+
+def is_v2_stack(stack: dict) -> bool:
+    """True when the STAR recipe is the v2 EWMAC portfolio book, not v1 TSMOM."""
+    family = str(stack.get("FAMILY_STAR") or stack.get("SIGNAL_FAMILY_STAR") or "").strip().lower()
+    if family == "ewmac":
+        return True
+    if not _star_unset(stack.get("FORECAST_COL_STAR")):
+        return True
+    if not _star_unset(stack.get("BOOK_MODE_STAR")):
+        return True
+    raw_h = stack.get("HORIZON_STAR")
+    if isinstance(raw_h, bool):
+        return False
+    if isinstance(raw_h, (int, float)):
+        return True
+    if str(raw_h).strip().isdigit():
+        return True
+    return False
+
+
+def _resolve_stack_version(stack: dict, version: str | None) -> str:
+    if version is not None:
+        ver = str(version).strip().lower()
+        if ver not in {"v1", "v2"}:
+            raise ValueError(f"version must be 'v1' or 'v2', got {version!r}")
+        return ver
+    return "v2" if is_v2_stack(stack) else "v1"
+
+
 def _map_tsmom_blend(stack: dict) -> str | None:
     raw = stack.get("TSMOM_BLEND_STAR")
-    if raw in (None, "None", ""):
+    if _star_unset(raw):
         raw = stack.get("HORIZON_STAR")
-    if raw in (None, "None", ""):
+    if _star_unset(raw):
         return None
     mapped = _BLEND_FROM_HORIZON.get(str(raw), str(raw))
     return mapped
@@ -230,9 +262,17 @@ def default_cost_profile_for_universe(universe: str | None) -> str:
 def config_from_stack(
     stack: dict,
     hyp_overrides: dict | None = None,
+    *,
+    version: str | None = None,
 ) -> S3SimConfig:
-    """Map frozen ``*_STAR`` keys onto ``S3SimConfig`` (unset → dataclass defaults)."""
+    """Map frozen ``*_STAR`` keys onto ``S3SimConfig`` (unset → dataclass defaults).
+
+    v1 maps ``HORIZON_STAR`` (`1M` / `3M` / `12M`) onto TSMOM blend and runs the
+    pair/book simulator. v2 maps EWMAC ``FORECAST_COL_STAR`` / ``BOOK_MODE_STAR``
+    and must not treat integer ``HORIZON_STAR`` as a TSMOM blend.
+    """
     kwargs: dict = {}
+    stack_version = _resolve_stack_version(stack, version)
 
     universe = stack.get("UNIVERSE_STAR")
     pairs = stack.get("PAIRS_STAR")
@@ -255,9 +295,10 @@ def config_from_stack(
     if lookbacks not in (None, "None", ""):
         kwargs["tsmom_lookbacks"] = tuple(int(x) for x in _as_tuple(lookbacks))
 
-    blend = _map_tsmom_blend(stack)
-    if blend is not None:
-        kwargs["tsmom_blend"] = blend
+    if stack_version != "v2":
+        blend = _map_tsmom_blend(stack)
+        if blend is not None:
+            kwargs["tsmom_blend"] = blend
 
     donch_n = stack.get("DONCHIAN_N_STAR")
     if donch_n not in (None, "None", ""):
@@ -381,6 +422,13 @@ def config_from_stack(
         fam = str(stack["FAMILY_STAR"]).strip().lower()
         if fam in {"ewmac", "tsmom", "donchian", "both"}:
             kwargs["signal_family"] = fam
+
+    if stack_version == "v2":
+        kwargs.setdefault("signal_family", "ewmac")
+        kwargs.setdefault("book_mode", "ts")
+        kwargs.setdefault("forecast_col", "ewmac_blend")
+        # Integer HORIZON_STAR is the factor-test hold length, not a sim knob.
+        # The v2 engine still updates the EWMAC target every day.
 
     if hyp_overrides:
         kwargs.update(hyp_overrides)

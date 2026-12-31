@@ -91,6 +91,52 @@ def efficiency_ratio(close: pd.Series, n: int = 20) -> pd.Series:
     return out.rename(f"efficiency_ratio_{window}")
 
 
+def _hmm_filter_step(
+    xt: float,
+    log_alpha: np.ndarray | None,
+    params,
+    *,
+    started: bool,
+) -> tuple[np.ndarray | None, float, bool]:
+    """One forward-filter step. Matches ``filter_mr_probability`` on finite x."""
+    if not np.isfinite(xt):
+        return log_alpha, float("nan"), started
+    means = np.array(params.means, dtype=float)
+    vars_ = np.array(params.vars, dtype=float)
+    log_trans = np.log(np.clip(np.array(params.trans, dtype=float), 1e-12, 1.0))
+    log_start = np.log(np.clip(np.array(params.start, dtype=float), 1e-12, 1.0))
+    ll = np.array(
+        [
+            -0.5
+            * (
+                np.log(2.0 * np.pi * max(float(vars_[0]), 1e-12))
+                + (xt - means[0]) ** 2 / max(float(vars_[0]), 1e-12)
+            ),
+            -0.5
+            * (
+                np.log(2.0 * np.pi * max(float(vars_[1]), 1e-12))
+                + (xt - means[1]) ** 2 / max(float(vars_[1]), 1e-12)
+            ),
+        ],
+        dtype=float,
+    )
+    if not started or log_alpha is None:
+        log_alpha = log_start + ll
+        started = True
+    else:
+        nxt = np.empty(2)
+        for j in range(2):
+            nxt[j] = ll[j] + np.logaddexp(
+                log_alpha[0] + log_trans[0, j],
+                log_alpha[1] + log_trans[1, j],
+            )
+        log_alpha = nxt
+    m = float(np.max(log_alpha))
+    p = np.exp(log_alpha - m)
+    p = p / p.sum()
+    return log_alpha, float(p[int(params.mr_state)]), started
+
+
 def hmm_trend_probability(
     feature: pd.Series,
     *,
@@ -102,9 +148,13 @@ def hmm_trend_probability(
     """Walk-forward filtered P(trending state) from a univariate feature.
 
     Fits a 2-state Gaussian HMM on expanding history ending strictly before
-    the next refit block. Uses ``filter_mr_probability`` (forward filter only).
+    the next refit block. Uses a forward filter only (never smoothed/Viterbi).
     ``trending`` is defined as the non-mean-reverting state
     (``1 - P(mr_state)``).
+
+    Between refits the filter is advanced one bar at a time. On a refit the
+    history through ``t`` is refiltered with the new parameters, matching the
+    previous full-history filter.
     """
     x = pd.to_numeric(feature, errors="coerce").astype(float)
     out = pd.Series(np.nan, index=x.index, dtype=float, name="hmm_trend_prob")
@@ -113,11 +163,14 @@ def hmm_trend_probability(
 
     params = None
     last_fit_end = -1
+    log_alpha: np.ndarray | None = None
+    started = False
+    arr = x.to_numpy(dtype=float)
     for i in range(len(x)):
-        # Refit when we have enough history and either first fit or due.
-        if i >= int(min_train) and (
+        refit = i >= int(min_train) and (
             params is None or (i - last_fit_end) >= int(refit_every)
-        ):
+        )
+        if refit:
             train = x.iloc[:i]
             train = train[np.isfinite(train)]
             if len(train) >= int(min_train):
@@ -126,14 +179,34 @@ def hmm_trend_probability(
                         train, n_iter=n_iter, seed=seed
                     )
                     last_fit_end = i
+                    # Refilter history through i with the new parameters.
+                    filt = filter_mr_probability(x.iloc[: i + 1], params)
+                    p_mr = float(filt.iloc[-1]) if len(filt) else float("nan")
+                    if np.isfinite(p_mr):
+                        out.iloc[i] = 1.0 - p_mr
+                    # Rebuild incremental state to match the full filter.
+                    log_alpha = None
+                    started = False
+                    for t in range(i + 1):
+                        log_alpha, _, started = _hmm_filter_step(
+                            float(arr[t]),
+                            log_alpha,
+                            params,
+                            started=started,
+                        )
+                    continue
                 except ValueError:
                     params = None
+                    log_alpha = None
+                    started = False
         if params is None:
             continue
-        # Filter on history through i (inclusive of x_i).
-        hist = x.iloc[: i + 1]
-        filt = filter_mr_probability(hist, params)
-        p_mr = float(filt.iloc[-1]) if len(filt) else float("nan")
+        log_alpha, p_mr, started = _hmm_filter_step(
+            float(arr[i]),
+            log_alpha,
+            params,
+            started=started,
+        )
         if np.isfinite(p_mr):
             out.iloc[i] = 1.0 - p_mr
     return out

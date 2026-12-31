@@ -137,7 +137,12 @@ def blend_forecasts(
             raise ValueError("weights must be finite and sum to a positive value")
         w = w / float(w.sum())
     stacked = frame.apply(pd.to_numeric, errors="coerce").astype(float)
-    out = (stacked * w).sum(axis=1, min_count=1)
+    # Equal / weighted mean of finite speeds. Missing warmup speeds are skipped,
+    # not treated as zero (that would shrink the blend toward 0).
+    finite = stacked.notna()
+    weighted = stacked.fillna(0.0).mul(w, axis=1)
+    denom = finite.astype(float).mul(w, axis=1).sum(axis=1)
+    out = weighted.sum(axis=1) / denom.replace(0.0, np.nan)
     out.name = "ewmac_blend"
     return out
 

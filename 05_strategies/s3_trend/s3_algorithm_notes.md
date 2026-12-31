@@ -154,27 +154,105 @@ panels in `01_data/data_files/s3_trend/v2/`, and backtests in `04_backtest/s3_tr
 Same as v1 core: signal / decision at **close of `t`**; fill at **open of `t+1`**.
 Labels are open-to-open from the fill: `fwd_ret_h = Open_{t+1+h} / Open_{t+1} - 1`.
 
+Live panel labels after the factor-test repair:
+
+- `fwd_ret_h` — unsigned open-to-open return.
+- `fwd_ret_vol_h` — unsigned return / `σ_t`. H-001 scores this. `σ_t` is the EWMA
+  std of close-to-close returns, span 36, known at close `t`.
+- `trend_pnl_vol_h` — `sign(signal_t) * fwd_ret_vol_h`. H-002–H-005 score this.
+  Positive means the trend trade continued.
+
+Do not score H-001 against `trend_pnl_vol_*` or the old `cont_*` columns.
+`trend_pnl_vol_*` already contains `sign(signal)`.
+
+Continuation `σ` is daily return vol. EWMAC uses annualized price vol. After the
+forecast scalar, H-001 IC does not need those two σs to match. Do not mix that
+unit difference into the H-001 IC interpretation.
+
 ### Signal
 
 - Volatility-scaled EWMAC: `(EMA_fast − EMA_slow) / σ_price` (EWMA vol).
-- Speeds `(8,32), (16,64), (32,128), (64,256)`; equal blend; forecast cap ±2.
-- Store API (`s3_feature_store`) has **no** `normalize` kwarg — scale is already
-  in units of volatility. Optional forecast scalar is fit on research IS only.
+- Speeds `(8,32), (16,64), (32,128), (64,256)`.
+- Order: raw uncapped speeds → one research-IS scalar per speed
+  (`date <= 2019-12-31` only) so mean `|forecast| = 1` → cap each speed at ±2 →
+  equal blend of the capped scaled speeds → cap the blend at ±2.
+- Persist scalars in `01_data/data_files/s3_trend/v2/s3_v2_forecast_scalars.json`.
+  Never fit scalars on 2020+ or on the full panel.
+- Store API (`s3_feature_store`) has **no** `normalize` kwarg. `add_trend_factors`
+  defaults to **raw** speeds. The finished forecast requires the persisted scalars.
 - Factor tests use the custom TS tear sheet in `backtest.s3_trend.factor_tearsheet`
-  (IC, ICIR, decay, buckets, conditional continuation). No Alphalens.
+  (mean per-asset IC / ICIR, decay, buckets, continuation tables). No Alphalens.
+- Primary H-001 score is the mean of the per-asset time-series ICs / ICIRs.
+  Pooled IC is diagnostic only.
+
+### STAR mapping (v2 is not v1)
+
+`config_from_stack(..., version="v2")` maps the v2 STAR stack onto the EWMAC
+portfolio book: `FAMILY_STAR=ewmac`, `FORECAST_COL_STAR`, `BOOK_MODE_STAR`,
+weighting, HMM, band, and ETF costs. Integer `HORIZON_STAR` (`1` / `5` / `10` /
+`21` / `63`) is the factor-test hold length. It is **not** a v1 TSMOM blend
+(`1M` / `3M` / `12M`) and it does not change the daily engine. v2 notebooks
+must load `04_backtest/s3_trend/v2/artifacts/s3_v2_star_stack.json` and run
+`simulate_portfolio`. They must not fall through to `simulate_book`.
+
+### FIRE_Z and entries
+
+The engine does **not** wait for `|forecast| >= FIRE_Z`. On decision date `t`,
+`simulate_portfolio` reads `cfg.forecast_col` (STAR: `FORECAST_COL_STAR`), clips
+to ±2, and in the default time-series book sets `target = forecast * risk_weight`.
+Sign chooses long vs short. Size scales with `|forecast|`. Fill is at the open of `t+1`.
+The target is updated every day; `HORIZON_STAR` does not hold the position for `h` bars.
+
+`FIRE_Z = 0.5` is a **research-only** filter for H-002–H-004. After scaling,
+`0.5` means absolute scaled blend at least half of average forecast strength.
+Tuning FIRE_Z, or turning it into a live entry gate, is deferred.
+
+### Long bias
+
+The v2 ETF book is long-biased. A raw trend Sharpe can be mostly long beta.
+H-001 prints a long-bias figure (share of days with `ewmac_blend > 0`, and mean
+`fwd_ret_vol_21` on long vs short days).
+
+### H-001 gate
+
+The H-001 existence gate is median fold-val mean-asset ICIR `> 0`. **This gate
+can fail.** A bare pass is weak evidence of an edge. The first-run ICIR near 1.6
+was an artifact of the signed label.
 
 ### HMM (point-in-time)
 
+Kaufman efficiency ratio over `n=20` is
+`|close_t - close_{t-20}| / sum of absolute daily close changes`.
+Near 1 means a directional path. Near 0 means chop. It is computed per asset
+from closes through `t` only.
+
+The HMM is a 2-state Gaussian model on that series. The filtered probability of
+the non-mean-reverting state is `hmm_trend_prob`.
+
+Why this input: the HMM is supposed to measure whether the **path** is trending,
+independently of the EWMAC forecast that H-009 would later gate. Using
+`|ewmac_blend|` made the HMM a restatement of the same signal, especially after
+a `|blend|` fire filter.
+
+Why filtered, not smoothed: a decision at close `t` may use only information
+through `t`.
+
 - Walk-forward Gaussian HMM; **filtered** probability only (never smoothed / Viterbi).
 - Fit on expanding train windows; apply from the next block.
-- Research test is conditional on a live trend fire (`|forecast| >= 0.5`).
-- Backtest overlay (gate / scale) runs only if the research test passes.
+- H-005 scores `hmm_trend_prob` vs `trend_pnl_vol_21` on all finite rows. It is
+  not fire-gated. PASS requires stronger continuation when trend probability is
+  high **and** a positive IC. `icir > 0` alone is not a pass.
+- Backtest overlay (gate / scale) runs only if the **redesigned** H-005 test
+  passes. The old H-005 PASS is void.
 
 ### Portfolio path
 
 `simulate_portfolio` (opt-in via `book_mode` in `{"ts","cs"}`):
 time-series (default) or cross-sectional ranks; weighting equal / inverse-vol / HRP;
 optional book vol target; daily no-trade band (`band_frac`).
+
+Old H-006+ artifacts must not be read against the rebuilt panel until those
+notebooks are rerun later.
 
 ### Metrics
 
