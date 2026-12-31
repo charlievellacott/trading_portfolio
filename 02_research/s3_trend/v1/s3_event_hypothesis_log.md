@@ -60,12 +60,12 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 
 | ID    | Date       | Asset | Factor                                                         | Data required                                | Status          |
 | ----- | ---------- | ----- | -------------------------------------------------------------- | -------------------------------------------- | --------------- |
-| E-001 | 2026-09-08 | FX    | Signed standardized surprise + \|z\| gate                      | Forecast calendar + G10 prices + OANDA costs | NOT IMPLEMENTED |
-| E-002 | 2026-09-08 | FX    | Impact tier (high / high+mid / all)                            | Event impact tags + E-001 stack              | NOT IMPLEMENTED |
-| E-003 | 2026-09-08 | FX    | Bar size: daily post-event vs intraday                         | Vendor 1H (+ yfinance validation window)     | NOT IMPLEMENTED |
-| E-004 | 2026-09-08 | FX    | Hold / exit rules                                              | Frozen E bar + signal                        | NOT IMPLEMENTED |
-| E-005 | 2026-09-08 | FX    | Standalone event vs confirm-only with core family              | Frozen core `FAMILY_STAR` + event stack      | NOT IMPLEMENTED |
-| E-006 | 2026-09-08 | FX    | Size ∝ \|z\| (scale 0.5–2)                                       | Frozen E-001…E-005 choices                   | NOT IMPLEMENTED |
+| E-001 | 2026-09-08 | FX    | Signed standardized surprise + \|z\| gate                      | Forecast calendar + G10 prices + OANDA costs | RUN — no STAR frozen |
+| E-002 | 2026-09-08 | FX    | Impact tier (high / high+mid / all)                            | Event impact tags + E-001 stack              | RUN — no STAR frozen |
+| E-003 | 2026-09-08 | FX    | Bar size: daily post-event vs intraday                         | Vendor 1H (+ yfinance validation window)     | RUN — no STAR frozen |
+| E-004 | 2026-09-08 | FX    | Hold / exit rules                                              | Frozen E bar + signal                        | NOT RUN |
+| E-005 | 2026-09-08 | FX    | Standalone event vs confirm-only with core family              | Frozen core `FAMILY_STAR` + event stack      | NOT RUN |
+| E-006 | 2026-09-08 | FX    | Size ∝ \|z\| (scale 0.5–2)                                       | Frozen E-001…E-005 choices                   | NOT RUN |
 
 
 ---
@@ -75,7 +75,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 
 | Field                  | |
 | ---------------------- | --- |
-| **Status**             | NOT IMPLEMENTED |
+| **Status**             | RUN — no STAR frozen |
 | **What it is**         | Economic surprise trading: signed \(z\) via quote convention, optional Alphalens/IC diagnosis, then after-cost backtest with a shared \|z\| gate. |
 | **Hypothesis**         | Standardized signed surprise has after-cost edge on affected G10 pairs; a global \|z\| > k gate improves net Sharpe / DD vs ungated always-trade-on-print. |
 | **Economic rationale** | Markets reprice macro news with underreaction / overreaction; surprises are comparable only after per-release standardization. |
@@ -91,7 +91,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 
 | Field                  | |
 | ---------------------- | --- |
-| **Status**             | NOT IMPLEMENTED |
+| **Status**             | RUN — no STAR frozen |
 | **What it is**         | Restrict the calendar to high-impact only vs high+medium vs all tagged events. |
 | **Hypothesis**         | High-only (or high+mid) beats trading all events after costs. |
 | **Economic rationale** | Low-impact prints add turnover and noise; high-impact surprises drive FX. |
@@ -107,7 +107,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 
 | Field                  | |
 | ---------------------- | --- |
-| **Status**             | NOT IMPLEMENTED |
+| **Status**             | RUN — no STAR frozen |
 | **What it is**         | Decision/execution on **daily** post-event bars vs **1h** around the print, after costs. Floor: no sub-1h. |
 | **Hypothesis**         | One bar size wins on net Sharpe / DD; OANDA 1H is faithful enough vs yfinance where overlap exists. |
 | **Economic rationale** | Surprise alpha may be fast (hours) or persist into the next daily session; costs rise with finer bars. |
@@ -124,7 +124,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 | Field                  | |
 | ---------------------- | --- |
 | **What it is**         | How long to keep event risk on after entry. |
-| **Status**             | NOT IMPLEMENTED |
+| **Status**             | NOT RUN |
 | **Hypothesis**         | A pre-registered exit rule beats hold-until-next-news on net Sharpe / DD. |
 | **Economic rationale** | Event drift is finite; next unrelated print is not an economic exit. |
 | **Data required**      | Frozen bar size + signal. |
@@ -139,7 +139,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 
 | Field                  | |
 | ---------------------- | --- |
-| **Status**             | NOT IMPLEMENTED |
+| **Status**             | NOT RUN |
 | **What it is**         | Event book as standalone overlay vs risk only when surprise **agrees** with frozen core daily family (`FAMILY_STAR`). |
 | **Hypothesis**         | Confirm-only improves DD / corr properties vs standalone, or standalone wins on Sharpe — pick explicitly. |
 | **Economic rationale** | Events that fight the prevailing trend may be noise; confirmation reduces two-way churn with the core sleeve. |
@@ -155,7 +155,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 
 | Field                  | |
 | ---------------------- | --- |
-| **Status**             | NOT IMPLEMENTED |
+| **Status**             | NOT RUN |
 | **What it is**         | Position scale based on surprise magnitude after direction / gate / hold / integration are frozen. |
 | **Hypothesis**         | Scaling risk with \|z\| (clipped) beats flat size when \|z\| > k. |
 | **Economic rationale** | Larger standardized surprises warrant more risk; weak prints near the gate are marginal. |
