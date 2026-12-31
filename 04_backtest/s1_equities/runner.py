@@ -34,6 +34,7 @@ from data.processing.feature_implementation.realized_vol import (
     DEFAULT_OPEN_VOL_WINDOW,
     trailing_open_vol_matrix,
 )
+from performance.metrics import metrics_from_returns_inference
 from risk.analytics.s1_equities.signal_conviction import (
     ICScaleConfig,
     ic_multiplier_from_history,
@@ -549,46 +550,69 @@ def run_backtest(
     )
 
 
+def count_name_holds(
+    result: BacktestResult,
+    dates: pd.DatetimeIndex | pd.Series | None = None,
+) -> int:
+    """
+    Trades opened: one per name held per completed period.
+
+    A schedule row whose exit falls outside the price panel earns no return, so
+    only periods present in ``result.period_returns`` count. ``dates`` limits the
+    count to a segment (e.g. OOS entry dates).
+    """
+    held = result.entry_weights.reindex(result.period_returns.index)
+    if dates is not None:
+        held = held.loc[held.index.isin(pd.DatetimeIndex(pd.to_datetime(dates)))]
+    return int((held.fillna(0.0) != 0.0).to_numpy().sum())
+
+
 def summarize_periods(
     period_returns: pd.Series,
     *,
     periods_per_year: float = 52.0,
+    returns_gross: pd.Series | None = None,
+    n_trades: int | None = None,
+    n_trials_local: int | None = None,
+    n_trials_stack: int | None = None,
 ) -> dict[str, float]:
-    """Basic performance stats from period (weekly) net returns."""
+    """
+    Shared metric log for weekly net returns, plus S1's period stats.
+
+    ``sharpe`` is kept as the S1 name for ``ann_sharpe``; both hold one value.
+    """
     r = period_returns.dropna()
+    log = metrics_from_returns_inference(
+        r,
+        periods_per_year=periods_per_year,
+        returns_gross=returns_gross,
+        n_trades=n_trades,
+        n_trials_local=n_trials_local,
+        n_trials_stack=n_trials_stack,
+    )
+    n = int(log.pop("n_days"))
     if r.empty:
         return {
             "n_periods": 0,
             "total_return": np.nan,
             "avg_ann_return": np.nan,
-            "cagr": np.nan,
             "vol": np.nan,
             "sharpe": np.nan,
-            "max_drawdown": np.nan,
             "win_rate": np.nan,
             "mean_return": np.nan,
+            **log,
         }
-    eq = (1.0 + r).cumprod()
-    total = float(eq.iloc[-1] - 1.0)
-    n = len(r)
-    years = n / periods_per_year
-    cagr = (
-        float(eq.iloc[-1] ** (1.0 / years) - 1.0)
-        if years > 0 and eq.iloc[-1] > 0
-        else np.nan
-    )
     vol = float(r.std(ddof=1) * np.sqrt(periods_per_year)) if n > 1 else np.nan
     mu = float(r.mean() * periods_per_year)
     sharpe = mu / vol if vol and vol > 1e-12 else np.nan
-    dd = float((eq / eq.cummax() - 1.0).min())
     return {
-        "n_periods": int(n),
-        "total_return": total,
+        "n_periods": n,
+        "total_return": float((1.0 + r).cumprod().iloc[-1] - 1.0),
         "avg_ann_return": mu,
-        "cagr": cagr,
         "vol": vol,
         "sharpe": sharpe,
-        "max_drawdown": dd,
         "win_rate": float((r > 0).mean()),
         "mean_return": float(r.mean()),
+        **log,
+        "ann_sharpe": sharpe,
     }
