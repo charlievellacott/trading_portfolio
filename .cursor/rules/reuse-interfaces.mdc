@@ -80,3 +80,10 @@ panel = add_short_flow_factors(
 - Factor formula duplicated in a notebook when it already exists under `feature_implementation`
 - Private `_download_*` reimplemented outside its owning module instead of calling the public API
 If any thing seems majorly wrong ask the user for guidance
+
+| Shared metric log (net/gross Sharpe, Sortino, CAGR, max DD, Calmar, n_trades, PSR/DSR) | `metrics_from_returns_inference` in `performance.metrics` |
+| Exported sleeve period returns and S1/S2 correlations | `performance.sleeve_returns` |
+| Factor tearsheet (S1 Alphalens template) | `backtest.factor_tearsheet` |
+| Walk-forward folds | `backtest.walkforward.make_folds` |
+| Variant ledger | `backtest.variant_ledger.VariantLedger` |
+| Arm selection table | `backtest.report.arm_selection_table` |

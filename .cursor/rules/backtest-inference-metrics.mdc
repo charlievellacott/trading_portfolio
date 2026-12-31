@@ -46,3 +46,8 @@ display(arm_selection_table(fold_df, full_is_df))
 6. Sealed OOS tearsheets: pass trial counts into `write_tearsheet_pdf` when reporting stack DSR.
 
 See also: `.cursor/rules/research-validation-bias.mdc` (validation discipline); `05_strategies/s2_coint/s2_algorithm_notes.md` for metric interpretation.
+
+
+## Shared metric log
+
+The canonical metric function is `performance.metrics.metrics_from_returns_inference`. Sleeve metric modules re-export it. Every research table shows `ann_sharpe`, `ann_sharpe_gross`, `sortino`, `cagr`, `max_drawdown`, `calmar`, and `n_trades` once. Do not print a second copy of the same metric (no vectorbt duplicates, no median beside the full-IS value). Net Sharpe and gross Sharpe are the allowed pair. S1 annualizes at 52 periods per year.

@@ -49,3 +49,8 @@ For mandatory column wiring in hypothesis/backtest notebooks, see `.cursor/rules
 ## Red flags
 
 Single global `GridSearchCV` on all history, test set reused across notebook reruns, "we dropped 2020" without PIT reason, Sharpe > 3 with no OOS, re-fetching full history for factor IC when the train parquet already exists, screening windows on `s1_factor_panel_full.parquet`.
+
+
+## Shared research spine
+
+Walk-forward folds come from `backtest.walkforward.make_folds`. Each sleeve passes its own embargo. The variant ledger is `backtest.variant_ledger.VariantLedger`; each sleeve binds its own file and hypothesis order, and v1 and v2 files stay separate. Selection tables come from `backtest.report.arm_selection_table`.

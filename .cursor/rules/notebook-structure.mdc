@@ -39,3 +39,6 @@ When a notebook runs `al.tears.create_full_tear_sheet` (or an equivalent full te
 5. **Re-runs** overwrite the same path. Do not auto-tear every screened column unless the user asks (runtime).
 
 Define `TEARSHEET_DIR` next to other paths in `## 0. Imports & Config`. Import `matplotlib` / `pyplot` / `PdfPages` there (or in the evaluation helpers cell).
+
+
+Hypothesis and backtest evaluation shows net Sharpe, gross Sharpe, Sortino, CAGR, max drawdown, Calmar, and trade count once per arm. Factor-test tearsheets use the S1 Alphalens template from `backtest.factor_tearsheet`. Extra plots may follow; template plots stay. Versioned sleeves pass `version=` and do not fall back across v1 and v2.
