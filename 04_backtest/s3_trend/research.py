@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import os
 from collections.abc import Sequence
 
@@ -14,6 +13,7 @@ from backtest.star_stack_io import (
     require_star,
     vt_target_ann_vol_from_stack,
 )
+from backtest.variant_ledger import VariantLedger, n_trials_local  # noqa: F401 (re-export)
 from data.processing.s3_price_panel import S3_RESEARCH_IS_END, core_universe
 from strategies.s3_trend.config import S3SimConfig
 from strategies.s3_trend.costs import ETF_COST_PROFILE, cost_profile_for_universe
@@ -488,17 +488,21 @@ def config_from_v2_stack(
     return cfg
 
 
+def _ledger(path: str | None, sleeve: str, version: str) -> VariantLedger:
+    """Ledger for one sleeve and generation. ``path`` overrides the file."""
+    return VariantLedger(
+        path or variant_ledger_path(sleeve, version=version),
+        hypothesis_order(sleeve, version=version),
+    )
+
+
 def load_variant_ledger(
     path: str | None = None,
     *,
     sleeve: str = "core",
     version: str = "v1",
 ) -> dict:
-    p = path or variant_ledger_path(sleeve, version=version)
-    if not os.path.isfile(p):
-        return {"entries": [], "cumulative_arms": 0}
-    with open(p, encoding="utf-8") as f:
-        return json.load(f)
+    return _ledger(path, sleeve, version).load()
 
 
 def save_variant_ledger(
@@ -508,28 +512,7 @@ def save_variant_ledger(
     sleeve: str = "core",
     version: str = "v1",
 ) -> None:
-    p = path or variant_ledger_path(sleeve, version=version)
-    os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
-    entries = payload.get("entries") or []
-    payload["cumulative_arms"] = int(
-        sum(int(e.get("n_arms", len(e.get("arms", [])))) for e in entries)
-    )
-    with open(p, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2, default=str)
-        f.write("\n")
-
-
-def _normalize_hyp_id(
-    hyp_id: str,
-    *,
-    sleeve: str = "core",
-    version: str = "v1",
-) -> str:
-    key = str(hyp_id).strip().upper()
-    order = hypothesis_order(sleeve, version=version)
-    if key not in order:
-        raise KeyError(f"unknown hyp_id {hyp_id!r}; expected one of {order}")
-    return key
+    _ledger(path, sleeve, version).save(payload)
 
 
 def cumulative_trials_before(
@@ -539,23 +522,7 @@ def cumulative_trials_before(
     version: str = "v1",
     path: str | None = None,
 ) -> int:
-    key = _normalize_hyp_id(hyp_id, sleeve=sleeve, version=version)
-    order = hypothesis_order(sleeve, version=version)
-    idx = order.index(key)
-    if idx == 0:
-        return 0
-    prior = set(order[:idx])
-    ledger = load_variant_ledger(path, sleeve=sleeve, version=version)
-    total = 0
-    for entry in ledger.get("entries") or []:
-        eid = str(entry.get("hyp_id", "")).strip().upper()
-        if eid in prior:
-            total += int(entry.get("n_arms", len(entry.get("arms", []))))
-    return total
-
-
-def n_trials_local(configs: dict) -> int:
-    return len(configs)
+    return _ledger(path, sleeve, version).trials_before(hyp_id)
 
 
 def n_trials_ledger_total(
@@ -564,11 +531,7 @@ def n_trials_ledger_total(
     version: str = "v1",
     path: str | None = None,
 ) -> int:
-    ledger = load_variant_ledger(path, sleeve=sleeve, version=version)
-    total = 0
-    for entry in ledger.get("entries") or []:
-        total += int(entry.get("n_arms", len(entry.get("arms", []))))
-    return int(total)
+    return _ledger(path, sleeve, version).trials_total()
 
 
 def n_trials_stack(
@@ -579,9 +542,7 @@ def n_trials_stack(
     version: str = "v1",
     path: str | None = None,
 ) -> int:
-    return cumulative_trials_before(
-        hyp_id, sleeve=sleeve, version=version, path=path
-    ) + n_trials_local(configs)
+    return _ledger(path, sleeve, version).trials_stack(hyp_id, configs)
 
 
 def register_hypothesis_arms(
@@ -594,29 +555,6 @@ def register_hypothesis_arms(
     path: str | None = None,
 ) -> dict:
     """Append or replace the ledger entry for a hypothesis screen."""
-    key = _normalize_hyp_id(hyp_id, sleeve=sleeve, version=version)
-    arms = [str(a) for a in arm_names]
-    ledger = load_variant_ledger(path, sleeve=sleeve, version=version)
-    entries: list[dict] = list(ledger.get("entries") or [])
-    row = {"hyp_id": key, "arms": arms, "n_arms": len(arms)}
-    replaced = False
-    for i, entry in enumerate(entries):
-        if str(entry.get("hyp_id", "")).strip().upper() == key:
-            if not overwrite:
-                raise ValueError(
-                    f"{key} already in variant ledger; pass overwrite=True to replace"
-                )
-            entries[i] = row
-            replaced = True
-            break
-    if not replaced:
-        entries.append(row)
-    order = hypothesis_order(sleeve, version=version)
-    entries.sort(
-        key=lambda e: order.index(
-            _normalize_hyp_id(e["hyp_id"], sleeve=sleeve, version=version)
-        )
+    return _ledger(path, sleeve, version).register(
+        hyp_id, arm_names, overwrite=overwrite
     )
-    ledger["entries"] = entries
-    save_variant_ledger(ledger, path, sleeve=sleeve, version=version)
-    return ledger

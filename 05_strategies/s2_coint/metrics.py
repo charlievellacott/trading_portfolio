@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
-import os
-
 import numpy as np
 import pandas as pd
 
 from data.processing.feature_implementation.cointegration import COINT_PVALUE
 from performance import metrics as shared_metrics
 from performance.metrics import sortino_from_returns  # noqa: F401 (re-export)
+from performance.sleeve_returns import (  # noqa: F401 (re-export)
+    compound_to_s1_weeks,
+    corr_to_s1,
+    read_period_returns,
+)
 from strategies.s2_coint.baseline import (
     PERIODS_PER_YEAR,
     PairSimResult,
@@ -308,58 +311,5 @@ def universe_is_metrics(
 
 
 def load_s1_period_returns(path: str) -> pd.Series:
-    """Weekly S1 net returns (Monday entry index, column ``ret``). Missing → empty."""
-    if not path or not os.path.isfile(path):
-        return pd.Series(dtype=float, name="s1")
-    df = pd.read_parquet(path)
-    if "ret" in df.columns:
-        s = df["ret"]
-    else:
-        s = df.iloc[:, 0]
-    s = pd.to_numeric(s, errors="coerce")
-    s.index = pd.to_datetime(s.index)
-    out = s.dropna().sort_index().astype(float)
-    out.name = "s1"
-    return out
-
-
-def compound_to_s1_weeks(s2_daily: pd.Series, s1_index: pd.DatetimeIndex) -> pd.Series:
-    """Compound S2 daily net returns over each S1 hold ``[T, T_next)`` (Mon–Mon)."""
-    if s2_daily is None or s2_daily.empty or len(s1_index) == 0:
-        return pd.Series(dtype=float, name="s2_week")
-    s2 = pd.to_numeric(s2_daily, errors="coerce").dropna().astype(float)
-    s2.index = pd.to_datetime(s2.index)
-    s2 = s2.sort_index()
-    weeks = pd.DatetimeIndex(pd.to_datetime(s1_index)).sort_values().unique()
-    out: dict[pd.Timestamp, float] = {}
-    for i, t in enumerate(weeks):
-        t0 = pd.Timestamp(t)
-        t1 = (
-            pd.Timestamp(weeks[i + 1])
-            if i + 1 < len(weeks)
-            else t0 + pd.Timedelta(days=7)
-        )
-        window = s2.loc[(s2.index >= t0) & (s2.index < t1)]
-        if window.empty:
-            continue
-        out[t0] = float((1.0 + window).prod() - 1.0)
-    return pd.Series(out, dtype=float, name="s2_week")
-
-
-def corr_to_s1(s2_daily: pd.Series, s1_weekly: pd.Series | None) -> float:
-    """Pearson corr of S2 Mon–Mon compounds vs S1 weekly returns. Sparse → NaN."""
-    if (
-        s2_daily is None
-        or s1_weekly is None
-        or s2_daily.empty
-        or s1_weekly.empty
-    ):
-        return float("nan")
-    s1 = pd.to_numeric(s1_weekly, errors="coerce").dropna().astype(float)
-    s1.index = pd.to_datetime(s1.index)
-    s1 = s1.sort_index()
-    weekly = compound_to_s1_weeks(s2_daily, s1.index)
-    joined = pd.concat([weekly.rename("s2"), s1.rename("s1")], axis=1).dropna()
-    if len(joined) < 3:
-        return float("nan")
-    return float(joined["s2"].corr(joined["s1"]))
+    """Weekly S1 net returns from ``path`` only. Missing → empty."""
+    return read_period_returns(path, name="s1")

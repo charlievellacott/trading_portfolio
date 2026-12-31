@@ -2,40 +2,25 @@
 
 from __future__ import annotations
 
-import os
-
 import numpy as np
 import pandas as pd
 
-from data.repo_paths import repo_root
 from performance import metrics as shared_metrics
 from performance.metrics import (  # noqa: F401 (re-export)
     metrics_from_returns,
     sortino_from_returns,
+)
+from performance.sleeve_returns import (  # noqa: F401 (re-export)
+    compound_to_s1_weeks,
+    corr_to_s1,
+    corr_to_s2,
+    find_period_returns,
 )
 
 PERIODS_PER_YEAR = 252.0
 # FX trades about 24 hours on weekdays: a 17:00 New York trading day holds 24 hourly bars.
 BARS_PER_DAY_1H_FX = 24
 PERIODS_PER_YEAR_1H = PERIODS_PER_YEAR * BARS_PER_DAY_1H_FX
-
-
-def _default_s1_paths() -> list[str]:
-    root = repo_root()
-    return [
-        os.path.join(root, "01_data", "data_files", "s1_equities", "s1_period_returns.parquet"),
-        os.path.join(root, "04_backtest", "s1_equities", "artifacts", "s1_period_returns.parquet"),
-        os.path.join(root, "09_performance", "cache", "s1_period_returns.parquet"),
-    ]
-
-
-def _default_s2_paths() -> list[str]:
-    root = repo_root()
-    return [
-        os.path.join(root, "04_backtest", "s2_coint", "artifacts", "v1", "s2_period_returns.parquet"),
-        os.path.join(root, "01_data", "data_files", "s2_coint", "v1", "s2_period_returns.parquet"),
-        os.path.join(root, "09_performance", "cache", "s2_period_returns.parquet"),
-    ]
 
 
 def cvar_from_returns(ret: pd.Series, *, alpha: float = 0.05) -> float:
@@ -189,93 +174,11 @@ def cost_bps_per_year(
     return (closed + float(open_entry_cost_bps)) / years
 
 
-def compound_to_s1_weeks(daily: pd.Series, s1_index: pd.DatetimeIndex) -> pd.Series:
-    """Compound daily net returns over each S1 hold ``[T, T_next)`` (Mon–Mon)."""
-    if daily is None or daily.empty or len(s1_index) == 0:
-        return pd.Series(dtype=float, name="s3_week")
-    s = pd.to_numeric(daily, errors="coerce").dropna().astype(float)
-    s.index = pd.to_datetime(s.index)
-    s = s.sort_index()
-    weeks = pd.DatetimeIndex(pd.to_datetime(s1_index)).sort_values().unique()
-    out: dict[pd.Timestamp, float] = {}
-    for i, t in enumerate(weeks):
-        t0 = pd.Timestamp(t)
-        t1 = (
-            pd.Timestamp(weeks[i + 1])
-            if i + 1 < len(weeks)
-            else t0 + pd.Timedelta(days=7)
-        )
-        window = s.loc[(s.index >= t0) & (s.index < t1)]
-        if window.empty:
-            continue
-        out[t0] = float((1.0 + window).prod() - 1.0)
-    return pd.Series(out, dtype=float, name="s3_week")
-
-
-def corr_to_s1(daily: pd.Series, s1_weekly: pd.Series | None) -> float:
-    """Pearson corr of Mon–Mon compounds vs S1 weekly returns. Sparse → NaN."""
-    if daily is None or s1_weekly is None or daily.empty or s1_weekly.empty:
-        return float("nan")
-    s1 = pd.to_numeric(s1_weekly, errors="coerce").dropna().astype(float)
-    s1.index = pd.to_datetime(s1.index)
-    s1 = s1.sort_index()
-    weekly = compound_to_s1_weeks(daily, s1.index)
-    joined = pd.concat([weekly.rename("s3"), s1.rename("s1")], axis=1).dropna()
-    if len(joined) < 3:
-        return float("nan")
-    return float(joined["s3"].corr(joined["s1"]))
-
-
-def corr_to_s2(daily: pd.Series, s2_daily: pd.Series | None) -> float:
-    """Pearson corr of daily returns vs S2 daily (aligned intersection)."""
-    if daily is None or s2_daily is None or daily.empty or s2_daily.empty:
-        return float("nan")
-    a = pd.to_numeric(daily, errors="coerce").dropna().astype(float)
-    a.index = pd.to_datetime(a.index)
-    b = pd.to_numeric(s2_daily, errors="coerce").dropna().astype(float)
-    b.index = pd.to_datetime(b.index)
-    joined = pd.concat([a.rename("s3"), b.rename("s2")], axis=1).dropna()
-    if len(joined) < 3:
-        return float("nan")
-    return float(joined["s3"].corr(joined["s2"]))
-
-
-def _load_returns_parquet(path: str, name: str) -> pd.Series:
-    if not path or not os.path.isfile(path):
-        return pd.Series(dtype=float, name=name)
-    df = pd.read_parquet(path)
-    if isinstance(df, pd.Series):
-        s = df
-    elif "ret" in df.columns:
-        s = df["ret"]
-    else:
-        s = df.iloc[:, 0]
-    s = pd.to_numeric(s, errors="coerce")
-    s.index = pd.to_datetime(s.index)
-    out = s.dropna().sort_index().astype(float)
-    out.name = name
-    return out
-
-
 def load_s1_period_returns(path: str | None = None) -> pd.Series:
-    """Weekly S1 net returns. Tries ``path`` then known artifact paths; missing → empty."""
-    candidates: list[str] = []
-    if path:
-        candidates.append(path)
-    candidates.extend(_default_s1_paths())
-    for p in candidates:
-        if os.path.isfile(p):
-            return _load_returns_parquet(p, "s1")
-    return pd.Series(dtype=float, name="s1")
+    """Weekly S1 net returns from ``path`` or the exported file. Missing → empty."""
+    return find_period_returns("s1_equities", path=path, name="s1")
 
 
 def load_s2_period_returns(path: str | None = None) -> pd.Series:
-    """Daily S2 net returns. Tries ``path`` then known artifact paths; missing → empty."""
-    candidates: list[str] = []
-    if path:
-        candidates.append(path)
-    candidates.extend(_default_s2_paths())
-    for p in candidates:
-        if os.path.isfile(p):
-            return _load_returns_parquet(p, "s2")
-    return pd.Series(dtype=float, name="s2")
+    """Daily S2 v1 net returns from ``path`` or the exported file. Missing → empty."""
+    return find_period_returns("s2_coint", version="v1", path=path, name="s2")
