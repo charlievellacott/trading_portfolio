@@ -6,8 +6,8 @@ import os
 
 import pandas as pd
 
+from performance.sleeve_returns import read_period_returns
 from risk.analytics.monte_carlo.loaders import find_repo_root
-from strategies.s2_coint.metrics import load_s1_period_returns
 
 S1_BASE_EXPORT_NOTE = (
     "Export from 04_backtest/s1_equities/notebooks/09_oos_tearsheet.ipynb "
@@ -51,33 +51,19 @@ def s2_period_returns_base_path(repo_root: str) -> str:
 
 def _as_ret_series(path: str, hint: str, name: str) -> pd.Series:
     require_base_parquet(path, hint)
-    df = pd.read_parquet(path)
-    if "ret" in df.columns:
-        s = df["ret"]
-    else:
-        s = df.iloc[:, 0]
-    s = pd.to_numeric(s, errors="coerce")
-    s.index = pd.to_datetime(s.index)
-    out = s.dropna().sort_index().astype(float)
+    out = read_period_returns(path, name=name)
     if out.empty:
         raise FileNotFoundError(
             f"Unlevered base period returns are empty: {path}. {hint}"
         )
-    out.name = name
     return out
 
 
 def load_s1_period_returns_base(repo_root: str | None = None) -> pd.Series:
     root = find_repo_root(repo_root)
-    path = s1_period_returns_base_path(root)
-    require_base_parquet(path, S1_BASE_EXPORT_NOTE)
-    s = load_s1_period_returns(path)
-    if s.empty:
-        raise FileNotFoundError(
-            f"Unlevered S1 base period returns are empty: {path}. {S1_BASE_EXPORT_NOTE}"
-        )
-    s.name = "base"
-    return s
+    return _as_ret_series(
+        s1_period_returns_base_path(root), S1_BASE_EXPORT_NOTE, "base"
+    )
 
 
 def load_s2_period_returns_base(repo_root: str | None = None) -> pd.Series:

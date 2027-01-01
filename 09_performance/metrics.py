@@ -1,4 +1,4 @@
-"""Portfolio risk metrics backed by vectorbt (backtest + live)."""
+"""Shared metric log for every sleeve, plus vectorbt-backed live and rolling metrics."""
 
 from __future__ import annotations
 
@@ -13,6 +13,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import matplotlib.ticker as mticker
 import pandas as pd
+
+from performance.sharpe_inference import (
+    deflated_sharpe_ratio,
+    probabilistic_sharpe_ratio,
+    return_moments,
+)
 
 # Subroutines
 def _ensure_vectorbt() -> None:
@@ -43,6 +49,24 @@ _METRIC_LABELS = {
     "calmar": "Rolling Calmar Ratio",
     "max_drawdown": "Rolling Max Drawdown",
 }
+
+# Shared research / backtest metric log. Every sleeve reports each of these once.
+HEADLINE_METRICS: tuple[str, ...] = (
+    "ann_sharpe",
+    "ann_sharpe_gross",
+    "sortino",
+    "cagr",
+    "max_drawdown",
+    "calmar",
+    "n_trades",
+)
+INFERENCE_METRICS: tuple[str, ...] = (
+    "psr",
+    "dsr_local",
+    "dsr_stack",
+    "skew",
+    "excess_kurtosis",
+)
 
 
 def as_return_series(data: Any, *, from_equity: bool = False) -> pd.Series:
@@ -254,6 +278,129 @@ def _summary_from_returns(
         },
         dtype=float,
     )
+
+
+# Research metric log (numpy, bar-count annualisation)
+def sortino_from_returns(
+    ret: pd.Series,
+    *,
+    periods_per_year: float = 252.0,
+) -> float:
+    """Annualized mean over downside deviation (negative returns only)."""
+    r = pd.to_numeric(ret, errors="coerce").dropna().astype(float)
+    if r.empty:
+        return float("nan")
+    downside = r.loc[r < 0.0]
+    if downside.empty or float(downside.std(ddof=1)) <= 0:
+        return float("nan")
+    return float(np.sqrt(periods_per_year) * r.mean() / downside.std(ddof=1))
+
+
+def metrics_from_returns(
+    ret: pd.Series | None,
+    *,
+    periods_per_year: float = 252.0,
+    drop_missing: bool = True,
+) -> dict:
+    """Net Sharpe, Sortino, CAGR, max drawdown, Calmar, and observation count.
+
+    ``cagr`` is ending equity ``** (1 / years) - 1`` with
+    ``years = n / periods_per_year``; ``calmar`` is ``cagr / abs(max_drawdown)``.
+    Empty input gives NaNs. ``drop_missing=False`` counts missing bars in
+    ``n_days`` instead of dropping them first (S2's calendar-dense convention).
+    """
+    nan = float("nan")
+    empty = {
+        "ann_sharpe": nan,
+        "sortino": nan,
+        "cagr": nan,
+        "max_drawdown": nan,
+        "calmar": nan,
+        "n_days": 0,
+    }
+    if ret is None or ret.empty:
+        return empty
+    r = ret
+    if drop_missing:
+        r = pd.to_numeric(ret, errors="coerce").dropna().astype(float)
+        if r.empty:
+            return empty
+    sd = float(r.std(ddof=1))
+    sharpe = float(np.sqrt(periods_per_year) * float(r.mean()) / sd) if sd > 0 else nan
+    equity = (1.0 + r).cumprod()
+    mdd = float((equity / equity.cummax() - 1.0).min())
+    n = int(r.shape[0])
+    years = n / float(periods_per_year) if periods_per_year > 0 else nan
+    end = float(equity.iloc[-1])
+    # A levered book can end below zero, where a fractional power is undefined.
+    cagr = float(end ** (1.0 / years) - 1.0) if years > 0 and end >= 0 else nan
+    calmar = (
+        float(cagr / abs(mdd))
+        if np.isfinite(mdd) and abs(mdd) > 1e-12 and np.isfinite(cagr)
+        else nan
+    )
+    return {
+        "ann_sharpe": sharpe,
+        "sortino": sortino_from_returns(r, periods_per_year=periods_per_year),
+        "cagr": cagr,
+        "max_drawdown": mdd,
+        "calmar": calmar,
+        "n_days": n,
+    }
+
+
+def metrics_from_returns_inference(
+    ret: pd.Series | None,
+    *,
+    periods_per_year: float = 252.0,
+    returns_gross: pd.Series | None = None,
+    n_trades: int | None = None,
+    n_trials_local: int | None = None,
+    n_trials_stack: int | None = None,
+    psr_benchmark: float = 0.0,
+    drop_missing: bool = True,
+) -> dict:
+    """The shared metric log: headline metrics plus PSR and deflated Sharpe.
+
+    ``returns_gross`` is the same book before trading costs and only feeds
+    ``ann_sharpe_gross``. ``ann_sharpe_gross`` and ``n_trades`` are NaN when the
+    caller does not supply them. ``psr`` defaults to P(true SR > 0).
+    """
+    nan = float("nan")
+    base = metrics_from_returns(
+        ret, periods_per_year=periods_per_year, drop_missing=drop_missing
+    )
+    gross_sharpe = nan
+    if returns_gross is not None:
+        gross_sharpe = metrics_from_returns(
+            returns_gross, periods_per_year=periods_per_year, drop_missing=drop_missing
+        )["ann_sharpe"]
+    out = {
+        **base,
+        "ann_sharpe_gross": gross_sharpe,
+        "n_trades": nan if n_trades is None else int(n_trades),
+        "psr": nan,
+        "dsr_local": nan,
+        "dsr_stack": nan,
+        "skew": nan,
+        "excess_kurtosis": nan,
+        "n_trials_local": n_trials_local,
+        "n_trials_stack": n_trials_stack,
+    }
+    if ret is None or ret.empty:
+        return out
+    mom = return_moments(ret, periods_per_year=periods_per_year)
+    sk, ku, n = mom["skew"], mom["kurtosis"], mom["n_obs"]
+    out["skew"] = sk
+    out["excess_kurtosis"] = float(ku - 3.0) if np.isfinite(ku) else nan
+    # PSR/DSR are defined on the per-period Sharpe, not the annualized one.
+    sr = mom["sr_period"]
+    out["psr"] = probabilistic_sharpe_ratio(sr, n, sk, ku, sr_benchmark=psr_benchmark)
+    if n_trials_local is not None and int(n_trials_local) >= 1:
+        out["dsr_local"] = deflated_sharpe_ratio(sr, n, sk, ku, int(n_trials_local))
+    if n_trials_stack is not None and int(n_trials_stack) >= 1:
+        out["dsr_stack"] = deflated_sharpe_ratio(sr, n, sk, ku, int(n_trials_stack))
+    return out
 
 
 # Main

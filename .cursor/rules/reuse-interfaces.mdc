@@ -33,6 +33,12 @@ Before writing new fetch, feature, clean, or broker logic, **search the codebase
 | BIS Real Broad REER (monthly + PIT M+2 availability) | `fetch_bis_reer` in `data.ingestion.alternative_data.bis_reer` |
 | G10 policy / short rates (swap + carry) | `fetch_policy_rate` / `fetch_all_g10_policy_rates` in `data.ingestion.rates_fetcher` |
 | Economic calendar (research CSV → cleaned parquet) | `load_economic_calendar` in `data.ingestion.economic_calendar_fetcher` |
+| Shared metric log (net/gross Sharpe, Sortino, CAGR, max DD, Calmar, n_trades, PSR/DSR) | `metrics_from_returns_inference` in `performance.metrics` |
+| Exported sleeve period returns and S1/S2 correlations | `performance.sleeve_returns` |
+| Factor tearsheet (S1 Alphalens template) | `backtest.factor_tearsheet` |
+| Walk-forward folds | `backtest.walkforward.make_folds` |
+| Variant ledger | `backtest.variant_ledger.VariantLedger` |
+| Arm selection table | `backtest.report.arm_selection_table` |
 
 Other asset fetchers live under `data.ingestion` (`fx_fetcher`, `crypto_fetcher`, `commodity_fetcher`) — extend those files rather than calling raw vendor APIs from notebooks or strategies.
 

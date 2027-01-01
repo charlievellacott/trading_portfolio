@@ -14,7 +14,11 @@ from backtest.s1_equities.portfolio import (
     summarize_concentration,
     weight_concentration_stats,
 )
-from backtest.s1_equities.runner import BacktestResult, summarize_periods
+from backtest.s1_equities.runner import (
+    BacktestResult,
+    count_name_holds,
+    summarize_periods,
+)
 from data.ingestion.equity_fetcher import fetch_ohlcv
 from models.s1_equities.training_common import (
     LABEL_COL,
@@ -22,17 +26,32 @@ from models.s1_equities.training_common import (
     mean_date_ic,
 )
 from performance.metrics import (
-    calmar_ratio,
+    HEADLINE_METRICS,
+    INFERENCE_METRICS,
     equity_to_returns,
-    max_drawdown,
     plot_log_returns,
     rolling_sharpe_ratio,
-    sharpe_ratio,
-    sortino_ratio,
 )
 
 _IC_HORIZON_LABELS = ("fwd_ret_1", "fwd_ret_5", "fwd_ret_21")
 _VOL_TRAIL = 26
+_PERIOD_STATS = (
+    "n_periods",
+    "total_return",
+    "avg_ann_return",
+    "vol",
+    "win_rate",
+    "mean_return",
+)
+_COUNT_COLS = {"n_periods", "n_trades"}
+_PCT_COLS = {
+    "total_return",
+    "avg_ann_return",
+    "cagr",
+    "vol",
+    "max_drawdown",
+    "win_rate",
+}
 
 
 def split_period_returns(
@@ -100,40 +119,47 @@ def metrics_table(
     *,
     label: str,
     periods_per_year: float = 52.0,
+    returns_gross: pd.Series | None = None,
+    n_trades: int | None = None,
+    n_trials_local: int | None = None,
+    n_trials_stack: int | None = None,
 ) -> pd.Series:
-    """Named metrics Series for one segment."""
-    base = summarize_periods(period_returns, periods_per_year=periods_per_year)
-    # Also try vectorbt daily-equivalent via expanding to equity then pct_change
-    out = {
-        "segment": label,
-        **base,
-    }
-    r = period_returns.dropna()
-    if len(r) >= 3:
-        # map weekly returns onto a Series for performance.metrics (freq=w)
-        try:
-            out["sharpe_vbt"] = sharpe_ratio(r, freq="w", year_freq="52w")
-            out["sortino_vbt"] = sortino_ratio(r, freq="w", year_freq="52w")
-            out["calmar_vbt"] = calmar_ratio(r, freq="w", year_freq="52w")
-            out["max_dd_vbt"] = max_drawdown(r, freq="w")
-        except Exception:
-            out["sharpe_vbt"] = np.nan
-            out["sortino_vbt"] = np.nan
-            out["calmar_vbt"] = np.nan
-            out["max_dd_vbt"] = np.nan
-    return pd.Series(out)
+    """Shared metric log for one segment, each metric listed once."""
+    stats = summarize_periods(
+        period_returns,
+        periods_per_year=periods_per_year,
+        returns_gross=returns_gross,
+        n_trades=n_trades,
+        n_trials_local=n_trials_local,
+        n_trials_stack=n_trials_stack,
+    )
+    cols = (*_PERIOD_STATS, *HEADLINE_METRICS, *INFERENCE_METRICS)
+    return pd.Series({"segment": label, **{c: stats[c] for c in cols}})
 
 
 def compare_segments(
     result: BacktestResult,
     is_dates: pd.DatetimeIndex | pd.Series,
+    *,
+    n_trials_local: int | None = None,
+    n_trials_stack: int | None = None,
 ) -> pd.DataFrame:
     """IS vs OOS vs full metrics table."""
     is_r, oos_r = split_period_returns(result.period_returns, is_dates)
     rows = [
-        metrics_table(is_r, label="IS"),
-        metrics_table(oos_r, label="OOS"),
-        metrics_table(result.period_returns, label="FULL"),
+        metrics_table(
+            seg,
+            label=label,
+            returns_gross=result.period_returns_gross.reindex(seg.index),
+            n_trades=count_name_holds(result, seg.index),
+            n_trials_local=n_trials_local,
+            n_trials_stack=n_trials_stack,
+        )
+        for label, seg in (
+            ("IS", is_r),
+            ("OOS", oos_r),
+            ("FULL", result.period_returns),
+        )
     ]
     return pd.DataFrame(rows).set_index("segment")
 
@@ -850,6 +876,42 @@ def plot_feature_attrition(
     return fig
 
 
+def _format_metric(name: str, value: float) -> str:
+    if pd.isna(value):
+        return ""
+    if name in _COUNT_COLS:
+        return f"{int(value)}"
+    if name in _PCT_COLS:
+        return f"{100.0 * value:.2f}%"
+    return f"{value:.4f}"
+
+
+def _metrics_page(metrics: pd.DataFrame, *, title: str):
+    """Tearsheet page 1: headline metrics above period stats and inference."""
+    fig, axes = plt.subplots(2, 1, figsize=(12, 4))
+    fig.suptitle(title)
+    period_stats = tuple(c for c in _PERIOD_STATS if c != "mean_return")
+    for ax, wanted in (
+        (axes[0], HEADLINE_METRICS),
+        (axes[1], (*period_stats, *INFERENCE_METRICS)),
+    ):
+        ax.axis("off")
+        cols = [c for c in wanted if c in metrics.columns]
+        if not cols:
+            continue
+        ax.table(
+            cellText=[
+                [_format_metric(c, row[c]) for c in cols]
+                for _, row in metrics.iterrows()
+            ],
+            rowLabels=list(metrics.index),
+            colLabels=cols,
+            loc="center",
+        )
+    fig.tight_layout()
+    return fig
+
+
 def write_tearsheet_pdf(
     path: str,
     *,
@@ -873,50 +935,7 @@ def write_tearsheet_pdf(
     is_end = pd.DatetimeIndex(pd.to_datetime(is_dates)).max()
 
     with PdfPages(path) as pdf:
-        # page 1 — metrics table as figure
-        fig, ax = plt.subplots(figsize=(10, 4))
-        ax.axis("off")
-        ax.set_title(title)
-        tbl = metrics.copy()
-        display_cols = [
-            c
-            for c in [
-                "n_periods",
-                "total_return",
-                "avg_ann_return",
-                "cagr",
-                "vol",
-                "sharpe",
-                "max_drawdown",
-                "win_rate",
-            ]
-            if c in tbl.columns
-        ]
-        # Return / rate columns shown as percentages; Sharpe left as a ratio.
-        pct_cols = {
-            "total_return",
-            "avg_ann_return",
-            "cagr",
-            "vol",
-            "max_drawdown",
-            "win_rate",
-        }
-        cell = tbl[display_cols].copy()
-        for c in cell.columns:
-            if c == "n_periods":
-                cell[c] = cell[c].map(lambda x: f"{int(x)}" if pd.notna(x) else "")
-            elif c in pct_cols:
-                cell[c] = cell[c].map(
-                    lambda x: f"{100.0 * x:.2f}%" if pd.notna(x) else ""
-                )
-            else:
-                cell[c] = cell[c].map(lambda x: f"{x:.4f}" if pd.notna(x) else "")
-        ax.table(
-            cellText=cell.values,
-            rowLabels=list(cell.index),
-            colLabels=list(cell.columns),
-            loc="center",
-        )
+        fig = _metrics_page(metrics, title=title)
         pdf.savefig(fig)
         plt.close(fig)
 

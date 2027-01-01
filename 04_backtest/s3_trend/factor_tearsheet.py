@@ -13,6 +13,13 @@ import numpy as np
 import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
 
+from backtest.factor_tearsheet import (
+    TEMPLATE_PERIODS,
+    add_skip_page,
+    add_template_pages,
+    factor_data_from_labels,
+    template_plots,
+)
 from backtest.s3_trend.walkforward import S3WalkForwardFold, make_s3_folds
 
 PERIODS_PER_YEAR = 12.0  # monthly IC series → annualise ICIR by sqrt(12)
@@ -337,6 +344,23 @@ def make_research_folds(panel: pd.DataFrame, *, n_folds: int = 3) -> list[S3Walk
     return make_s3_folds(dates, n_folds=n_folds, embargo_bars=5)
 
 
+def _alphalens_return_cols(
+    panel: pd.DataFrame, label_prefix: str, horizons: Sequence[int]
+) -> dict[int, str]:
+    """Simple forward-return column per horizon, for the Alphalens pages.
+
+    ``fwd_ret_h`` is the fill-to-exit return. A vol-scaled or trend-PnL label is
+    used only when the panel carries no simple return for that horizon.
+    """
+    cols: dict[int, str] = {}
+    for h in horizons:
+        for name in (f"fwd_ret_{int(h)}", f"{label_prefix}{int(h)}"):
+            if name in panel.columns:
+                cols[int(h)] = name
+                break
+    return cols
+
+
 def summarize_factor(
     panel: pd.DataFrame,
     signal_col: str,
@@ -345,13 +369,32 @@ def summarize_factor(
     horizons: Sequence[int] = (1, 5, 10, 21, 63),
     label_prefix: str = "trend_pnl_vol_",
 ) -> dict:
-    """One-shot summary dict for a factor column."""
+    """One-shot summary dict for a factor column, including its Alphalens frame."""
     series = ic_series(panel, signal_col, label_col)
     per_ic = per_asset_ic(panel, signal_col, label_col)
     per_icir = per_asset_icir(panel, signal_col, label_col)
+    return_cols = _alphalens_return_cols(panel, label_prefix, horizons)
+    factor_data = None
+    factor_data_error = None
+    if return_cols:
+        try:
+            factor_data = factor_data_from_labels(
+                panel,
+                signal_col,
+                return_cols,
+                asset_col=_asset_col(panel),
+                max_loss=1.0,
+            )
+        except Exception as exc:  # the PDF then carries a skip page per plot
+            factor_data_error = f"{type(exc).__name__}: {exc}"
+    else:
+        factor_data_error = "panel has no forward-return column"
     return {
         "signal": signal_col,
         "label": label_col,
+        "factor_data": factor_data,
+        "factor_data_error": factor_data_error,
+        "alphalens_horizons": tuple(return_cols),
         "mean_asset_ic": float(per_ic.dropna().mean()) if per_ic.notna().any() else float("nan"),
         "mean_asset_icir": (
             float(per_icir.dropna().mean()) if per_icir.notna().any() else float("nan")
@@ -376,10 +419,11 @@ def write_factor_tearsheet_pdf(
     *,
     title: str | None = None,
 ) -> str:
-    """Multi-page PDF: headline, monthly IC, buckets, decay, per-asset IC."""
+    """Alphalens template pages first, then headline, monthly IC, buckets, decay, per-asset IC."""
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     hdr = title or f"{summary.get('signal')} vs {summary.get('label')}"
     with PdfPages(path) as pdf:
+        _write_template_pages(pdf, summary)
         fig, ax = plt.subplots(figsize=(8.5, 5))
         ax.axis("off")
         def _fmt(key: str) -> str:
@@ -442,6 +486,33 @@ def write_factor_tearsheet_pdf(
             pdf.savefig(fig)
             plt.close(fig)
     return path
+
+
+def _write_template_pages(pdf: PdfPages, summary: dict) -> None:
+    """S1 Alphalens pages, plus a skip page for each horizon that was not formed."""
+    data = summary.get("factor_data")
+    formed: set[int] = set()
+    if isinstance(data, pd.DataFrame) and not data.empty:
+        try:
+            add_template_pages(pdf, data)
+            formed = {
+                int(str(c).rstrip("D")) for c in data.columns if str(c).endswith("D")
+            }
+        except Exception as exc:
+            summary = {**summary, "factor_data_error": f"{type(exc).__name__}: {exc}"}
+    reason = summary.get("factor_data_error") or "horizon not formed"
+    if not formed:
+        add_skip_page(pdf, RETURNS_PAGE_PLOTS, f"returns page: {reason}")
+    wanted = sorted({*TEMPLATE_PERIODS, *summary.get("alphalens_horizons", ())})
+    for h in wanted:
+        if h not in formed:
+            add_skip_page(pdf, template_plots(f"{h}D"), f"{h}D: {reason}")
+
+
+RETURNS_PAGE_PLOTS = (
+    "Mean Period Wise Return By Factor Quantile",
+    "Period Wise Return By Factor Quantile",
+)
 
 
 def fire_sample_summary(panel: pd.DataFrame, fire_mask: pd.Series) -> dict:

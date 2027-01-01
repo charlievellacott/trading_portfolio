@@ -60,6 +60,7 @@ def test_bar_size_decision_table_columns_and_arms():
         "arm",
         "ann_sharpe_net",
         "ann_sharpe_gross",
+        "cagr",
         "max_drawdown",
         "calmar",
         "cvar_5",

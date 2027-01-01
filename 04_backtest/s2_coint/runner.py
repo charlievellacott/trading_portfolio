@@ -165,6 +165,8 @@ def run_s2_backtest(
         m = metrics_from_returns_inference(
             book.returns,
             periods_per_year=ppy,
+            returns_gross=book.returns_gross,
+            n_trades=len(trade_df),
             n_trials_local=n_trials_local,
             n_trials_stack=n_trials_stack,
         )
@@ -189,18 +191,20 @@ def run_s2_backtest(
     ppy = periods_per_year_from_index(
         pd.DatetimeIndex(book.returns.index), bar=cfg.bar
     )
-    m = metrics_from_returns_inference(
-        book.returns,
-        periods_per_year=ppy,
-        n_trials_local=n_trials_local,
-        n_trials_stack=n_trials_stack,
-    )
-    m["corr_to_s1"] = corr_to_s1(book.returns, s1_weekly)
     trades = []
     for res in book.pair_results.values():
         if not res.trades.empty:
             trades.append(res.trades)
     trade_df = pd.concat(trades, ignore_index=True) if trades else pd.DataFrame()
+    m = metrics_from_returns_inference(
+        book.returns,
+        periods_per_year=ppy,
+        returns_gross=book.returns_gross,
+        n_trades=len(trade_df),
+        n_trials_local=n_trials_local,
+        n_trials_stack=n_trials_stack,
+    )
+    m["corr_to_s1"] = corr_to_s1(book.returns, s1_weekly)
     return S2BacktestResult(
         config=cfg,
         returns=book.returns,

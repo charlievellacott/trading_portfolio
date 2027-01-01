@@ -1,0 +1,31 @@
+---
+description: Required file layout for each trading sleeve, including the v1/v2 split
+alwaysApply: false
+globs:
+  - "04_backtest/**"
+  - "05_strategies/**"
+---
+
+# Sleeve layout
+
+Each sleeve keeps its own simulator and fill timing. Shared code lives in `04_backtest/` and `09_performance/` and never chooses a generation on its own.
+
+## Required files
+
+`05_strategies/{sleeve}/`:
+- `config.py` — simulation config
+- `engine.py` — historical simulator
+- `costs.py` — cost model
+- `strategy.py` — live strategy class (current class names stay importable from `s1_strategy` / `s2_strategy` / `s3_strategy`)
+
+`04_backtest/{sleeve}/`:
+- `runner.py` — `run_*_backtest` wrapping the engine and attaching the shared metric log
+- `research.py` — STAR to config, panel loaders, ledger wrappers; versioned helpers take `version=`
+- `report.py` — fold-val and selection tables
+- `walkforward.py` — shared fold builder with this sleeve's embargo
+
+S1 has one generation. Artifacts stay in `04_backtest/s1_equities/artifacts/`. S2 and S3 keep `v1/` and `v2/` data, STAR, and ledger paths separate. A v2 loader must not fall back to a v1 file.
+
+## Metrics
+
+Canonical log: `performance.metrics.metrics_from_returns_inference`. Every report shows net Sharpe, gross Sharpe, Sortino, CAGR, max drawdown, Calmar, and `n_trades` once. Factor tearsheets use `backtest.factor_tearsheet` (the S1 Alphalens template). Exported period returns are listed in `performance.sleeve_returns`.

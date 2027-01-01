@@ -10,6 +10,8 @@ import pandas as pd
 from matplotlib.backends.backend_pdf import PdfPages
 
 from backtest.s2_coint.walkforward import S2WalkForwardFold
+from backtest.report import fold_table, median_sharpe_hint
+from backtest.report import arm_selection_table as _arm_selection_table
 from backtest.star_stack_io import (
     load_star_stack,
     require_star,
@@ -28,25 +30,6 @@ from backtest.s2_coint.runner import (
 from strategies.s2_coint.baseline import PERIODS_PER_YEAR
 from strategies.s2_coint.config import S2SimConfig
 from strategies.s2_coint.metrics import corr_to_s1, metrics_from_returns, metrics_from_returns_inference
-
-
-def fold_table(folds: list[S2WalkForwardFold]) -> pd.DataFrame:
-    rows = []
-    for f in folds:
-        rows.append(
-            {
-                "fold_id": f.fold_id,
-                "train_start": f.train_dates.min(),
-                "train_end": f.train_dates.max(),
-                "n_train": len(f.train_dates),
-                "embargo_start": f.embargo_dates.min() if len(f.embargo_dates) else pd.NaT,
-                "embargo_end": f.embargo_dates.max() if len(f.embargo_dates) else pd.NaT,
-                "val_start": f.val_dates.min(),
-                "val_end": f.val_dates.max(),
-                "n_val": len(f.val_dates),
-            }
-        )
-    return pd.DataFrame(rows)
 
 
 def _fold_val_panel_stats(
@@ -178,9 +161,12 @@ def fold_val_metrics(
                     "arm": name,
                     "fold_id": f.fold_id,
                     "ann_sharpe": res.metrics["ann_sharpe"],
+                    "ann_sharpe_gross": res.metrics.get("ann_sharpe_gross", float("nan")),
                     "sortino": res.metrics.get("sortino", float("nan")),
+                    "cagr": res.metrics.get("cagr", float("nan")),
                     "calmar": res.metrics.get("calmar", float("nan")),
                     "max_drawdown": res.metrics["max_drawdown"],
+                    "n_trades": res.metrics.get("n_trades", float("nan")),
                     "corr_to_s1": res.metrics["corr_to_s1"],
                     "psr": res.metrics.get("psr", float("nan")),
                     "dsr_local": res.metrics.get("dsr_local", float("nan")),
@@ -240,117 +226,29 @@ def full_is_metrics(
         rows.append(
             {
                 "arm": name,
-                "full_is_sharpe": res.metrics["ann_sharpe"],
-                "full_is_sortino": res.metrics.get("sortino", float("nan")),
-                "full_is_calmar": res.metrics.get("calmar", float("nan")),
-                "full_is_max_drawdown": res.metrics["max_drawdown"],
-                "full_is_corr_to_s1": res.metrics["corr_to_s1"],
-                "full_is_psr": res.metrics.get("psr", float("nan")),
-                "full_is_dsr_local": res.metrics.get("dsr_local", float("nan")),
-                "full_is_dsr_stack": res.metrics.get("dsr_stack", float("nan")),
-                "full_is_n_days": res.metrics["n_days"],
-                "full_is_n_entries": n_entries,
+                "ann_sharpe": res.metrics["ann_sharpe"],
+                "ann_sharpe_gross": res.metrics.get("ann_sharpe_gross", float("nan")),
+                "sortino": res.metrics.get("sortino", float("nan")),
+                "cagr": res.metrics.get("cagr", float("nan")),
+                "calmar": res.metrics.get("calmar", float("nan")),
+                "max_drawdown": res.metrics["max_drawdown"],
+                "corr_to_s1": res.metrics["corr_to_s1"],
+                "psr": res.metrics.get("psr", float("nan")),
+                "dsr_local": res.metrics.get("dsr_local", float("nan")),
+                "dsr_stack": res.metrics.get("dsr_stack", float("nan")),
+                "n_days": res.metrics["n_days"],
+                "n_trades": res.metrics.get("n_trades", float("nan")),
+                "n_entries": n_entries,
             }
         )
     return pd.DataFrame(rows)
-
-
-def arm_selection_table(
-    fold_df: pd.DataFrame,
-    full_is_df: pd.DataFrame | None = None,
-) -> pd.DataFrame:
-    """Join median val Sharpe, full-IS Sharpe, and val stability stats — no winner column."""
-    if fold_df.empty:
-        cols = [
-            "arm",
-            "median_val_sharpe",
-            "full_is_sharpe",
-            "median_val_sortino",
-            "full_is_sortino",
-            "median_val_calmar",
-            "full_is_calmar",
-            "max_drawdown",
-            "corr_to_s1",
-            "median_psr",
-            "median_dsr_local",
-            "median_dsr_stack",
-            "full_is_psr",
-            "full_is_dsr_local",
-            "full_is_dsr_stack",
-            "n_folds",
-        ]
-        return pd.DataFrame(columns=cols)
-    agg_spec: dict[str, tuple[str, str]] = {
-        "median_val_sharpe": ("ann_sharpe", "median"),
-        "max_drawdown": ("max_drawdown", "median"),
-        "corr_to_s1": ("corr_to_s1", "median"),
-        "n_folds": ("fold_id", "nunique"),
-    }
-    if "sortino" in fold_df.columns:
-        agg_spec["median_val_sortino"] = ("sortino", "median")
-    if "calmar" in fold_df.columns:
-        agg_spec["median_val_calmar"] = ("calmar", "median")
-    if "psr" in fold_df.columns:
-        agg_spec["median_psr"] = ("psr", "median")
-        agg_spec["median_dsr_local"] = ("dsr_local", "median")
-        agg_spec["median_dsr_stack"] = ("dsr_stack", "median")
-    val = fold_df.groupby("arm", as_index=False).agg(**agg_spec)
-    if full_is_df is not None and not full_is_df.empty:
-        merge_cols = ["arm", "full_is_sharpe"]
-        for c in (
-            "full_is_sortino",
-            "full_is_calmar",
-            "full_is_psr",
-            "full_is_dsr_local",
-            "full_is_dsr_stack",
-        ):
-            if c in full_is_df.columns:
-                merge_cols.append(c)
-        val = val.merge(full_is_df[merge_cols], on="arm", how="left")
-    else:
-        val["full_is_sharpe"] = float("nan")
-        for c in ("full_is_psr", "full_is_dsr_local", "full_is_dsr_stack"):
-            val[c] = float("nan")
-    out_cols = [
-        "arm",
-        "median_val_sharpe",
-        "full_is_sharpe",
-        "max_drawdown",
-        "corr_to_s1",
-        "n_folds",
-    ]
-    for c in (
-        "median_val_sortino",
-        "full_is_sortino",
-        "median_val_calmar",
-        "full_is_calmar",
-        "median_psr",
-        "median_dsr_local",
-        "median_dsr_stack",
-        "full_is_psr",
-        "full_is_dsr_local",
-        "full_is_dsr_stack",
-    ):
-        if c in val.columns:
-            out_cols.append(c)
-    return val[out_cols]
-
-
-def median_sharpe_hint(fold_df: pd.DataFrame) -> str | None:
-    """Commentary only — never assign a STAR variable from this."""
-    if fold_df.empty or "ann_sharpe" not in fold_df.columns:
-        return None
-    med = fold_df.groupby("arm")["ann_sharpe"].median().dropna()
-    if med.empty:
-        return None
-    best = med.idxmax()
-    return str(best)
 
 
 _BAR_SIZE_DECISION_COLS: tuple[str, ...] = (
     "arm",
     "ann_sharpe_net",
     "ann_sharpe_gross",
+    "cagr",
     "max_drawdown",
     "calmar",
     "cvar_5",
@@ -410,6 +308,7 @@ def bar_size_decision_table(
                 "arm": str(arm),
                 "ann_sharpe_net": float(headline["ann_sharpe_net"]),
                 "ann_sharpe_gross": float(headline["ann_sharpe_gross"]),
+                "cagr": float(headline["cagr"]) if "cagr" in headline else float("nan"),
                 "max_drawdown": float(headline["max_drawdown"]),
                 "calmar": float(headline["calmar"]),
                 "cvar_5": float(cvar(res.returns, alpha=0.05)),
@@ -477,3 +376,11 @@ def write_tearsheet_pdf(
             plt.close(fig)
     finally:
         plt.show = orig_show
+
+
+def arm_selection_table(
+    fold_df: pd.DataFrame,
+    full_is_df: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Median fold-val net Sharpe beside one full-IS value per headline metric."""
+    return _arm_selection_table(fold_df, full_is_df, corr_cols=("corr_to_s1",))

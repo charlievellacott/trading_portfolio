@@ -7,7 +7,11 @@ import os
 import pandas as pd
 
 from data.ingestion.equity_fetcher import fetch_ohlcv
-from strategies.s2_coint.metrics import compound_to_s1_weeks, load_s1_period_returns
+from performance.sleeve_returns import (
+    compound_to_s1_weeks,
+    period_returns_path,
+    read_period_returns,
+)
 
 S1_EXPORT_NOTE = (
     "Export from 04_backtest/s1_equities/notebooks/09_oos_tearsheet.ipynb"
@@ -36,20 +40,11 @@ def find_repo_root(start: str | None = None) -> str:
 
 
 def s1_period_returns_path(repo_root: str) -> str:
-    return os.path.join(
-        repo_root, "01_data", "data_files", "s1_equities", "s1_period_returns.parquet"
-    )
+    return period_returns_path("s1_equities", root=repo_root)
 
 
 def s2_period_returns_path(repo_root: str) -> str:
-    return os.path.join(
-        repo_root,
-        "01_data",
-        "data_files",
-        "s2_coint",
-        "v1",
-        "s2_period_returns.parquet",
-    )
+    return period_returns_path("s2_coint", version="v1", root=repo_root)
 
 
 def require_parquet(path: str, hint: str) -> None:
@@ -60,22 +55,13 @@ def require_parquet(path: str, hint: str) -> None:
 def load_s2_period_returns(path: str) -> pd.Series:
     """Daily S2 net book returns (date index, column ``ret``). Missing → error."""
     require_parquet(path, S2_EXPORT_NOTE)
-    df = pd.read_parquet(path)
-    if "ret" in df.columns:
-        s = df["ret"]
-    else:
-        s = df.iloc[:, 0]
-    s = pd.to_numeric(s, errors="coerce")
-    s.index = pd.to_datetime(s.index)
-    out = s.dropna().sort_index().astype(float)
-    out.name = "s2"
-    return out
+    return read_period_returns(path, name="s2")
 
 
 def load_sealed_s1(repo_root: str) -> pd.Series:
     path = s1_period_returns_path(repo_root)
     require_parquet(path, S1_EXPORT_NOTE)
-    s = load_s1_period_returns(path)
+    s = read_period_returns(path, name="s1")
     if s.empty:
         raise FileNotFoundError(
             f"Sealed S1 period returns are empty: {path}. {S1_EXPORT_NOTE}"
