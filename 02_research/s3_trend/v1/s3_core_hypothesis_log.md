@@ -1,7 +1,7 @@
 # S3 trend — core hypothesis log
 
 The FX-era log is `redundant/s3_core_hypothesis_log_v1_fx.md`. Dropped screens
-live in `notebooks/core_sleeve/redundant/` (Donchian sessions, carry, value).
+live in `04_backtest/s3_trend/v1/notebooks/core_sleeve/redundant/` (Donchian sessions, carry, value).
 This file is the active ladder. Numbering has no gaps.
 
 `UNIVERSE_STAR` is frozen in H-001 from a research-IS TSMOM 12M bake-off of A vs B.

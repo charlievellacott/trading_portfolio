@@ -32,5 +32,5 @@ Order is binding. Each notebook loads the stack the earlier one froze.
 
 Every arm is about zero over the full IS and PSR is near 0.5. `no_z_stop` has the best median validation Sharpe but it is below the 0.3 kill bar and its full-IS Sharpe is about 0, so it was not frozen. `s2_star_stack.json` still holds `baseline`.
 
-Notebooks: `02_research/s2_coint/v2/notebooks/hypothesis_tests/`.
+Notebooks: `04_backtest/s2_coint/v2/notebooks/hypothesis_tests/`.
 The freeze cell in each notebook writes the arm with the highest median walk-forward validation Sharpe. Full-IS Sharpe is reported and is not the ranking key.

@@ -17,7 +17,7 @@ follow `UNIVERSE_STAR`. It will be shelved later; until then it still has an IS
 diagnosis and a sealed OOS tearsheet.
 
 Dropped from the active core screen, kept under
-`02_research/s3_trend/v1/notebooks/core_sleeve/redundant/`:
+`04_backtest/s3_trend/v1/notebooks/core_sleeve/redundant/`:
 
 - Donchian session filters (old H-007) — ETF daily bars have no FX 17:00 session.
 - Carry overlay (old H-010) — FX rate differentials do not map onto the ETF book.

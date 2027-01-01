@@ -3,6 +3,8 @@ description: Mandatory PSR/DSR columns and canonical imports for hypothesis/back
 globs:
   - "02_research/**/hypothesis_tests/**"
   - "02_research/s2_coint/v1/notebooks/**"
+  - "04_backtest/s2_coint/**/notebooks/**"
+  - "04_backtest/s3_trend/v1/notebooks/**"
   - "02_research/notebooks/s1_equities/**"
   - "04_backtest/**"
   - "03_models/**/model_tests/**"

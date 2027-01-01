@@ -72,7 +72,7 @@ Research IS end: A `2020-12-31`, B `2022-12-31`, C `2021-12-31`, **D / E / F `20
 - Timing contract verified clean (signal close `t` → fill open `t+1`); not an implementation bug.
 - Lesson: EG pass at discovery ≠ tradable MR; venue friction must be small vs expected move.
 
-Full postmortem: `02_research/s2_coint/v1/notebooks/other_tests/01_asia_c_failure_diagnosis.ipynb`.
+Full postmortem: `04_backtest/s2_coint/v1/notebooks/other_tests/01_asia_c_failure_diagnosis.ipynb`.
 Archived Asia artifacts: `04_backtest/s2_coint/v1/artifacts/asia_c/`.
 
 ---

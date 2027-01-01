@@ -50,7 +50,7 @@ The notes below this section are the v1 / shared metric glossary. Where they dis
 ## H-001 baseline costs / IS diagnostics
 
 - Source of truth: `strategies.s2_coint.costs` (`COSTS`, routing, `leg_cost_bps`). Simulator: `strategies.s2_coint.baseline`. Per-pair IS tables: `strategies.s2_coint.metrics`.
-- H-001 notebook (`02_research/s2_coint/v1/notebooks/hypothesis_tests/H-001_universes.ipynb`) calls those modules. Evaluation is **research IS only** (OHLC clipped to `RESEARCH_IS_END` before the pair panel is built).
+- H-001 notebook (`04_backtest/s2_coint/v1/notebooks/hypothesis_tests/H-001_universes.ipynb`) calls those modules. Evaluation is **research IS only** (OHLC clipped to `RESEARCH_IS_END` before the pair panel is built).
 - Costs are modeled per leg at entry and exit via `COSTS`:
   - `A_FX_OANDA`: spread+slippage model with pair-level spread pips.
   - `B_CRYPTO_KRAKEN`: maker/taker + slippage model (baseline assumes taker).
@@ -67,7 +67,7 @@ The notes below this section are the v1 / shared metric glossary. Where they dis
   - plain US symbols and US share-class lines (`GOOGL`, `AMT`, `BF.B`) -> `US_ALPACA`
 - Baseline sizing uses hedge ratio (`beta`) per bar: long spread `+y, -beta*x`; short spread `-y, +beta*x`. Trad-z exit is a signed recross of `EXIT_Z` (default 0): flatten a long spread when `z >= 0`, a short when `z <= 0`.
 - Per-pair IS stats: trade count, median hold (completed round-trips), cost bps/year, Sharpe, max DD, rolling ADF (`adf_pvalue` from `compute_coint_metrics`).
-- Asia C IS postmortem → `02_research/s2_coint/v1/notebooks/other_tests/01_asia_c_failure_diagnosis.ipynb` (helpers in `04_backtest/s2_coint/diagnosis.py`).
+- Asia C IS postmortem → `04_backtest/s2_coint/v1/notebooks/other_tests/01_asia_c_failure_diagnosis.ipynb` (helpers in `04_backtest/s2_coint/diagnosis.py`).
 - **Universe C shelved.** Gross Sharpe ≈ 0 (+0.02 to +0.24) before costs, net −0.08 to −0.48 after. Cost drag 271–439 bps/yr (HK 116 bps/RT, JP 64 bps/RT); median rolling ADF p 0.19–0.30, significant only 11–29% of days. Not a timing bug and not a trade-frequency problem (~3.6–4.2 round-trips/yr, `|z|>2` on ~12% of days). Per-pair table in `02_research/s2_coint/v1/universe.md`; archived artifacts in `04_backtest/s2_coint/v1/artifacts/asia_c/`.
 - **Universe D shelved.** WSO.B is not shortable via Alpaca or Interactive Brokers (IBKR). Locked book was `WSO.B|WSO`, `NWS|NWSA`, `HEI|HEI.A`; `WSO|WSO.B` delivered the entirety of the returns. No further broker search. H-001 drops US tickers with Alpaca `shortable=False` before EG screening.
 - **Alpaca `shortable` vs `easy_to_borrow`.** Gate is `shortable` (broker will take the short). `easy_to_borrow` is the ETB list; HTB names can be shortable but not ETB. Displayed in H-001, not a gate. Universes in `SKIP_SHORTABILITY_UNIVERSES` (currently `F`) are not queried.
