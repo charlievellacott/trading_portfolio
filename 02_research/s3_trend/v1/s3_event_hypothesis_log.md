@@ -17,7 +17,7 @@ Separate **variant ledger** for the event sleeve.
 
 **Arm table metrics:** net Sharpe, Sortino, Calmar, max DD, corr to S1 / S2 (and corr to **frozen core** when comparing overlays). No auto STAR from one column.
 
-**Notebooks:** `02_research/s3_trend/notebooks/event_sleeve/`.
+**Notebooks:** `04_backtest/s3_trend/v1/notebooks/event_sleeve/`.
 
 ---
 
@@ -81,7 +81,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 | **Economic rationale** | Markets reprice macro news with underreaction / overreaction; surprises are comparable only after per-release standardization. |
 | **Data required**      | Consensus forecast + actual prints; G10 OHLCV; OANDA costs. |
 | **Test to complete**   | **Part A (diagnostic):** Alphalens / IC-style analysis of signed surprise vs forward returns at candidate horizons — **supporting only**, not STAR. **Part B (decision):** backtest with \(N=20\) per-release \(\sigma\); quote-convention mapping; arms `k ∈ {0.5, 1.0, 1.5}` (+ optional ungated diagnostic). Freeze `K_STAR` (and surprise pipeline). |
-| **Notes**              | Do not pick per-pair \(k\). Do not Sharpe-grid \(N\). Notebook: `notebooks/event_sleeve/E-001_surprise_gate.ipynb` (planned). |
+| **Notes**              | Do not pick per-pair \(k\). Do not Sharpe-grid \(N\). Notebook: `04_backtest/s3_trend/v1/notebooks/event_sleeve/E-001_surprise_gate.ipynb` (planned). |
 
 
 ---
@@ -97,7 +97,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 | **Economic rationale** | Low-impact prints add turnover and noise; high-impact surprises drive FX. |
 | **Data required**      | Vendor impact classification + frozen E-001 pipeline. |
 | **Test to complete**   | Arms: `high` \| `high_mid` \| `all` under frozen `K_STAR`. |
-| **Notes**              | Notebook: `notebooks/event_sleeve/E-002_impact_tier.ipynb` (planned). |
+| **Notes**              | Notebook: `04_backtest/s3_trend/v1/notebooks/event_sleeve/E-002_impact_tier.ipynb` (planned). |
 
 
 ---
@@ -113,7 +113,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 | **Economic rationale** | Surprise alpha may be fast (hours) or persist into the next daily session; costs rise with finer bars. |
 | **Data required**      | OANDA 1D + 1H; yfinance 1H for overlap validation. |
 | **Test to complete**   | (1) Vendor validation notebook. (2) Arms: `daily_post_event` \| `1h` under frozen E-001/E-002. Fill = next-bar open after τ on that grid. Freeze `EVENT_BAR_STAR`. |
-| **Notes**              | Notebook: `notebooks/event_sleeve/E-003_bar_size.ipynb` (planned). |
+| **Notes**              | Notebook: `04_backtest/s3_trend/v1/notebooks/event_sleeve/E-003_bar_size.ipynb` (planned). |
 
 
 ---
@@ -129,7 +129,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 | **Economic rationale** | Event drift is finite; next unrelated print is not an economic exit. |
 | **Data required**      | Frozen bar size + signal. |
 | **Test to complete**   | Arms: fixed hold `{1d, 5d, 10d}` (adjust units if E-003 selects intraday, e.g. fixed hours from IC diagnosis); exit when short trend/breakout flips; ATR or time-stop. **Not** hold-until-next-news. |
-| **Notes**              | If Part A IC in E-001 strongly favours intraday horizons, shift fixed-hold grid to matching units **pre-register before the screen** — do not freely expand after seeing Sharpe. Notebook: `notebooks/event_sleeve/E-004_hold_exit.ipynb` (planned). |
+| **Notes**              | If Part A IC in E-001 strongly favours intraday horizons, shift fixed-hold grid to matching units **pre-register before the screen** — do not freely expand after seeing Sharpe. Notebook: `04_backtest/s3_trend/v1/notebooks/event_sleeve/E-004_hold_exit.ipynb` (planned). |
 
 
 ---
@@ -145,7 +145,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 | **Economic rationale** | Events that fight the prevailing trend may be noise; confirmation reduces two-way churn with the core sleeve. |
 | **Data required**      | Frozen core family signal + frozen event stack. |
 | **Test to complete**   | Arms: `standalone` \| `confirm_only`. Report corr to core. |
-| **Notes**              | Notebook: `notebooks/event_sleeve/E-005_core_confirm.ipynb` (planned). |
+| **Notes**              | Notebook: `04_backtest/s3_trend/v1/notebooks/event_sleeve/E-005_core_confirm.ipynb` (planned). |
 
 
 ---
@@ -161,7 +161,7 @@ z = \frac{s}{\hat\sigma_{N,\text{release}}}
 | **Economic rationale** | Larger standardized surprises warrant more risk; weak prints near the gate are marginal. |
 | **Data required**      | Frozen E-001…E-005. |
 | **Test to complete**   | Arms: `flat` (unit size if pass gate) \| `scale_0.5_to_2` — map \|z\| (above k) linearly into leverage mult \(\in [0.5, 2]\) with a pre-registered cap rule; keep book risk comparable via existing VT if used. |
-| **Notes**              | Prefer magnitude→mult with book risk control over full-G10 CS rank of \|z\| (many pairs have no event). Optional later: rank only within the **active event cohort** that timestamp. Notebook: `notebooks/event_sleeve/E-006_surprise_sizing.ipynb` (planned). |
+| **Notes**              | Prefer magnitude→mult with book risk control over full-G10 CS rank of \|z\| (many pairs have no event). Optional later: rank only within the **active event cohort** that timestamp. Notebook: `04_backtest/s3_trend/v1/notebooks/event_sleeve/E-006_surprise_sizing.ipynb` (planned). |
 
 
 ---

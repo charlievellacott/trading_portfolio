@@ -51,4 +51,4 @@ Registry: `data.processing.s3_price_panel.S3_CORE_UNIVERSES`.
 
 ## Event sleeve
 
-Always A. Notebooks stay in `notebooks/event_sleeve/`. Shelve later.
+Always A. Notebooks stay in `04_backtest/s3_trend/v1/notebooks/event_sleeve/`. Shelve later.

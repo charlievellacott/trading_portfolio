@@ -13,7 +13,7 @@ Status: **SHELVED**, v1 and v2. No further research, no paper trading, no capita
 
 ### 2.1 v2 H-001 (stop and sizing)
 
-Research IS to 2017-04-27, 3 purged walk-forward folds, 3 arms. Saved in `02_research/s2_coint/v2/notebooks/hypothesis_tests/H-001_stop.ipynb`. Sealed holdout not opened.
+Research IS to 2017-04-27, 3 purged walk-forward folds, 3 arms. Saved in `04_backtest/s2_coint/v2/notebooks/hypothesis_tests/H-001_stop.ipynb`. Sealed holdout not opened.
 
 | Arm | Median val Sharpe | Full-IS Sharpe | Full-IS PSR | Median DSR (local = stack) |
 | --- | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ Research IS to 2017-04-27, 3 purged walk-forward folds, 3 arms. Saved in `02_res
 
 ### 2.2 v1 (Universe E, frozen REIT book)
 
-Sources: `02_research/s2_coint/v1/notebooks/hypothesis_tests/H-001_universes.ipynb` and the sealed `04_backtest/s2_coint/v1/notebooks/02_oos_tearsheet.ipynb`.
+Sources: `04_backtest/s2_coint/v1/notebooks/hypothesis_tests/H-001_universes.ipynb` and the sealed `04_backtest/s2_coint/v1/notebooks/02_oos_tearsheet.ipynb`.
 
 Sealed OOS, net, 1,173 days. This was the single look and it is spent.
 
